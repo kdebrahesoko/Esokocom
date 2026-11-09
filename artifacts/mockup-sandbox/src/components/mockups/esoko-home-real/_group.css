@@ -1,0 +1,235 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+.esoko-home-real {
+  --background: 0 0% 100%;
+  --foreground: 215 28% 17%;
+  --border: 214 32% 91%;
+  --card: 0 0% 100%;
+  --card-foreground: 215 28% 17%;
+  --card-border: 214 32% 91%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 215 28% 17%;
+  --primary: 149 81% 23%;
+  --primary-foreground: 0 0% 100%;
+  --gold: 44 100% 48%;
+  --secondary: var(--gold);
+  --secondary-foreground: 215 28% 17%;
+  --muted: 210 40% 98%;
+  --muted-foreground: 215 16% 47%;
+  --accent: 142 76% 36%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --input: 214 32% 91%;
+  --ring: 149 81% 23%;
+  --brand: 17 76% 48%;
+  --app-font-sans: 'Inter', sans-serif;
+  --app-font-heading: 'Plus Jakarta Sans', sans-serif;
+  --radius: 1.25rem;
+  --primary-border: hsl(149 81% 15%);
+  --secondary-border: hsl(44 100% 40%);
+  --destructive-border: hsl(0 84% 52%);
+
+  color: hsl(var(--foreground));
+  font-family: var(--app-font-sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.esoko-home-real *,
+.esoko-home-real *::before,
+.esoko-home-real *::after {
+  box-sizing: border-box;
+}
+
+.esoko-home-real h1,
+.esoko-home-real h2,
+.esoko-home-real h3,
+.esoko-home-real h4,
+.esoko-home-real h5,
+.esoko-home-real h6 {
+  font-family: var(--app-font-heading);
+}
+
+.esoko-home-real button,
+.esoko-home-real input {
+  font: inherit;
+}
+
+.esoko-home-real :focus-visible {
+  outline: 3px solid hsl(var(--brand));
+  outline-offset: 3px;
+}
+
+.esoko-home-real .bg-brand { background-color: hsl(var(--brand)); }
+.esoko-home-real .text-brand { color: hsl(var(--brand)); }
+.esoko-home-real .border-brand { border-color: hsl(var(--brand)); }
+.esoko-home-real .bg-primary { background-color: hsl(var(--primary)); }
+.esoko-home-real .text-primary { color: hsl(var(--primary)); }
+.esoko-home-real .bg-secondary { background-color: hsl(var(--secondary)); }
+.esoko-home-real .text-secondary { color: hsl(var(--secondary)); }
+.esoko-home-real .font-heading { font-family: var(--app-font-heading); }
+
+.esoko-home-real__preview {
+  min-height: 100dvh;
+  background: hsl(var(--background));
+}
+
+.esoko-home-real__preview * {
+  box-sizing: border-box;
+}
+
+.esoko-home-real__preview button {
+  font: inherit;
+}
+
+.esoko-home-real__eyebrow {
+  color: hsl(var(--primary));
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.esoko-home-real__demo-tabs {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  padding: 0.25rem 0 0.75rem;
+}
+
+.esoko-home-real__demo-tab {
+  min-height: 48px;
+  flex: 0 0 auto;
+  border: 1px solid hsl(var(--border));
+  border-radius: 999px;
+  background: hsl(var(--background));
+  padding: 0.7rem 1rem;
+  color: hsl(var(--foreground));
+  font-weight: 600;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.esoko-home-real__demo-tab[aria-selected="true"] {
+  border-color: hsl(var(--primary));
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+
+.esoko-home-real__image-stage {
+  overflow: hidden;
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  background: hsl(var(--muted));
+}
+
+.esoko-home-real__image-stage img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.esoko-home-real__image-dialog {
+  width: min(96vw, 1440px);
+  max-width: none;
+  max-height: 94dvh;
+  border: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+  padding: 0;
+  color: hsl(var(--foreground));
+  background: hsl(var(--background));
+  box-shadow: 0 24px 64px rgb(20 34 27 / 28%);
+}
+
+.esoko-home-real__image-dialog::backdrop {
+  background: rgb(20 34 27 / 72%);
+}
+
+.esoko-home-real__dialog-bar {
+  display: flex;
+  min-height: 56px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0.75rem 0.5rem 1rem;
+}
+
+.esoko-home-real__dialog-close {
+  display: inline-flex;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid hsl(var(--border));
+  border-radius: 999px;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+.esoko-home-real__image-dialog-scroll {
+  max-height: calc(94dvh - 58px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: auto;
+}
+
+.esoko-home-real__image-dialog img {
+  display: block;
+  width: 1200px;
+  max-width: none;
+  max-height: none;
+  height: auto;
+}
+
+.esoko-home-real__impact {
+  background: hsl(var(--muted));
+}
+
+.esoko-home-real__impact-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.esoko-home-real__stat {
+  border-top: 1px solid hsl(var(--border));
+}
+
+@media (max-width: 767px) {
+  .esoko-home-real__demo-tabs {
+    margin-inline: -1rem;
+    padding-inline: 1rem;
+  }
+
+  .esoko-home-real__impact-photo {
+    min-height: 250px;
+    max-height: 340px;
+  }
+
+  .esoko-home-real__image-dialog {
+    width: 100vw;
+    max-width: 100vw;
+    border-radius: 1rem 1rem 0 0;
+    margin: auto 0 0;
+  }
+
+  .esoko-home-real__image-dialog img {
+    width: 900px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .esoko-home-real *,
+  .esoko-home-real *::before,
+  .esoko-home-real *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
