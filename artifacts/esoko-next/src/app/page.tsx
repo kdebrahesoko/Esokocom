@@ -4,7 +4,6 @@ import "./home.css";
 import { HashScroll } from "@/components/home/HashScroll";
 import { QuietSignalOpening } from "@/components/home/QuietSignalOpening";
 import { ProductsServicesSection } from "@/components/home/sections/ProductsServicesSection";
-import { SolutionsSection } from "@/components/home/sections/SolutionsSection";
 import { PlatformDemoSection } from "@/components/home/sections/PlatformDemoSection";
 import { SectorsSection } from "@/components/home/sections/SectorsSection";
 import { ImpactSection } from "@/components/home/sections/ImpactSection";
@@ -39,7 +38,6 @@ export default function HomePage() {
           </>
         } />
         <ProductsServicesSection />
-        <SolutionsSection />
         <PlatformDemoSection />
         <SectorsSection />
         <ImpactSection />

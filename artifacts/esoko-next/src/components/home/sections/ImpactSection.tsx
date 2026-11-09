@@ -1,58 +1,51 @@
-'use client';
-
-import { useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
-import CountUp from 'react-countup';
+import Image from "next/image";
+import { ArrowUpRight, Check } from "lucide-react";
+import { NEXT_BASE_PATH } from "@/lib/site-links";
 
 const IMPACT_STATS = [
-  { end: 5, suffix: 'M+', label: 'Farmers Reached' },
-  { end: 40, suffix: '+', label: 'Countries Served' },
-  { end: 10000, suffix: '+', label: 'Projects Completed' },
-  { end: 500, suffix: 'M+', label: 'Messages Delivered' },
-  { end: 2, suffix: 'M+', label: 'Surveys Conducted' },
-  { end: 1, suffix: 'M+', label: 'Women Empowered' },
-  { end: 100, suffix: 'K+', label: 'Trees Planted' },
-  { end: 500, suffix: '+', label: 'Carbon Projects Enabled' }
+  { end: 5, suffix: "M+", label: "Farmers Reached" },
+  { end: 40, suffix: "+", label: "Countries Served" },
+  { end: 10000, suffix: "+", label: "Projects Completed" },
+  { end: 500, suffix: "M+", label: "Messages Delivered" },
+  { end: 2, suffix: "M+", label: "Surveys Conducted" },
+  { end: 1, suffix: "M+", label: "Women Empowered" },
+  { end: 100, suffix: "K+", label: "Trees Planted" },
+  { end: 500, suffix: "+", label: "Carbon Projects Enabled" },
 ];
 
 export function ImpactSection() {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, amount: 0.1 });
-
   return (
-    <section className="py-24 bg-primary relative overflow-hidden" ref={ref}>
-      <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/black-scales.png')] opacity-10"></div>
-      
-      <div className="container mx-auto px-4 md:px-6 relative z-10">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-4xl md:text-5xl font-heading font-bold text-white mb-6"
-          >
-            Impact at the Heart of <br className="hidden md:block"/> Everything We Do
-          </motion.h2>
+    <section className="bg-muted px-4 py-14 md:px-8 md:py-20" aria-labelledby="impact-heading">
+      <div className="mx-auto grid max-w-7xl gap-9 md:grid-cols-[0.86fr_1.14fr] md:items-stretch md:gap-14">
+        <div className="relative">
+          <Image className="home-impact-photo"
+            src={`${NEXT_BASE_PATH}/site-assets/company-gallery/hands-holding-maize-kernels.webp`}
+            width={969} height={645} sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1440px) 42vw, 526px"
+            alt="Hands gently holding harvested maize kernels." />
+          <p className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
+            <Check aria-hidden="true" size={16} className="shrink-0 text-primary" />
+            A closer look at the work behind the numbers
+          </p>
         </div>
-
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 text-center">
-          {IMPACT_STATS.map((stat, i) => (
-            <motion.div
-              key={stat.label}
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={inView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.9 }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="flex flex-col items-center justify-center p-6"
-            >
-              <div className="text-5xl md:text-6xl lg:text-7xl font-heading font-bold text-brand mb-3 tracking-tighter">
-                {inView ? <CountUp end={stat.end} duration={2.5} separator="," /> : '0'}
-                {stat.suffix}
+        <div className="flex flex-col justify-center">
+          <p className="mb-3 text-xs font-semibold tracking-wide text-primary">Impact</p>
+          <h2 id="impact-heading" className="mb-8 max-w-xl font-heading text-3xl font-bold leading-tight tracking-tight text-foreground md:text-4xl">
+            Impact at the Heart of Everything We Do
+          </h2>
+          <div className="grid grid-cols-2 gap-x-5 gap-y-6 md:gap-x-8 md:gap-y-7">
+            {IMPACT_STATS.map(stat => (
+              <div key={stat.label} className="border-t border-border pt-4">
+                <div className="font-heading text-3xl font-bold tracking-tight text-brand md:text-4xl">
+                  {stat.end.toLocaleString("en-US")}{stat.suffix}
+                </div>
+                <div className="mt-1 text-sm font-medium leading-5 text-foreground md:text-base">{stat.label}</div>
               </div>
-              <div className="text-white/80 font-medium text-lg uppercase tracking-wider text-sm">
-                {stat.label}
-              </div>
-            </motion.div>
-          ))}
+            ))}
+          </div>
+          <p className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-muted-foreground">
+            Agriculture information, in service of people and the land
+            <ArrowUpRight aria-hidden="true" size={15} className="shrink-0" />
+          </p>
         </div>
       </div>
     </section>

@@ -21,6 +21,12 @@ The user separately approved adding a dedicated Products & Services discovery se
 
 **How to apply:** Preserve the added discovery section during parity maintenance. Its approval does not authorize redesigning the existing hero or removing other homepage sections.
 
+The user subsequently approved removing the homepage “Our Platform. Your Impact.” section, replacing the demo widgets with the five supplied product screenshots, and the photo-led orange-accented impact preview.
+
+**Why:** This is an explicit homepage parity exception that removes duplicated product presentation; the separate Products & Services discovery section must remain. Preview approval does not independently substantiate the retained impact metrics.
+
+**How to apply:** Preserve this specific removal and the approved screenshot/impact presentation during future parity work. Keep the survey access code concealed in public derivatives, retain original uploads privately, and do not infer approval for other section removals or publication.
+
 The user confirmed on 2026-11-07 that `Hero_page_1794074061165.png` is real photography with consent, and approved the existing mobile darker orange `#C0570C` for the redesigned homepage hero only. Other face-flagged photographs remain unapproved.
 
 **Why:** These are filename-specific consent and narrowly scoped brand approvals, not general permission to reuse portraits or change the website palette.

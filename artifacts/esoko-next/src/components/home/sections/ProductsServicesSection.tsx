@@ -24,6 +24,8 @@ export function ProductsServicesSection() {
       aria-labelledby="products-services-title"
       className="border-y border-border bg-muted/60 py-16 sm:py-20"
     >
+      {/* Preserve incoming homepage Solutions anchors after the duplicate section's removal. */}
+      <span id="solutions" aria-hidden="true" />
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div className="max-w-xl">

@@ -1,282 +1,130 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Map, BarChart3, FormInput, MessageSquareQuote, Store } from 'lucide-react';
+import Image from "next/image";
+import { useRef, useState, type KeyboardEvent } from "react";
+import { Map, BarChart3, FormInput, MessageSquareQuote, Store, Expand, X } from "lucide-react";
+import { NEXT_BASE_PATH } from "@/lib/site-links";
+import "./platform-showcase.css";
 
-const TABS = [
-  { id: 'maps', label: 'Maps', icon: Map },
-  { id: 'analytics', label: 'Analytics', icon: BarChart3 },
-  { id: 'survey', label: 'Survey Builder', icon: FormInput },
-  { id: 'messaging', label: 'Messaging', icon: MessageSquareQuote },
-  { id: 'marketplace', label: 'Marketplace', icon: Store }
-];
+const IMAGE_BASE = `${NEXT_BASE_PATH}/site-assets/home/platform/`;
+const PLATFORMS = [
+  { id: "maps", label: "Maps", icon: Map, image: "maps.webp", width: 1899, height: 912, alt: "Esoko Insyt geofences screen with a mapped collection boundary in Accra, Ghana." },
+  { id: "analytics", label: "Analytics", icon: BarChart3, image: "analytics.webp", width: 1906, height: 885, alt: "Esoko Insyt reports showing response summary, agent location and agent performance." },
+  { id: "survey", label: "Survey Builder", icon: FormInput, image: "survey-builder.webp", width: 1876, height: 889, alt: "Esoko Insyt market price survey builder. The access code has been concealed." },
+  { id: "messaging", label: "Messaging", icon: MessageSquareQuote, image: "messaging.webp", width: 1903, height: 888, alt: "Esoko Messaging screen with SMS composition, recipient and sender controls." },
+  { id: "marketplace", label: "Marketplace", icon: Store, image: "marketplace.webp", width: 1327, height: 925, alt: "Esoko Marketplace catalog of agricultural products and commodities." },
+] as const;
 
 export function PlatformDemoSection() {
-  const [activeTab, setActiveTab] = useState(TABS[0].id);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [loadedImage, setLoadedImage] = useState<string | null>(null);
+  const [failedImage, setFailedImage] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
+  const [viewerOpen, setViewerOpen] = useState(false);
+  const tabsRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const active = PLATFORMS[activeIndex];
+  const Icon = active.icon;
+  const imageKey = `${active.image}-${attempt}`;
+  const failed = failedImage === imageKey;
+  const loading = loadedImage !== imageKey && !failed;
+
+  function handleTabKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
+    let next = activeIndex;
+    if (event.key === "ArrowRight") next = (next + 1) % PLATFORMS.length;
+    else if (event.key === "ArrowLeft") next = (next - 1 + PLATFORMS.length) % PLATFORMS.length;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = PLATFORMS.length - 1;
+    else return;
+    event.preventDefault();
+    setActiveIndex(next);
+    tabsRef.current?.querySelector<HTMLButtonElement>(`#platform-tab-${PLATFORMS[next].id}`)?.focus();
+  }
+
+  function openViewer() {
+    setViewerOpen(true);
+    dialogRef.current?.showModal();
+  }
 
   return (
-    <section id="demo" className="py-24 bg-[#1F2937] text-white">
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="text-center mb-12">
-          <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-4xl md:text-5xl font-heading font-bold text-white"
-          >
-            See the Platform in Action
-          </motion.h2>
+    <section id="demo" className="home-platform px-4 py-14 md:px-8 md:py-20" aria-labelledby="platform-heading">
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-8 flex flex-col gap-4 md:mb-10 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-3xl">
+            <p className="mb-3 text-xs font-semibold tracking-wide text-primary">Products in use</p>
+            <h2 id="platform-heading" className="font-heading text-3xl font-bold leading-tight tracking-tight text-foreground md:text-5xl">
+              See the Platform in Action
+            </h2>
+          </div>
+          <p className="max-w-md text-base leading-7 text-muted-foreground">
+            Real product screens, from field data collection to market access.
+          </p>
         </div>
-
-        {/* Tabs */}
-        <div className="flex flex-wrap justify-center gap-2 mb-12">
-          {TABS.map((tab) => {
-            const isActive = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-2 px-6 py-3 rounded-full font-medium transition-all ${
-                  isActive 
-                    ? 'bg-brand text-white shadow-lg shadow-brand/30' 
-                    : 'bg-white/5 text-white/70 hover:bg-white/10 hover:text-white'
-                }`}
-              >
-                <tab.icon className={`w-4 h-4 ${isActive ? 'text-white' : 'text-white/50'}`} />
-                {tab.label}
-              </button>
-            );
-          })}
+        <div ref={tabsRef} role="tablist" aria-label="Esoko product screenshots" className="home-platform-tabs mb-5">
+          {PLATFORMS.map((tab, index) => (
+            <button
+              key={tab.id} type="button" role="tab" id={`platform-tab-${tab.id}`}
+              aria-selected={index === activeIndex} aria-controls="platform-panel"
+              tabIndex={index === activeIndex ? 0 : -1} className="home-platform-tab inline-flex items-center gap-2"
+              onClick={() => setActiveIndex(index)} onKeyDown={handleTabKeyDown}
+            >
+              <tab.icon aria-hidden="true" size={17} strokeWidth={1.8} />
+              {tab.label}
+            </button>
+          ))}
         </div>
-
-        {/* Demo Window */}
-        <div className="max-w-5xl mx-auto">
-          <div className="bg-[#0f172a] rounded-xl border border-white/10 shadow-2xl overflow-hidden shadow-black/50 aspect-[16/9] relative flex flex-col">
-            {/* Window Header */}
-            <div className="h-12 bg-white/5 border-b border-white/10 flex items-center px-4 gap-2">
-              <div className="w-3 h-3 rounded-full bg-red-500/80"></div>
-              <div className="w-3 h-3 rounded-full bg-yellow-500/80"></div>
-              <div className="w-3 h-3 rounded-full bg-green-500/80"></div>
-              <div className="mx-auto bg-white/5 rounded-md px-4 py-1 text-xs text-white/40 font-mono">
-                app.esoko.com/dashboard
+        <div id="platform-panel" role="tabpanel" aria-labelledby={`platform-tab-${active.id}`}
+          tabIndex={0} className="rounded-lg border border-border bg-background p-3 shadow-sm md:p-5">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-muted text-primary">
+                <Icon aria-hidden="true" size={17} strokeWidth={1.8} />
+              </span>
+              {active.label}
+            </div>
+            <button type="button" onClick={openViewer} disabled={failed}
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-background px-4 text-sm font-semibold text-foreground transition-colors hover:bg-muted disabled:opacity-50"
+              aria-label={`Enlarge ${active.label} screenshot`}>
+              <Expand aria-hidden="true" size={16} />View larger
+            </button>
+          </div>
+          <div className="home-platform-stage relative" aria-busy={loading}>
+            {failed ? (
+              <div role="alert" className="flex min-h-64 flex-col items-center justify-center gap-3 p-6 text-center">
+                <p className="font-semibold text-foreground">This screenshot could not be loaded.</p>
+                <button type="button" onClick={() => setAttempt(value => value + 1)}
+                  className="min-h-11 rounded-full bg-primary px-5 font-semibold text-primary-foreground">Try again</button>
               </div>
-            </div>
-
-            {/* Window Content */}
-            <div className="flex-1 relative bg-[#0f172a] overflow-hidden p-6">
-              <AnimatePresence mode="wait">
-                {activeTab === 'maps' && <MapsMock key="maps" />}
-                {activeTab === 'analytics' && <AnalyticsMock key="analytics" />}
-                {activeTab === 'survey' && <SurveyMock key="survey" />}
-                {activeTab === 'messaging' && <MessagingMock key="messaging" />}
-                {activeTab === 'marketplace' && <MarketplaceMock key="marketplace" />}
-              </AnimatePresence>
-            </div>
+            ) : (
+              <>
+                {loading && <span className="home-platform-loading" role="status">Loading {active.label} screenshot…</span>}
+                <Image key={imageKey} src={IMAGE_BASE + active.image} alt={active.alt}
+                  width={active.width} height={active.height}
+                  sizes="(max-width: 767px) calc(100vw - 58px), (max-width: 1440px) calc(100vw - 104px), 1238px"
+                  className="block h-auto w-full" onLoad={() => setLoadedImage(imageKey)}
+                  onError={() => setFailedImage(imageKey)} />
+              </>
+            )}
           </div>
+          <p className="mt-3 text-sm text-muted-foreground">Product screenshot · Full screen shown</p>
         </div>
       </div>
+      <dialog ref={dialogRef} className="home-platform-dialog" aria-labelledby="platform-viewer-title"
+        onClose={() => setViewerOpen(false)}
+        onClick={event => { if (event.target === dialogRef.current) dialogRef.current?.close(); }}>
+        <div className="home-platform-dialog-bar">
+          <h3 id="platform-viewer-title" className="font-heading text-base font-semibold">{active.label} screenshot</h3>
+          <button type="button" className="home-platform-dialog-close" onClick={() => dialogRef.current?.close()}
+            aria-label="Close enlarged screenshot"><X aria-hidden="true" size={19} /></button>
+        </div>
+        {viewerOpen && (
+          <div className="home-platform-dialog-scroll" tabIndex={0} aria-label="Scrollable enlarged screenshot">
+            <Image src={IMAGE_BASE + active.image} width={active.width} height={active.height}
+              sizes="1200px" alt={active.alt} onError={() => setFailedImage(imageKey)} />
+            {failed && <p role="alert" className="p-4">This screenshot could not be loaded. Close this view and try again.</p>}
+          </div>
+        )}
+      </dialog>
     </section>
-  );
-}
-
-// Sub-components for mocks to keep code clean
-
-function MapsMock() {
-  return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.98 }}
-      animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.98 }}
-      className="absolute inset-0 bg-[#0B6B3A]/10 border border-white/5 rounded-lg m-6 overflow-hidden flex"
-    >
-      <div className="w-64 bg-[#1e293b] border-r border-white/10 p-4">
-        <h4 className="font-semibold mb-4 text-sm text-white/80">Filter Layers</h4>
-        <div className="space-y-3">
-          {['Farmer locations', 'Agent clusters', 'High-risk zones', 'Distribution centers'].map((l, i) => (
-            <div key={l} className="flex items-center gap-2">
-              <input type="checkbox" defaultChecked={i < 2} className="accent-brand rounded bg-white/10 border-white/20" />
-              <span className="text-xs text-white/60">{l}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-      <div className="flex-1 relative bg-[url('https://www.transparenttextures.com/patterns/grid-me.png')]">
-        {/* Simulate map dots */}
-        {Array.from({ length: 40 }).map((_, i) => (
-          <motion.div
-            key={i}
-            initial={{ scale: 0, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ delay: i * 0.05 }}
-            className="absolute w-2 h-2 bg-brand rounded-full shadow-[0_0_8px_var(--color-brand)]"
-            style={{
-              // Deterministic mock coordinates: SSR and hydration must agree.
-              top: `${20 + ((i * 17 + 7) % 60)}%`,
-              left: `${20 + ((i * 29 + 11) % 60)}%`,
-            }}
-          />
-        ))}
-      </div>
-    </motion.div>
-  );
-}
-
-function AnalyticsMock() {
-  return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.98 }}
-      animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.98 }}
-      className="absolute inset-0 flex flex-col gap-4 m-6"
-    >
-      <div className="grid grid-cols-3 gap-4">
-        {[
-          { label: "Total Farmers", val: "1,245,892", color: "text-blue-400" },
-          { label: "Active Surveys", val: "45", color: "text-green-400" },
-          { label: "Data Quality Score", val: "98.4%", color: "text-yellow-400" }
-        ].map(s => (
-          <div key={s.label} className="bg-[#1e293b] p-4 rounded-lg border border-white/10">
-            <div className="text-xs text-white/50 mb-1">{s.label}</div>
-            <div className={`text-2xl font-bold ${s.color}`}>{s.val}</div>
-          </div>
-        ))}
-      </div>
-      <div className="flex-1 flex gap-4">
-        <div className="flex-[2] bg-[#1e293b] rounded-lg border border-white/10 p-4 flex flex-col">
-          <h4 className="text-xs font-semibold text-white/60 mb-4">Registration Velocity</h4>
-          <div className="flex-1 flex items-end gap-2">
-            {[40, 60, 45, 80, 50, 90, 70, 100, 85, 60, 40].map((h, i) => (
-              <motion.div
-                key={i}
-                initial={{ height: 0 }}
-                animate={{ height: `${h}%` }}
-                transition={{ delay: i * 0.05 }}
-                className="flex-1 bg-gradient-to-t from-brand/20 to-brand rounded-t-sm"
-              />
-            ))}
-          </div>
-        </div>
-        <div className="flex-1 bg-[#1e293b] rounded-lg border border-white/10 p-4">
-          <h4 className="text-xs font-semibold text-white/60 mb-4">Crop Distribution</h4>
-          <div className="flex justify-center items-center h-full">
-            <div className="w-32 h-32 rounded-full border-[16px] border-brand border-r-secondary border-b-sky-500 border-l-orange-500"></div>
-          </div>
-        </div>
-      </div>
-    </motion.div>
-  );
-}
-
-function SurveyMock() {
-  return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.98 }}
-      animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.98 }}
-      className="absolute inset-0 flex m-6 gap-6"
-    >
-      <div className="w-64 bg-[#1e293b] rounded-lg border border-white/10 p-4 space-y-4">
-        <div className="text-xs font-semibold text-white/60 uppercase tracking-wider">Field Types</div>
-        {['Text Input', 'Multiple Choice', 'GPS Location', 'Photo Capture', 'Biometrics', 'Signature'].map(f => (
-          <div key={f} className="p-2 bg-white/5 rounded border border-white/5 text-sm text-white/80 cursor-pointer hover:bg-white/10 flex items-center gap-2">
-            <FormInput className="w-4 h-4" /> {f}
-          </div>
-        ))}
-      </div>
-      <div className="flex-1 bg-white rounded-lg shadow-inner flex flex-col overflow-hidden">
-        <div className="bg-gray-100 p-4 border-b">
-          <h2 className="text-black font-bold">Farmer Registration Form 2024</h2>
-        </div>
-        <div className="p-6 space-y-6 flex-1 overflow-y-auto">
-          <div className="space-y-2">
-            <label className="text-sm font-medium text-gray-700">1. Full Name</label>
-            <div className="h-10 border rounded px-3 bg-white w-full border-gray-300"></div>
-          </div>
-          <div className="space-y-2">
-            <label className="text-sm font-medium text-gray-700">2. Farm Location (GPS)</label>
-            <div className="h-12 border rounded border-dashed border-brand/50 bg-brand/5 flex items-center justify-center text-brand text-sm font-medium">
-              <Map className="w-4 h-4 mr-2" /> Tap to capture coordinates
-            </div>
-          </div>
-        </div>
-      </div>
-    </motion.div>
-  );
-}
-
-function MessagingMock() {
-  return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.98 }}
-      animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.98 }}
-      className="absolute inset-0 flex m-6 gap-4"
-    >
-      <div className="w-1/3 bg-[#1e293b] rounded-lg border border-white/10 flex flex-col">
-        <div className="p-4 border-b border-white/10">
-          <h4 className="font-semibold text-white/90">Campaigns</h4>
-        </div>
-        <div className="flex-1 overflow-y-auto">
-          {['Weather Alert: Rain', 'Market Prices: Cocoa', 'Pest Warning', 'Subsidy Info'].map((c, i) => (
-            <div key={c} className={`p-4 border-b border-white/5 cursor-pointer ${i === 0 ? 'bg-brand/20' : 'hover:bg-white/5'}`}>
-              <div className="text-sm font-medium text-white mb-1">{c}</div>
-              <div className="text-xs text-white/50">{100 - i * 15}k recipients</div>
-            </div>
-          ))}
-        </div>
-      </div>
-      <div className="flex-[2] bg-[#1e293b] rounded-lg border border-white/10 p-6 flex flex-col">
-        <div className="flex-1">
-          <div className="mb-4">
-            <label className="text-xs text-white/50 block mb-1">To:</label>
-            <div className="bg-white/5 p-2 rounded text-sm text-white/80 border border-white/10">
-              <span className="bg-brand/30 text-white px-2 py-0.5 rounded text-xs">All Cocoa Farmers (Northern Region)</span>
-            </div>
-          </div>
-          <div>
-            <label className="text-xs text-white/50 block mb-1">Message (SMS):</label>
-            <div className="bg-white/5 p-3 rounded text-sm text-white border border-white/10 h-32 font-mono resize-none">
-              Alert: Heavy rainfall expected in your region tomorrow. Delay fertilizer application until Friday. - Esoko Advisory
-            </div>
-          </div>
-        </div>
-        <div className="flex justify-between items-center mt-4 pt-4 border-t border-white/10">
-          <span className="text-xs text-white/40">114 chars • 1 segment</span>
-          <button className="bg-accent text-white px-6 py-2 rounded-md text-sm font-medium">Send Campaign</button>
-        </div>
-      </div>
-    </motion.div>
-  );
-}
-
-function MarketplaceMock() {
-  return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.98 }}
-      animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.98 }}
-      className="absolute inset-0 flex flex-col m-6"
-    >
-      <div className="flex gap-4 mb-4">
-        <input type="text" placeholder="Search commodities..." className="bg-[#1e293b] border border-white/10 rounded-md px-4 py-2 flex-1 text-sm text-white" />
-        <button className="bg-white/10 px-4 py-2 rounded-md text-sm text-white border border-white/10">Filter</button>
-      </div>
-      <div className="grid grid-cols-4 gap-4 flex-1 overflow-hidden">
-        {['Maize', 'Cocoa Beans', 'Sorghum', 'Rice', 'Cassava', 'Soybeans', 'Millet', 'Yam'].map((c, i) => (
-          <div key={c} className="bg-[#1e293b] rounded-lg border border-white/10 p-3 flex flex-col">
-            <div className="h-24 bg-white/5 rounded-md mb-3 flex items-center justify-center text-white/20">
-              <Store className="w-8 h-8" />
-            </div>
-            <div className="text-sm font-medium text-white">{c}</div>
-            <div className="text-xs text-white/50 mb-2">100 Metric Tons</div>
-            <div className="mt-auto flex justify-between items-end">
-              <div className="text-secondary font-bold text-lg">${120 + i * 15}</div>
-              <button className="text-xs bg-brand/20 text-brand px-2 py-1 rounded">Bid</button>
-            </div>
-          </div>
-        ))}
-      </div>
-    </motion.div>
   );
 }
