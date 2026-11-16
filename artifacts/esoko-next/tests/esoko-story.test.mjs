@@ -16,13 +16,14 @@ test("the introduction keeps approved exact copy and the centrally routed Compan
   assert.doesNotMatch(source, /["']use client["']/);
 });
 
-test("the approved introduction occurs once, directly after trust and before retained about/services", async () => {
+test("the approved introduction occurs once, directly after trust and immediately before impact", async () => {
   const home = await read("../src/app/page.tsx");
   const opening = await read("../src/components/home/QuietSignalOpening.tsx");
   assert.equal((home.match(/<WhoIsEsokoSection\s*\/>/g) ?? []).length, 1);
   assert.match(home, /<TrustSection \/>\s*<WhoIsEsokoSection \/>/);
-  assert.match(opening, /\{afterHero\}\s*<section className="qsr-about"/);
-  assert.ok(opening.indexOf('className="qsr-about"') < opening.indexOf('className="qsr-services"'));
+  assert.match(opening, /\{afterHero\}\s*<\/div>/);
+  assert.match(home, /\} \/>\s*<ImpactSection \/>\s*<PlatformDemoSection \/>/);
+  assert.doesNotMatch(opening, /qsr-about|qsr-services/);
 });
 
 test("video previews use optimized lazy thumbnails and exactly the three supplied IDs without tracking parameters", async () => {

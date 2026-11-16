@@ -80,7 +80,18 @@ try {
     await story.scrollIntoViewIfNeeded();
     const thumbnail = story.locator("img");
     await thumbnail.evaluate(el => el.decode());
-    assert.ok(decodeURIComponent(await thumbnail.getAttribute("src")).includes("/site-assets/home/hero-field.webp"));
+    assert.ok(decodeURIComponent(await thumbnail.getAttribute("src")).includes("/site-assets/home/esoko-story-collage.webp"));
+    assert.equal(await page.locator(".qsr-about, .qsr-services").count(), 0);
+    assert.equal(await page.locator(".quiet-signal-opening + .home-impact + .home-platform").count(), 1);
+    const impactImage = page.locator(".home-impact-photo");
+    await impactImage.evaluate(el => el.decode());
+    assert.ok(decodeURIComponent(await impactImage.getAttribute("src")).includes("/site-assets/home/impact-community.webp"));
+    assert.equal(await impactImage.evaluate(el => getComputedStyle(el).objectFit), "contain");
+    assert.ok(await page.locator(".home-impact-value").first().evaluate(el => parseFloat(getComputedStyle(el).fontSize) >= 40));
+    if ([360, 1440].includes(width)) {
+      await story.screenshot({ path: `/tmp/esoko-updated-story-${width}.png` });
+      await page.locator(".home-impact").screenshot({ path: `/tmp/esoko-updated-impact-${width}.png` });
+    }
     assert.equal(await page.locator(".esoko-story-videos iframe").count(), 0, "no video eagerly loaded");
     assert.equal(await page.locator("#contact form").count(), 1, "real contact form retained without submitting");
     const footer = page.locator(".esoko-orange-footer");

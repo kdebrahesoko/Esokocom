@@ -67,7 +67,7 @@ export function StoryVideos() {
               {!thumbnailFailed && (
                 <Image
                   src={featured
-                    ? `${NEXT_BASE_PATH}/site-assets/home/hero-field.webp`
+                    ? `${NEXT_BASE_PATH}/site-assets/home/esoko-story-collage.webp`
                     : `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`}
                   alt=""
                   fill

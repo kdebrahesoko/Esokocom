@@ -65,6 +65,7 @@
   object-fit: cover;
   border-radius: inherit;
 }
+.esoko-story-featured .esoko-story-play img { object-fit: contain; }
 .esoko-story-play-mark {
   position: absolute;
   inset: 50% auto auto 50%;

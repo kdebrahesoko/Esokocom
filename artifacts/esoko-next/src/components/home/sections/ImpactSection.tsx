@@ -16,12 +16,12 @@ const IMPACT_STATS = [
 export function ImpactSection() {
   return (
     <section className="home-impact bg-muted px-4 py-14 md:px-8 md:py-20" aria-labelledby="impact-heading">
-      <div className="mx-auto grid max-w-7xl gap-9 md:grid-cols-[0.86fr_1.14fr] md:items-stretch md:gap-14">
+      <div className="home-impact-layout mx-auto grid max-w-7xl gap-9 md:items-start md:gap-14">
         <div className="relative">
           <Image className="home-impact-photo"
-            src={`${NEXT_BASE_PATH}/site-assets/company-gallery/hands-holding-maize-kernels.webp`}
-            width={969} height={645} sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1440px) 42vw, 526px"
-            alt="Hands gently holding harvested maize kernels." />
+            src={`${NEXT_BASE_PATH}/site-assets/home/impact-community.webp`}
+            width={1024} height={683} sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1279px) calc(100vw - 48px), 640px"
+            alt="A group of people posing together outside a roofed building." />
           <p className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
             <Check aria-hidden="true" size={16} className="shrink-0 text-primary" />
             A closer look at the work behind the numbers
@@ -35,7 +35,7 @@ export function ImpactSection() {
           <div className="grid grid-cols-2 gap-x-5 gap-y-6 md:gap-x-8 md:gap-y-7">
             {IMPACT_STATS.map(stat => (
               <div key={stat.label} className="border-t border-border pt-4">
-                <div className="font-heading text-3xl font-bold tracking-tight text-brand md:text-4xl">
+                <div className="home-impact-value font-heading text-4xl font-bold tracking-tight text-brand md:text-5xl">
                   {stat.end.toLocaleString("en-US")}{stat.suffix}
                 </div>
                 <div className="mt-1 text-sm font-medium leading-5 text-foreground md:text-base">{stat.label}</div>

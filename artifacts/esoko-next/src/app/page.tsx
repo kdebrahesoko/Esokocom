@@ -32,8 +32,8 @@ export default function HomePage() {
             <WhoIsEsokoSection />
           </>
         } />
-        <PlatformDemoSection />
         <ImpactSection />
+        <PlatformDemoSection />
         <CustomerStoriesSection />
         <CareersSection />
         <ContactHandoffSection />

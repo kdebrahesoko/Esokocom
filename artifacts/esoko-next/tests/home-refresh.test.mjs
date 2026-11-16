@@ -51,7 +51,7 @@ test("shared orange footer retains central links and official monochrome social 
 
 test("only the featured story thumbnail is replaced; playback, fallback and video IDs remain", async () => {
   const player = await read("components/home/sections/StoryVideos.tsx");
-  assert.match(player, /src=\{featured\s*\? `\$\{NEXT_BASE_PATH\}\/site-assets\/home\/hero-field\.webp`\s*: `https:\/\/i\.ytimg\.com\/vi\/\$\{video\.id\}\/hqdefault\.jpg`\}/);
+  assert.match(player, /src=\{featured\s*\? `\$\{NEXT_BASE_PATH\}\/site-assets\/home\/esoko-story-collage\.webp`\s*: `https:\/\/i\.ytimg\.com\/vi\/\$\{video\.id\}\/hqdefault\.jpg`\}/);
   for (const id of ["5TRjt4fyrU0", "NIzzcknUmRY", "QJwhX5rIFmg"]) assert.ok(player.includes(id));
   assert.match(player, /onError=/);
   assert.match(player, /youtube-nocookie\.com\/embed/);
@@ -69,4 +69,14 @@ test("homepage refinement preserves live form and screenshot viewer boundaries",
   assert.match(showcase, /showModal\(\)/);
   assert.match(careers, /href=\{siteHref\('\/careers'\)\}/);
   assert.doesNotMatch(careers, /transparenttextures|bg-gradient/);
+});
+
+test("the approved homepage photos are optimized metadata-free WebP copies", async () => {
+  for (const name of ["esoko-story-collage", "impact-community"]) {
+    const data = await readFile(new URL(`../public/site-assets/home/${name}.webp`, import.meta.url));
+    assert.ok(data.length < 150_000, `${name} stays below 150 KB`);
+    assert.equal(data.toString("ascii", 0, 4), "RIFF");
+    assert.equal(data.toString("ascii", 8, 12), "WEBP");
+    assert.doesNotMatch(data.toString("latin1"), /EXIF|XMP |ICCP/);
+  }
 });

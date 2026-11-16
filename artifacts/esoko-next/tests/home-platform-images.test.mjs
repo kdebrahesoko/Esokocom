@@ -53,7 +53,7 @@ test("impact preserves all eight existing metric values and labels in server-ren
   const stats = value => [...value.matchAll(/end:\s*(\d+),\s*suffix:\s*['"]([^'"]+)['"],\s*label:\s*['"]([^'"]+)['"]/g)].map(match => match.slice(1));
   assert.equal(stats(current).length, 8);
   assert.deepEqual(stats(current), stats(original));
-  assert.match(current, /hands-holding-maize-kernels\.webp/);
+  assert.match(current, /impact-community\.webp/);
   assert.match(current, /text-brand/);
   assert.doesNotMatch(current, /use client|CountUp|bg-primary|transparenttextures|Math\.random|Date\.now/);
 });

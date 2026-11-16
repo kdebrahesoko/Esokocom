@@ -5,7 +5,7 @@ import { createHash } from "node:crypto";
 
 const read = path => readFile(new URL(path, import.meta.url), "utf8");
 
-test("the three-slide hero retains server-authored text and the unchanged opening sections", async () => {
+test("the three-slide hero retains server-authored text after the approved section removals", async () => {
   const source = await read("../src/components/home/QuietSignalOpening.tsx");
   const hero = await read("../src/components/home/HomepageHero.tsx");
   const controller = await read("../src/components/home/HeroCarouselClient.tsx");
@@ -15,29 +15,23 @@ test("the three-slide hero retains server-authored text and the unchanged openin
   assert.equal((hero.match(/<h2\b/g) ?? []).length, 2);
   assert.match(controller, /id="top"/);
   assert.match(source, /<HomepageHero \/>/);
-  assert.deepEqual([...source.matchAll(/<section[^>]*id="([^"]+)"/g)].map(m => m[1]), ["about", "services"]);
+  assert.deepEqual([...source.matchAll(/<section[^>]*id="([^"]+)"/g)].map(m => m[1]), []);
   for (const text of [
     "Sustainability, quality and efficiency",
     "Connecting last-mile communities with services through digital innovation",
     "We help organizations improve the quality and efficiency of surveys and last-mile service delivery, and manage development projects seamlessly on one tech-enabled platform.",
-    "The decision is local. Information should meet it there.",
-    "Support for the work around a farm decision.",
-    "Understand what is happening in the field",
-    "Share guidance in useful ways",
-    "Bring market information within reach",
-    "people photo planned",
   ]) assert.ok((source + hero).includes(text), text);
   assert.doesNotMatch(source, /qsr-message-example|<figure[^>]*qsr-hero|HeroCarousel|FloatCard/);
 });
 
-test("the approved source-attributed quote and attribution remain exact", async () => {
+test("the removed local-knowledge quote is absent without changing the original site", async () => {
   const source = await read("../src/components/home/QuietSignalOpening.tsx");
   const original = await read("../../esoko-website/src/data/solutions.ts");
   for (const text of [
     "Now I compare prices from four buyers and choose the best deal.",
     "Mariama Diallo", "Smallholder Maize Farmer", "Northern Region, Ghana",
   ]) {
-    assert.ok(source.includes(text), text);
+    assert.ok(!source.includes(text), text);
     assert.ok(original.includes(text), `Existing-site evidence: ${text}`);
   }
 });
@@ -92,9 +86,8 @@ test("photo styling preserves the approved hero-only orange and gentle reduced-m
   assert.doesNotMatch(css, /@import|scroll-timeline|animation-timeline|DM Sans|Geist/);
 });
 
-test("everything below the hero remains byte-for-byte unchanged", async () => {
+test("the local knowledge and practical services sections remain removed", async () => {
   const source = await read("../src/components/home/QuietSignalOpening.tsx");
-  const lower = source.slice(source.indexOf('      <section className="qsr-about"'));
-  assert.equal(createHash("sha256").update(lower).digest("hex"),
-    "c96ba4c3aa68330436bc91759b725583064d90ee868adc489c2c50f25c320d2b");
+  assert.doesNotMatch(source, /qsr-about|qsr-services|farmerVoice|Local knowledge matters|Practical services/);
+  assert.match(source, /<HomepageHero \/>\s*\{afterHero\}/);
 });

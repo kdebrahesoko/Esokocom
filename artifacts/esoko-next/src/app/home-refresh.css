@@ -97,7 +97,22 @@
 /* Real product screenshots and approved impact photograph remain intact. */
 .home-refined .home-platform { background: hsl(var(--background)); }
 .home-refined .home-impact { background: hsl(var(--muted)); }
-.home-refined .home-impact-photo { border-radius: var(--radius); }
+.esoko-home.home-refined .home-impact-photo {
+  border-radius: var(--radius);
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  object-fit: contain;
+}
+.home-refined .home-impact-value { font-size: clamp(2.5rem, 4vw, 3.5rem); }
+@media (min-width: 1280px) {
+  .home-refined .home-impact > .home-impact-layout {
+    width: min(calc(100% - 3rem), 84rem);
+    max-width: 84rem;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
 /* Existing Embla carousel, with quiet, consistent rather than rainbow tags. */
 .home-refined .home-customer-stories .container > div:first-child { margin-bottom: 2rem; }
 .home-refined .home-customer-stories .rounded-2xl {

@@ -9,11 +9,11 @@ Public sector, industry, and Company pages must not introduce new customer claim
 
 **How to apply:** Prefer authentic field photography supplied for the project over generic stock or synthetic documentary images. Use qualitative, factual copy when figures or biographies are unverified. When no verified customer story exists, show a clear CMS-aware empty state instead of placeholder success stories.
 
-The user approved the “A quiet signal” opening and subsequently approved replacing only its hero with the photo-led design on 2026-11-07. Retain the Quiet Signal about/testimonial and services sections, shared site navigation and all later homepage sections. These are intentional exceptions to original-site parity, not permission for a broader redesign or publication.
+The user approved the “A quiet signal” opening and subsequently approved replacing only its hero with the photo-led design on 2026-11-07. Its original about/testimonial and services retention requirement was subsequently superseded by the explicit removal approval below. These are intentional exceptions to original-site parity, not permission for unrelated redesigns or publication.
 
 **Why:** The approval explicitly limited integration to this opening. Restoring the original carousel for parity would undo that approved decision.
 
-**How to apply:** Keep the remaining Quiet Signal opening when maintaining migration parity elsewhere. The user subsequently explicitly reversed the no-carousel rule for a new three-slide homepage hero: retain the current first slide and add Marketplace and core-service-pillar slides. This does not authorize restoring the archived five-slide carousel. On 2026-11-08 the user confirmed marketing consent for both `Esoko_Market_place_1794145773083.JPG` and `call_centre_1794145773080.jpg`, then approved all three slides' mobile/desktop previews for integration. Preserve this intentional homepage exception without extending consent to other photographs or implying publication approval. The supplied 800,000-smallholder figure is user-provided copy, not independently audited evidence. Do not identify anonymous photographs as the quoted farmer.
+**How to apply:** Preserve the current three-slide hero when maintaining migration parity elsewhere. The user explicitly reversed the earlier no-carousel rule: retain the first slide and add Marketplace and core-service-pillar slides. This does not authorize restoring the archived five-slide carousel. On 2026-11-08 the user confirmed marketing consent for both `Esoko_Market_place_1794145773083.JPG` and `call_centre_1794145773080.jpg`, then approved all three slides' mobile/desktop previews for integration. Preserve this intentional homepage exception without extending consent to other photographs or implying publication approval. The supplied 800,000-smallholder figure is user-provided copy, not independently audited evidence. Do not identify anonymous photographs as the quoted farmer.
 
 The user separately approved adding a dedicated Products & Services discovery section to the Next.js homepage while retaining its existing content.
 
@@ -33,7 +33,13 @@ The user subsequently approved mobile/desktop previews for a streamlined Next.js
 
 **How to apply:** Preserve the shorter homepage during parity work. Keep the Pricing page and footer link, real forms and product screenshots, three Ecosystem children, accessible logo pause/reduced-motion behavior and the existing video IDs. Shared chrome changes apply to Next.js only; approval does not authorize publication or removal of dedicated routes.
 
-The user confirmed on 2026-11-07 that `Hero_page_1794074061165.png` is real photography with consent, and approved the existing mobile darker orange `#C0570C` for the redesigned homepage hero only. Other face-flagged photographs remain unapproved.
+The user later explicitly approved removing “Local knowledge matters” (including its testimonial) and “Practical services”, and placing Impact directly after “Who is Esoko?”. They selected `IMG_0332_1794818382739.JPG` for the enlarged Impact photograph, correcting their initial reference to IMG_0329, and `Esoko_image_1794817680825.png` for the first Esoko Story thumbnail. They confirmed marketing permissions for both, including child guardian consent.
+
+**Why:** These are explicit section-order/removal exceptions and filename-specific permissions, superseding the earlier about/services retention and field-hero-thumbnail choices.
+
+**How to apply:** Preserve this shorter homepage, retain the existing video IDs and other sections, and use optimized metadata-stripped derivatives of these two files. Do not crop people out of the Impact group photo or assume broader image permissions or publication approval.
+
+The user confirmed on 2026-11-07 that `Hero_page_1794074061165.png` is real photography with consent, and approved the existing mobile darker orange `#C0570C` for the redesigned homepage hero only. Other face-flagged photographs remain unapproved unless explicitly covered by a later filename-specific approval here.
 
 **Why:** These are filename-specific consent and narrowly scoped brand approvals, not general permission to reuse portraits or change the website palette.
 
