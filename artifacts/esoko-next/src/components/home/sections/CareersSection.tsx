@@ -3,17 +3,17 @@
 import { motion } from 'framer-motion';
 import { Button } from '@/components/home/ui/button';
 import { siteHref } from '@/lib/site-links';
+import { useReducedMotion } from '@/hooks/use-reduced-motion';
 
 export function CareersSection() {
+  const reduced = useReducedMotion();
   return (
-    <section className="py-24 relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-primary via-[#0a522d] to-[#1F2937]"></div>
-      <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
-      
+    <section className="home-careers py-24 relative overflow-hidden">
       <div className="container mx-auto px-4 relative z-10 text-center">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={reduced ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
+          transition={reduced ? { duration: 0 } : undefined}
           viewport={{ once: true }}
           className="max-w-3xl mx-auto"
         >

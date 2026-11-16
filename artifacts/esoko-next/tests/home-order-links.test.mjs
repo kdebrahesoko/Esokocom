@@ -28,6 +28,6 @@ test("both Get Started controls use ordinary external anchors and retain menu cl
   assert.match(navbar, /<a href=\{GET_STARTED_HREF\} data-testid="nav-get-started" onClick=\{\(\) => setActiveMenu\(null\)\}>/);
   assert.match(navbar, /<a href=\{GET_STARTED_HREF\} data-testid="mobile-get-started" onClick=\{\(\) => setMobileOpen\(false\)\}>/);
   for (const id of ["nav-pricing", "mobile-pricing"]) {
-    assert.match(navbar, new RegExp(`<Link\\s+href="/pricing"[\\s\\S]*?data-testid="${id}"`));
+    assert.ok(!navbar.includes(id), `${id} is absent after the approved navigation simplification`);
   }
 });

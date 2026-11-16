@@ -59,7 +59,7 @@ export function CustomerStoriesSection() {
   }, [emblaApi, onSelect]);
 
   return (
-    <section id="stories" className="py-24 bg-white overflow-hidden">
+    <section id="stories" className="home-customer-stories py-24 bg-white overflow-hidden">
       <div className="container mx-auto px-4 md:px-6">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
           <div>
@@ -127,9 +127,7 @@ export function CustomerStoriesSection() {
           {STORIES.map((_, index) => (
             <button
               key={index}
-              className={`w-2.5 h-2.5 rounded-full transition-colors ${
-                index === selectedIndex ? 'bg-brand' : 'bg-gray-300'
-              }`}
+              className="home-story-dot"
               onClick={() => emblaApi?.scrollTo(index)}
               type="button"
               aria-label={`Go to story ${index + 1}`}

@@ -14,16 +14,17 @@ test("the retained legacy hero preserves its five slides for reference", async (
   assert.match(migrated, /SLIDE_DURATION = 6000/);
 });
 
-test("approved homepage additions and trust relocation preserve other source section order", async () => {
+test("approved streamlined homepage preserves the order of all retained source sections", async () => {
   const original = await readFile(new URL("../../esoko-website/src/pages/HomePage.tsx", import.meta.url), "utf8");
   const migrated = await readFile(new URL("../src/app/page.tsx", import.meta.url), "utf8");
   const sections = s => [...s.matchAll(/<(\w+Section)\s*\/>/g)].map(m => m[1]);
-  const replaced = ["HeroSection", "WhoWeAreSection", "WhyEsokoSection", "TrustSection", "SolutionsSection"];
+  const replaced = ["HeroSection", "WhoWeAreSection", "WhyEsokoSection", "TrustSection", "SolutionsSection",
+    "ProductsServicesSection", "SectorsSection", "DeveloperSection", "ResourcesSection", "LeadershipSection", "PartnersSection"];
   const expected = sections(original).map(s => s === "ContactSection" ? "ContactHandoffSection" : s).filter(s => !replaced.includes(s));
   assert.deepEqual(sections(migrated).filter(s => !["ProductsServicesSection", "SocialFollowSection", "TrustSection", "WhoIsEsokoSection"].includes(s)), expected);
-  assert.equal((migrated.match(/<ProductsServicesSection\s*\/>/g) ?? []).length, 1);
-  assert.ok(migrated.indexOf("<QuietSignalOpening") < migrated.indexOf("<ProductsServicesSection"));
-  assert.ok(migrated.indexOf("<ProductsServicesSection") < migrated.indexOf("<PlatformDemoSection"));
+  for (const removed of replaced.filter(s => !["HeroSection", "WhoWeAreSection", "WhyEsokoSection", "TrustSection"].includes(s))) {
+    assert.ok(!migrated.includes(removed), `${removed} is no longer imported or rendered on the homepage`);
+  }
   assert.doesNotMatch(migrated, /SolutionsSection/);
   assert.match(migrated, /<QuietSignalOpening afterHero=\{\s*<>\s*<TrustSection\s*\/>\s*<WhoIsEsokoSection\s*\/>\s*<\/>\s*\} \/>/);
   assert.equal((migrated.match(/<QuietSignalOpening\b/g) ?? []).length, 1);

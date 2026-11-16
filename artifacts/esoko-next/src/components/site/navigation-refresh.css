@@ -1,0 +1,61 @@
+/* Approved shared navigation: retain the existing menus, routing and focus logic. */
+.site-chrome .esoko-navbar {
+  padding-block: 1rem;
+  background: hsl(var(--background) / .97);
+  color: hsl(var(--foreground));
+  border-bottom: 1px solid hsl(var(--border) / .72);
+  box-shadow: none;
+  backdrop-filter: blur(12px);
+}
+.site-chrome .esoko-navbar > .container {
+  max-width: 83rem;
+  padding-inline: 1.5rem;
+}
+.site-chrome .esoko-navbar [data-testid="nav-logo"] img {
+  width: 132px !important;
+  height: auto !important;
+}
+.site-chrome .esoko-navbar [data-menu-trigger] {
+  min-height: 44px;
+  border-radius: 999px;
+  color: hsl(var(--foreground) / .86);
+  font-weight: 600;
+}
+.site-chrome .esoko-navbar [data-menu-trigger]:hover,
+.site-chrome .esoko-navbar [data-menu-trigger][aria-expanded="true"] {
+  background: hsl(var(--primary) / .07);
+  color: hsl(var(--primary));
+}
+.site-chrome .esoko-navbar :is(
+  [data-testid="nav-get-started"], [data-testid="nav-book-demo"],
+  [data-testid="mobile-get-started"], [data-testid="mobile-book-demo"]
+) {
+  min-height: 48px;
+  border: 0;
+  background: hsl(var(--brand));
+  color: #000;
+  font-weight: 700;
+  padding-inline: 1.35rem;
+}
+.site-chrome .esoko-navbar :is(a, button):focus-visible {
+  outline: 3px solid hsl(var(--primary));
+  outline-offset: 3px;
+}
+.site-chrome .esoko-navbar button[aria-controls="site-mobile-menu"] {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid hsl(var(--border));
+  border-radius: 50%;
+  color: hsl(var(--foreground));
+}
+.site-header .site-header-spacer { height: 80px; }
+@media (max-width: 767px) {
+  .site-chrome .esoko-navbar { padding-block: .75rem; }
+  .site-chrome .esoko-navbar > .container { padding-inline: 1rem; }
+  .site-chrome .esoko-navbar [data-testid="nav-logo"] img { width: 112px !important; }
+  .site-header .site-header-spacer { height: 68px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-chrome .esoko-navbar,
+  .site-chrome .esoko-navbar * { transition-duration: 0s; }
+}

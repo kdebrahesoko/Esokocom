@@ -9,7 +9,7 @@ for (const [input, output] of [
   ["/resources/blog/example?source=home#article", "/esoko-next/resources/blog/example/?source=home#article"],
   ["/careers", "/esoko-next/careers/"],
   ["/careers/senior-software-engineer/", "/esoko-next/careers/senior-software-engineer/"],
-  ["/#solutions", "/esoko-next/#solutions"],
+  ["/#solutions", "/esoko-next/products-services/"],
   ["/#contact", "/esoko-next/#contact"],
   ["/demo", "/esoko-next/demo/"],
   ["#resources", "#resources"],

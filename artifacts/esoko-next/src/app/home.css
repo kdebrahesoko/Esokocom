@@ -12,7 +12,7 @@
   }
   .esoko-home .animate-marquee-paused { animation-play-state: paused; }
 
-  @media (max-width: 767px), (prefers-reduced-motion: reduce) {
+  @media (prefers-reduced-motion: reduce) {
     .esoko-home .partner-logo-track { animation: none; transform: none; }
     .esoko-home .partner-logo-copy { display: none; }
   }

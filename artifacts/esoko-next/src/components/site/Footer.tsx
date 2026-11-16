@@ -2,6 +2,7 @@
 
 import { SiteLink as Link } from '@/components/site/SiteLink';
 import { SocialLinks } from '@/components/site/SocialLinks';
+import './footer-refresh.css';
 
 /*
  * Adapted from the existing site's Footer. The source generated paths such as
@@ -47,19 +48,20 @@ const FOOTER_LINKS: Record<string, { label: string; href: string }[]> = {
 
 export function Footer() {
   return (
-    <footer className="bg-[#1F2937] pt-20 pb-10 text-white/80">
-      <div className="container mx-auto px-4 md:px-6">
+    <footer className="esoko-orange-footer">
+      <div className="esoko-footer-inner">
 
-        <div className="flex flex-col md:flex-row justify-between items-center md:items-start gap-8 mb-16 border-b border-white/10 pb-12">
+        <div className="esoko-footer-top">
           <div className="max-w-sm text-center md:text-left">
-            <Link href="/" className="inline-block mb-4" aria-label="Esoko home">
+            <Link href="/" className="esoko-footer-logo" aria-label="Esoko home">
               <img
                 src="/esoko-next/site-assets/esoko-logo.png"
                 alt="Esoko"
-                style={{ height: '28px', width: 'auto', filter: 'brightness(0) invert(1)' }}
+                width={132}
+                height={44}
               />
             </Link>
-            <p className="text-white/60 font-medium">
+            <p className="esoko-footer-tagline">
               Empowering Farmers. Transforming Agriculture. Restoring Earth.
             </p>
           </div>
@@ -69,16 +71,16 @@ export function Footer() {
           </div>
         </div>
 
-        <nav aria-label="Footer" className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 mb-16">
+        <nav aria-label="Footer" className="esoko-footer-columns">
           {Object.entries(FOOTER_LINKS).map(([category, links]) => (
             <div key={category}>
-              <h2 className="font-heading font-bold text-white mb-4 text-base">{category}</h2>
-              <ul className="space-y-3">
+              <h2>{category}</h2>
+              <ul>
                 {links.map(link => (
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="text-sm text-white/60 hover:text-white transition-colors"
+                      className="esoko-footer-link"
                     >
                       {link.label}
                     </Link>
@@ -89,11 +91,11 @@ export function Footer() {
           ))}
         </nav>
 
-        <p className="text-sm text-white/60 mb-6">
+        <p className="esoko-footer-disclosure">
           Migration preview · noindex. Public content is available here.
           Contact, demo requests and applications stay here. Staff login and admin open the existing website.
         </p>
-        <div className="flex flex-col sm:flex-row justify-between items-center pt-8 border-t border-white/10 text-sm text-white/40">
+        <div className="esoko-footer-bottom">
           <p>© 2025 Esoko. All rights reserved.</p>
           <p className="mt-2 sm:mt-0">Accra, Ghana</p>
         </div>

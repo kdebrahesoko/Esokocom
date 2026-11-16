@@ -15,6 +15,17 @@ export const SITE_ROUTES = {
 };
 export const NEXT_BASE_PATH = SITE_ROUTES.previewBasePath;
 
+/** Compatibility destinations for homepage sections intentionally removed. */
+export const HOME_SECTION_DESTINATIONS: Readonly<Record<string, string>> = {
+  solutions: "/products-services/",
+  "products-services": "/products-services/",
+  sectors: "/sectors/",
+  developers: "/products-services/#software-dev",
+  resources: "/resources/",
+  leadership: "/company/#team",
+  partners: "/company/#partners",
+};
+
 export function existingSiteHref(path: string): string {
   return `${SITE_ROUTES.existingSiteBase}${path.startsWith("/") ? path : `/${path}`}`;
 }
@@ -35,6 +46,11 @@ function isMigratedPath(path: string): boolean {
 }
 
 export function siteHref(href: string): string {
+  // Bare fragment links belong to the current page and must not be rewritten.
+  const localHref = href.startsWith(NEXT_BASE_PATH + "/") ? href.slice(NEXT_BASE_PATH.length) : href;
+  const homeSection = /^\/#([^?]+)$/.exec(localHref)?.[1];
+  const destination = homeSection && HOME_SECTION_DESTINATIONS[homeSection];
+  if (destination) return siteHref(destination);
   if (href === "/#contact") return CONTACT_HREF;
   // External URLs, protocol-relative URLs, mailto/tel and bare "#anchor" pass through.
   if (!href.startsWith("/") || href.startsWith("//")) return href;

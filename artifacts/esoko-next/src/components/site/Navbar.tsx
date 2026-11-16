@@ -1,4 +1,5 @@
 'use client';
+import './navigation-refresh.css';
 import { usesOverlayHeader } from '@/lib/hero-landings';
 
 import { useState, useEffect, useRef, useCallback } from 'react';
@@ -221,7 +222,7 @@ export function Navbar() {
       ref={navRef}
       aria-label="Main"
       onBlur={onNavBlur}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`esoko-navbar fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolledOrMenuOpen
           ? 'bg-white/95 backdrop-blur-md shadow-sm py-3'
           : 'bg-transparent py-5'
@@ -258,16 +259,6 @@ export function Navbar() {
               onToggle={() => toggle('Resources')}
               onClose={() => setActiveMenu(null)}
             />
-            <Link
-              href="/pricing"
-              onClick={() => { setActiveMenu(null); window.scrollTo(0, 0); }}
-              className={`px-4 py-2 rounded-md font-medium text-sm transition-colors focus-visible:ring-2 focus-visible:ring-brand ${
-                isScrolledOrMenuOpen ? 'text-foreground/80 hover:text-brand' : 'text-white/90 hover:text-white'
-              }`}
-              data-testid="nav-pricing"
-            >
-              Pricing
-            </Link>
           </div>
 
           {/* Book a Demo + Staff Login */}
@@ -365,14 +356,6 @@ export function Navbar() {
               ))}
               {/* Resources mobile section */}
               <ResourcesMobileSection onClose={() => setMobileOpen(false)} />
-              <Link
-                href="/pricing"
-                onClick={() => { setMobileOpen(false); window.scrollTo(0, 0); }}
-                className="px-3 py-2.5 rounded-xl text-sm font-medium text-gray-700 hover:bg-brand/5 hover:text-brand"
-                data-testid="mobile-pricing"
-              >
-                Pricing
-              </Link>
               <Button asChild className="w-full bg-brand hover:bg-brand/80 text-white rounded-full mt-2">
                 <a href={GET_STARTED_HREF} data-testid="mobile-get-started" onClick={() => setMobileOpen(false)}>
                   Get Started

@@ -39,12 +39,12 @@ test("platform viewer has keyboard tabs, dialog, loading, failure and retry stat
   assert.match(css, /:focus-visible/);
 });
 
-test("removed section keeps the old Solutions anchor on the retained products discovery section", async () => {
+test("removed product sections hand off old Solutions links through the central route map", async () => {
   const home = await readFile(new URL("../src/app/page.tsx", import.meta.url), "utf8");
-  const products = await source("ProductsServicesSection.tsx");
+  const { siteHref } = await import("../src/lib/site-links.ts");
   assert.doesNotMatch(home, /SolutionsSection/);
-  assert.match(home, /<ProductsServicesSection \/>/);
-  assert.match(products, /id="solutions"/);
+  assert.doesNotMatch(home, /ProductsServicesSection/);
+  assert.equal(siteHref("/#solutions"), "/esoko-next/products-services/");
 });
 
 test("impact preserves all eight existing metric values and labels in server-rendered content", async () => {

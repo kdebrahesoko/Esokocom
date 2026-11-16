@@ -1,0 +1,85 @@
+/* Main Esoko orange + black: 5.11:1, unlike white or the lighter foreground token. */
+.site-chrome .esoko-orange-footer {
+  /* Leave room for the existing fixed WhatsApp shortcut without covering credits. */
+  padding: 3.5rem 0 5.5rem;
+  background: hsl(var(--brand));
+  color: #000;
+}
+.esoko-orange-footer .esoko-footer-inner {
+  width: min(calc(100% - 3rem), 74rem);
+  margin-inline: auto;
+}
+.esoko-orange-footer .esoko-footer-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgb(0 0 0 / .25);
+}
+.esoko-orange-footer .esoko-footer-logo {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: .25rem .4rem;
+  margin-bottom: .9rem;
+  border-radius: .3rem;
+  background: hsl(var(--background));
+}
+.esoko-orange-footer .esoko-footer-logo img { width: 132px; height: auto; }
+.esoko-orange-footer .esoko-footer-tagline { max-width: 22rem; font-weight: 600; line-height: 1.6; }
+.esoko-orange-footer .esoko-social-footer-title { font-weight: 700; }
+.esoko-orange-footer .esoko-social-footer-icons { gap: .4rem; }
+.esoko-orange-footer .esoko-social-footer-link {
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgb(0 0 0 / .4);
+  border-radius: 50%;
+  color: #000;
+}
+.esoko-orange-footer .esoko-social-footer-link:hover,
+.esoko-orange-footer .esoko-social-footer-link:focus-visible { color: #000; background: rgb(0 0 0 / .08); }
+.esoko-orange-footer .esoko-footer-columns {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.5rem;
+  padding-block: 2.25rem;
+}
+.esoko-orange-footer .esoko-footer-columns h2 {
+  margin-bottom: .5rem;
+  color: #000;
+  font-family: var(--app-font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+}
+.esoko-orange-footer .esoko-footer-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  font-size: .88rem;
+  font-weight: 500;
+  color: #000;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: .2rem;
+}
+.esoko-orange-footer .esoko-footer-link:hover { text-decoration-color: currentColor; }
+.esoko-orange-footer .esoko-footer-disclosure { margin-bottom: 1.2rem; font-size: .8rem; line-height: 1.6; }
+.esoko-orange-footer .esoko-footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-top: 1px solid rgb(0 0 0 / .25);
+  padding-top: 1.2rem;
+  font-size: .78rem;
+}
+.esoko-orange-footer :is(a, button):focus-visible { outline: 3px solid #000; outline-offset: 3px; }
+@media (max-width: 767px) {
+  .site-chrome .esoko-orange-footer { padding-top: 2.5rem; }
+  .esoko-orange-footer .esoko-footer-inner { width: calc(100% - 2rem); }
+  .esoko-orange-footer .esoko-footer-top { flex-direction: column; gap: 1.5rem; }
+  .esoko-orange-footer .esoko-footer-top > div { text-align: left; }
+  .esoko-orange-footer .esoko-footer-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1rem; }
+  .esoko-orange-footer .esoko-footer-bottom { flex-direction: column; align-items: flex-start; gap: .45rem; }
+}

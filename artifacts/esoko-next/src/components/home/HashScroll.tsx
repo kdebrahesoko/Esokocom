@@ -1,18 +1,36 @@
 'use client';
 
 import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
+import { HOME_SECTION_DESTINATIONS } from '@/lib/site-links';
 
 /** Source HomePage behaviour: jump to the URL hash section after first render. */
 export function HashScroll() {
+  const router = useRouter();
   useEffect(() => {
-    const id = window.location.hash.slice(1);
-    if (!id) return;
-    let decoded: string;
-    try { decoded = decodeURIComponent(id); } catch { return; }
-    const frame = requestAnimationFrame(() => {
-      document.getElementById(decoded)?.scrollIntoView({ behavior: 'auto', block: 'start' });
-    });
-    return () => cancelAnimationFrame(frame);
-  }, []);
+    let frame: number | undefined;
+    function followHash() {
+      if (frame !== undefined) cancelAnimationFrame(frame);
+      const id = window.location.hash.slice(1);
+      if (!id) return;
+      let decoded: string;
+      try { decoded = decodeURIComponent(id); } catch { return; }
+      const destination = HOME_SECTION_DESTINATIONS[decoded];
+      if (destination) {
+        // Next's router adds basePath itself, unlike ordinary <a href> values.
+        router.replace(destination);
+        return;
+      }
+      frame = requestAnimationFrame(() => {
+        document.getElementById(decoded)?.scrollIntoView({ behavior: 'auto', block: 'start' });
+      });
+    }
+    followHash();
+    window.addEventListener('hashchange', followHash);
+    return () => {
+      if (frame !== undefined) cancelAnimationFrame(frame);
+      window.removeEventListener('hashchange', followHash);
+    };
+  }, [router]);
   return null;
 }

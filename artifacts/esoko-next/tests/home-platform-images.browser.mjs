@@ -15,8 +15,8 @@ try {
       ["GET", "HEAD", "OPTIONS"].includes(route.request().method()) ? route.continue() : route.abort());
     assert.equal((await page.goto(origin + "/esoko-next/", { waitUntil: "networkidle" })).status(), 200);
     assert.equal(await page.getByText("Our Platform. Your Impact.", { exact: true }).count(), 0);
-    assert.equal(await page.locator("#solutions").count(), 1);
-    assert.equal(await page.locator("#products-services #solutions").count(), 1);
+    assert.equal(await page.locator("#solutions").count(), 0);
+    assert.equal(await page.locator("#products-services").count(), 0);
     assert.equal(await page.locator("h1").count(), 1);
     const panel = page.getByRole("tabpanel", { name: "Maps", exact: true });
     await page.locator("#demo").scrollIntoViewIfNeeded();

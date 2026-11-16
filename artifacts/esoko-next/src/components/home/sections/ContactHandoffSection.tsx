@@ -5,6 +5,7 @@ import { MapPin, Phone, PhoneCall, Mail } from 'lucide-react';
 import { Button } from '@/components/home/ui/button';
 import { DEMO_HREF } from '@/lib/site-links';
 import { ContactForm } from '@/components/forms/ContactForm';
+import { useReducedMotion } from '@/hooks/use-reduced-motion';
 
 /*
  * Migrated source ContactSection (name kept for homepage parity). Same heading,
@@ -12,14 +13,16 @@ import { ContactForm } from '@/components/forms/ContactForm';
  * which posts to the existing /api/contact. Demo CTAs go to the /demo page.
  */
 export function ContactHandoffSection() {
+  const reduced = useReducedMotion();
   return (
     <section id="contact" className="py-24 bg-white relative">
       <div className="container mx-auto px-4 md:px-6 max-w-6xl">
         <div className="grid lg:grid-cols-2 gap-16 items-start">
 
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
+            initial={reduced ? false : { opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
+            transition={reduced ? { duration: 0 } : undefined}
             viewport={{ once: true }}
           >
             <h2 className="text-4xl md:text-5xl font-heading font-bold text-foreground mb-4">
@@ -47,8 +50,9 @@ export function ContactHandoffSection() {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={reduced ? false : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
+            transition={reduced ? { duration: 0 } : undefined}
             viewport={{ once: true }}
             className="bg-gray-50 rounded-3xl border border-gray-100 p-8"
           >

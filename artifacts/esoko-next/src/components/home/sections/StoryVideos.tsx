@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ExternalLink, Play, X } from "lucide-react";
+import { NEXT_BASE_PATH } from "@/lib/site-links";
 
 const videos = [
   { id: "5TRjt4fyrU0", title: "Transforming Agriculture with Technology – The Esoko Story" },
@@ -65,7 +66,9 @@ export function StoryVideos() {
             >
               {!thumbnailFailed && (
                 <Image
-                  src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`}
+                  src={featured
+                    ? `${NEXT_BASE_PATH}/site-assets/home/hero-field.webp`
+                    : `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`}
                   alt=""
                   fill
                   sizes={featured

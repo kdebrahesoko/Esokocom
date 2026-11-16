@@ -97,12 +97,12 @@ function LogoCard({
 
   const imgCls = reduced
     ? // Static: show at full opacity, no filter transition
-      'h-10 w-auto max-w-[110px] object-contain'
+      'partner-logo-image object-contain'
     : // Animated: greyscale default, colour on hover
-      'h-10 w-auto max-w-[110px] object-contain grayscale opacity-75 transition-[filter,opacity] duration-[350ms] ease-out group-hover:grayscale-0 group-hover:opacity-100';
+      'partner-logo-image object-contain';
 
   return (
-    <motion.div {...cardProps(reduced, inView, index)} className={cardCls}>
+    <motion.div {...cardProps(reduced, inView, index)} className={`partner-logo-card ${cardCls}`}>
       <img
         src={`${ASSET_BASE}${logo.src}`}
         alt={logo.alt}
@@ -193,7 +193,7 @@ export function TrustSection() {
 
       {/* ── Logo showcase ──────────────────────────────────────────── */}
       {!reduced && (
-        <div className="hidden md:flex justify-center mb-4">
+        <div className="flex justify-center mb-4">
           <button
             type="button"
             onClick={() => setUserPaused(value => !value)}
@@ -204,10 +204,10 @@ export function TrustSection() {
           </button>
         </div>
       )}
-      <p className="md:hidden text-center text-sm text-emerald-800 mb-4">
+      {reduced && <p className="text-center text-sm text-emerald-800 mb-4">
         Swipe to explore our partners
-      </p>
-      {/* Auto-scroll on desktop; touch and keyboard scrolling on mobile. */}
+      </p>}
+      {/* Auto-scroll at all widths; reduced motion remains manually scrollable. */}
         <div
           className="partner-logo-viewport w-full overflow-x-auto hide-scrollbar py-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
           onMouseEnter={() => setPaused(true)}

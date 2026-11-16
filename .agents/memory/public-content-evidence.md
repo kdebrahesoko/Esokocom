@@ -19,13 +19,19 @@ The user separately approved adding a dedicated Products & Services discovery se
 
 **Why:** Visitors should discover the products without having to use the navigation; this addition is another intentional exception to original-site homepage parity.
 
-**How to apply:** Preserve the added discovery section during parity maintenance. Its approval does not authorize redesigning the existing hero or removing other homepage sections.
+**How to apply:** This discovery-section requirement was superseded by the later approved streamlined-homepage design below; keep its dedicated destination, not its homepage instance.
 
 The user subsequently approved removing the homepage “Our Platform. Your Impact.” section, replacing the demo widgets with the five supplied product screenshots, and the photo-led orange-accented impact preview.
 
-**Why:** This is an explicit homepage parity exception that removes duplicated product presentation; the separate Products & Services discovery section must remain. Preview approval does not independently substantiate the retained impact metrics.
+**Why:** This is an explicit homepage parity exception that removes duplicated product presentation. The later streamlined-homepage approval also removes the separate Products & Services discovery section. Preview approval does not independently substantiate the retained impact metrics.
 
 **How to apply:** Preserve this specific removal and the approved screenshot/impact presentation during future parity work. Keep the survey access code concealed in public derivatives, retain original uploads privately, and do not infer approval for other section removals or publication.
+
+The user subsequently approved mobile/desktop previews for a streamlined Next.js homepage: remove homepage Products & Services, Built for Every Sector, Build on Esoko, Knowledge & Insights, Our Leadership Team and Our Partners; refine retained sections; use larger full-colour scrolling trust logos, a shared orange footer, and navigation without Pricing. Approval also confirms reusing the consented field-hero image as the first Esoko Story thumbnail.
+
+**Why:** This explicitly supersedes earlier homepage preservation/discovery requirements, not the availability of dedicated pages or their content.
+
+**How to apply:** Preserve the shorter homepage during parity work. Keep the Pricing page and footer link, real forms and product screenshots, three Ecosystem children, accessible logo pause/reduced-motion behavior and the existing video IDs. Shared chrome changes apply to Next.js only; approval does not authorize publication or removal of dedicated routes.
 
 The user confirmed on 2026-11-07 that `Hero_page_1794074061165.png` is real photography with consent, and approved the existing mobile darker orange `#C0570C` for the redesigned homepage hero only. Other face-flagged photographs remain unapproved.
 

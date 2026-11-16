@@ -15,7 +15,7 @@ const IMPACT_STATS = [
 
 export function ImpactSection() {
   return (
-    <section className="bg-muted px-4 py-14 md:px-8 md:py-20" aria-labelledby="impact-heading">
+    <section className="home-impact bg-muted px-4 py-14 md:px-8 md:py-20" aria-labelledby="impact-heading">
       <div className="mx-auto grid max-w-7xl gap-9 md:grid-cols-[0.86fr_1.14fr] md:items-stretch md:gap-14">
         <div className="relative">
           <Image className="home-impact-photo"

@@ -1,0 +1,72 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { siteHref, HOME_SECTION_DESTINATIONS } from "../src/lib/site-links.ts";
+
+const read = path => readFile(new URL(`../src/${path}`, import.meta.url), "utf8");
+
+test("every removed homepage fragment has a central, real destination", async () => {
+  for (const [fragment, path] of Object.entries(HOME_SECTION_DESTINATIONS)) {
+    assert.equal(siteHref(`/#${fragment}`), siteHref(path));
+    assert.equal(siteHref(`/esoko-next/#${fragment}`), siteHref(path));
+  }
+  assert.equal(siteHref("#resources"), "#resources", "non-homepage local anchors are untouched");
+  assert.equal(siteHref("/company#partners"), "/esoko-next/company/#partners");
+  const hash = await read("components/home/HashScroll.tsx");
+  assert.match(hash, /HOME_SECTION_DESTINATIONS\[decoded\]/);
+  assert.match(hash, /router\.replace\(destination\)/);
+  assert.doesNotMatch(hash, /router\.replace\(siteHref/);
+  assert.match(hash, /removeEventListener\('hashchange'/);
+});
+
+test("logo scrolling includes mobile, pause controls, full-colour marks and reduced-motion fallback", async () => {
+  const component = await read("components/home/sections/TrustSection.tsx");
+  const utilities = await read("app/home.css");
+  const css = await read("app/home-refresh.css");
+  assert.doesNotMatch(utilities, /@media \(max-width: 767px\), \(prefers-reduced-motion/);
+  assert.match(utilities, /@media \(prefers-reduced-motion: reduce\)/);
+  assert.match(component, /className="flex justify-center mb-4"/);
+  assert.match(component, /aria-pressed=\{userPaused\}/);
+  assert.match(component, /onMouseEnter=.*setPaused\(true\)/);
+  assert.match(component, /onFocus=.*setPaused\(true\)/);
+  assert.match(component, /aria-hidden=\{i >= LOGOS\.length \? true : undefined\}/);
+  assert.doesNotMatch(component, /grayscale opacity-75/);
+  assert.match(css, /partner-logo-image[^}]*opacity: 1; filter: none/);
+  assert.match(css, /partner-logo-copy \{ display: none/);
+});
+
+test("shared orange footer retains central links and official monochrome social icons", async () => {
+  const footer = await read("components/site/Footer.tsx");
+  const css = await read("components/site/footer-refresh.css");
+  const nav = await read("components/site/Navbar.tsx");
+  assert.match(footer, /className="esoko-orange-footer"/);
+  assert.match(footer, /label: 'Pricing', href: '\/pricing'/);
+  assert.match(footer, /<SocialLinks compact \/>/);
+  assert.doesNotMatch(footer, /filter:|invert\(/);
+  assert.match(css, /background: hsl\(var\(--brand\)\)/);
+  assert.match(css, /color: #000/);
+  assert.match(css, /min-height: 44px/);
+  assert.doesNotMatch(nav, /href="\/pricing"|nav-pricing|mobile-pricing/);
+});
+
+test("only the featured story thumbnail is replaced; playback, fallback and video IDs remain", async () => {
+  const player = await read("components/home/sections/StoryVideos.tsx");
+  assert.match(player, /src=\{featured\s*\? `\$\{NEXT_BASE_PATH\}\/site-assets\/home\/hero-field\.webp`\s*: `https:\/\/i\.ytimg\.com\/vi\/\$\{video\.id\}\/hqdefault\.jpg`\}/);
+  for (const id of ["5TRjt4fyrU0", "NIzzcknUmRY", "QJwhX5rIFmg"]) assert.ok(player.includes(id));
+  assert.match(player, /onError=/);
+  assert.match(player, /youtube-nocookie\.com\/embed/);
+  assert.match(player, /if \(event\.key === "Escape"/);
+});
+
+test("homepage refinement preserves live form and screenshot viewer boundaries", async () => {
+  const home = await read("app/page.tsx");
+  const contact = await read("components/home/sections/ContactHandoffSection.tsx");
+  const careers = await read("components/home/sections/CareersSection.tsx");
+  const showcase = await read("components/home/sections/PlatformDemoSection.tsx");
+  assert.match(home, /home-refined/);
+  assert.match(contact, /<ContactForm \/>/);
+  assert.match(showcase, /role="tablist"/);
+  assert.match(showcase, /showModal\(\)/);
+  assert.match(careers, /href=\{siteHref\('\/careers'\)\}/);
+  assert.doesNotMatch(careers, /transparenttextures|bg-gradient/);
+});
