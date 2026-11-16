@@ -87,6 +87,12 @@ The user approved the Marketplace mobile/desktop redesign previews for Next.js i
 
 **How to apply:** Preserve the approved Marketplace presentation rather than restoring the generic solution template for parity. Keep other solution pages unchanged, retain the internal Marketplace navigation destination, and distinguish it from the external platform launch. The supplied supplier-verification claim remains user-provided copy, not independently verified product evidence. Preview approval is not authorization to publish.
 
+On 2026-11-16 the user confirmed marketing permission for `Gemini_Generated_Image_7jjxsf7jjxsf7jjx_1794820643940.jpg`, `IMG_0282_1794820916789.JPG` and `IMG_8572_1794821046590.HEIC`, including child guardian consent. They confirmed the Gemini-labelled thumbnail contains “Only real approved photos.”
+
+**Why:** These are explicit filename-specific confirmations for the expanded homepage evolution story; the Gemini filename alone is not proof that its people were generated.
+
+**How to apply:** Treat authenticity as user-confirmed, not independently verified. Use metadata-stripped optimized copies, convert HEIC before browser use, and obtain design-preview approval before integrating the expanded introduction. Do not extend consent to unrelated uploads or infer publication approval.
+
 The user identifies SikaFields as “our project”; its supplied public reference is https://www.sikafields.net/.
 
 **Why:** SikaFields should be presented as related to Esoko, not as an unrelated third-party customer. That relationship does not establish a particular legal structure or independently prove carbon-credit or financial claims.
