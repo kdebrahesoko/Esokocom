@@ -51,7 +51,7 @@ test("shared orange footer retains central links and official monochrome social 
 
 test("only the featured story thumbnail is replaced; playback, fallback and video IDs remain", async () => {
   const player = await read("components/home/sections/StoryVideos.tsx");
-  assert.match(player, /src=\{featured\s*\? `\$\{NEXT_BASE_PATH\}\/site-assets\/home\/esoko-story-collage\.webp`\s*: `https:\/\/i\.ytimg\.com\/vi\/\$\{video\.id\}\/hqdefault\.jpg`\}/);
+  assert.match(player, /src=\{featured\s*\? `\$\{NEXT_BASE_PATH\}\/site-assets\/home\/evolution-thumbnail\.webp`\s*: `https:\/\/i\.ytimg\.com\/vi\/\$\{video\.id\}\/hqdefault\.jpg`\}/);
   for (const id of ["5TRjt4fyrU0", "NIzzcknUmRY", "QJwhX5rIFmg"]) assert.ok(player.includes(id));
   assert.match(player, /onError=/);
   assert.match(player, /youtube-nocookie\.com\/embed/);
@@ -72,7 +72,7 @@ test("homepage refinement preserves live form and screenshot viewer boundaries",
 });
 
 test("the approved homepage photos are optimized metadata-free WebP copies", async () => {
-  for (const name of ["esoko-story-collage", "impact-community"]) {
+  for (const name of ["esoko-story-collage", "impact-community", "evolution-thumbnail", "evolution-ribbon-cutting", "evolution-esoko-group"]) {
     const data = await readFile(new URL(`../public/site-assets/home/${name}.webp`, import.meta.url));
     assert.ok(data.length < 150_000, `${name} stays below 150 KB`);
     assert.equal(data.toString("ascii", 0, 4), "RIFF");

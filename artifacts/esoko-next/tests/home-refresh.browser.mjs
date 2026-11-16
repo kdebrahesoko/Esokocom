@@ -80,7 +80,7 @@ try {
     await story.scrollIntoViewIfNeeded();
     const thumbnail = story.locator("img");
     await thumbnail.evaluate(el => el.decode());
-    assert.ok(decodeURIComponent(await thumbnail.getAttribute("src")).includes("/site-assets/home/esoko-story-collage.webp"));
+    assert.ok(decodeURIComponent(await thumbnail.getAttribute("src")).includes("/site-assets/home/evolution-thumbnail.webp"));
     assert.equal(await page.locator(".qsr-about, .qsr-services").count(), 0);
     assert.equal(await page.locator(".quiet-signal-opening + .home-impact + .home-platform").count(), 1);
     const impactImage = page.locator(".home-impact-photo");

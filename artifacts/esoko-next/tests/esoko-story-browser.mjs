@@ -28,8 +28,8 @@ try {
     const response = await page.goto(`${origin}/esoko-next/`, { waitUntil: "networkidle" });
     assert.equal(response.status(), 200);
     const html = await response.text();
-    assert.ok(html.includes("Who is Esoko?"));
-    assert.ok(html.includes("Esoko was founded in 2008"));
+    assert.ok(html.includes("Evolution into Comprehensive Rural Management Solutions"));
+    assert.ok(html.includes("Esoko, established in 2008 as a social enterprise"));
     assert.ok(html.includes('property="og:title"'));
     assert.equal(await page.locator("#who-is-esoko").count(), 1);
     assert.equal(await page.locator("#who-is-esoko").evaluate(section =>
@@ -40,6 +40,16 @@ try {
       /(^|\.)youtube(-nocookie)?\.com$|(^|\.)googlevideo\.com$/.test(new URL(url).hostname)), []);
 
     const section = page.locator("#who-is-esoko");
+    assert.equal(await section.locator(".esoko-story-layout").evaluate(el => getComputedStyle(el).alignItems), "start");
+    assert.deepEqual(await section.evaluate(el => [
+      getComputedStyle(el.querySelector(".esoko-story-copy p")).color,
+      getComputedStyle(el).color,
+    ]).then(([paragraph, sectionColor]) => [paragraph === sectionColor]), [true]);
+    assert.equal(await section.locator(".esoko-story-copy > p").count(), 3);
+    assert.equal(await section.locator("img").count(), 5);
+    assert.equal(await page.locator(".quiet-signal-opening + .home-impact").count(), 1);
+    const featuredThumbnail = section.locator(".esoko-story-featured img");
+    assert.ok(decodeURIComponent(await featuredThumbnail.getAttribute("src")).includes("/site-assets/home/evolution-thumbnail.webp"));
     for (const img of await section.locator("img").all()) {
       await img.scrollIntoViewIfNeeded();
       await img.evaluate(element => element.decode());
@@ -82,7 +92,7 @@ try {
   // A failed optimizer/thumbnail must not remove the accessible play control.
   const failureContext = await browser.newContext({ viewport: { width: 360, height: 1000 } });
   await failureContext.route(/\/_next\/image\/?\?/, route =>
-    route.request().url().includes("i.ytimg.com") ? route.abort() : route.continue());
+    route.request().url().includes("evolution-thumbnail.webp") ? route.abort() : route.continue());
   const page = await failureContext.newPage();
   await page.goto(`${origin}/esoko-next/`, { waitUntil: "networkidle" });
   const failedVideo = page.locator("#who-is-esoko .esoko-story-featured");

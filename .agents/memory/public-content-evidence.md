@@ -91,7 +91,7 @@ On 2026-11-16 the user confirmed marketing permission for `Gemini_Generated_Imag
 
 **Why:** These are explicit filename-specific confirmations for the expanded homepage evolution story; the Gemini filename alone is not proof that its people were generated.
 
-**How to apply:** Treat authenticity as user-confirmed, not independently verified. Use metadata-stripped optimized copies, convert HEIC before browser use, and obtain design-preview approval before integrating the expanded introduction. Do not extend consent to unrelated uploads or infer publication approval.
+**How to apply:** Treat authenticity as user-confirmed, not independently verified. The user approved the mobile/desktop evolution-story previews for homepage integration: retain their full three-paragraph copy, “Since 2008” detail, Company link, three video IDs and both supporting photographs, with Trust before the section and Impact immediately after. This supersedes the earlier short “Who is Esoko?” copy and thumbnail selection. Use metadata-stripped optimized copies and convert HEIC before browser use. Do not extend consent to unrelated uploads or infer publication approval.
 
 The user identifies SikaFields as “our project”; its supplied public reference is https://www.sikafields.net/.
 

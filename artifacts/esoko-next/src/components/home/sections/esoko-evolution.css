@@ -1,0 +1,83 @@
+/* Approved evolution-story preview, scoped to the homepage introduction. */
+.evolution-story { padding: 5rem 2rem; }
+.evolution-inner { max-width: 74rem; margin-inline: auto; }
+.evolution-heading {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  gap: 3rem;
+  padding-bottom: 3rem;
+  margin-bottom: 3rem;
+  border-bottom: 1px solid hsl(var(--border));
+  align-items: start;
+}
+.evolution-since {
+  margin: .5rem 0 0;
+  padding-left: 1rem;
+  border-left: .25rem solid hsl(var(--brand));
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.evolution-since span {
+  display: block;
+  font-family: var(--app-font-heading);
+  font-size: 2rem;
+  line-height: 1.3;
+  font-weight: 700;
+}
+.evolution-heading h2 {
+  margin: 0;
+  max-width: 56rem;
+  font-family: var(--app-font-heading);
+  font-size: clamp(2rem, 3.2vw, 3rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+.evolution-story .evolution-body {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 4rem;
+}
+.evolution-story .esoko-story-copy { padding-top: 0; }
+.evolution-story .esoko-story-copy p {
+  margin: 0 0 1.5rem;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+.evolution-story .esoko-story-copy p:first-child { font-size: 1.125rem; line-height: 1.75; }
+.evolution-story .esoko-story-about-link { margin-top: .5rem; }
+.evolution-story .esoko-story-featured h3 { font-size: 1.125rem; }
+.evolution-story .esoko-story-secondary { gap: 1rem; margin-top: 2rem; }
+.evolution-story .esoko-story-videos { min-width: 0; }
+.evolution-photographs {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+  margin-top: 4rem;
+}
+.evolution-photographs figure { margin: 0; min-width: 0; }
+.evolution-photographs figure:nth-child(2) { padding-top: 3rem; }
+.evolution-photographs img { display: block; max-width: 100%; width: 100%; height: auto; border-radius: var(--radius); }
+.evolution-photographs figcaption {
+  margin-top: 1rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: hsl(var(--foreground));
+}
+@media (max-width: 1023px) {
+  .evolution-heading { grid-template-columns: 6rem minmax(0, 1fr); gap: 2rem; }
+  .evolution-story .evolution-body { gap: 2rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media (max-width: 767px) {
+  .evolution-story { padding: 3rem 1.5rem; }
+  .evolution-heading { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding-bottom: 2rem; margin-bottom: 2rem; }
+  .evolution-since { margin-top: 0; display: flex; align-items: baseline; gap: .5rem; }
+  .evolution-since span { font-size: 1.5rem; }
+  .evolution-heading h2 { font-size: 2rem; line-height: 1.25; text-wrap: initial; }
+  .evolution-story .evolution-body { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+  .evolution-story .esoko-story-copy p { font-size: 1rem; line-height: 1.75; }
+  .evolution-photographs { grid-template-columns: minmax(0, 1fr); gap: 2rem; margin-top: 3rem; }
+  .evolution-photographs figure:nth-child(2) { padding-top: 0; }
+  .evolution-story .esoko-story-secondary { grid-template-columns: minmax(0, 1fr); }
+}

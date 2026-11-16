@@ -67,7 +67,7 @@ export function StoryVideos() {
               {!thumbnailFailed && (
                 <Image
                   src={featured
-                    ? `${NEXT_BASE_PATH}/site-assets/home/esoko-story-collage.webp`
+                    ? `${NEXT_BASE_PATH}/site-assets/home/evolution-thumbnail.webp`
                     : `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`}
                   alt=""
                   fill

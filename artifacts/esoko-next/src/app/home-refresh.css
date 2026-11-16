@@ -78,11 +78,11 @@
 .home-refined .partner-logo-card:hover { transform: none; box-shadow: 0 2px 12px hsl(var(--foreground) / .06); }
 .home-refined .partner-logo-image { width: auto; height: auto; max-width: 100%; max-height: 5.2rem; opacity: 1; filter: none; }
 /* Editorial introduction and retained local-knowledge / practical-services content. */
-.home-refined .esoko-story-introduction { padding: clamp(3.6rem, 7vw, 6rem) 1.5rem; }
-.home-refined .esoko-story-layout { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(2rem, 6vw, 5.5rem); align-items: center; }
-.home-refined .esoko-story-copy { padding-top: 0; }
-.home-refined .esoko-story-copy h2 { font-size: clamp(2.4rem, 4vw, 3.25rem); }
-.home-refined .esoko-story-copy p { color: hsl(var(--muted-foreground)); font-size: 1.0625rem; }
+.home-refined .esoko-story-introduction:not(.evolution-story) { padding: clamp(3.6rem, 7vw, 6rem) 1.5rem; }
+.home-refined .esoko-story-introduction:not(.evolution-story) .esoko-story-layout { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(2rem, 6vw, 5.5rem); align-items: center; }
+.home-refined .esoko-story-introduction:not(.evolution-story) .esoko-story-copy { padding-top: 0; }
+.home-refined .esoko-story-introduction:not(.evolution-story) .esoko-story-copy h2 { font-size: clamp(2.4rem, 4vw, 3.25rem); }
+.home-refined .esoko-story-introduction:not(.evolution-story) .esoko-story-copy p { color: hsl(var(--muted-foreground)); font-size: 1.0625rem; }
 .home-refined .quiet-signal-opening :is(.qsr-about, .qsr-services) { padding: clamp(3.8rem, 7vw, 6rem) 0; }
 .home-refined .quiet-signal-opening :is(.qsr-about h2, .qsr-services h2) {
   font-size: clamp(2rem, 3.6vw, 3rem);
@@ -145,7 +145,7 @@
 @media (max-width: 1023px) {
   .home-refined .qsr-about-inner,
   .home-refined .qsr-services-inner,
-  .home-refined .esoko-story-layout { grid-template-columns: minmax(0, 1fr); }
+  .home-refined .esoko-story-introduction:not(.evolution-story) .esoko-story-layout { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 767px) {
   .home-refined .photo-hero-opening .esoko-carousel {
@@ -162,7 +162,7 @@
   .home-refined :is(.home-platform, .home-impact) > div,
   .home-refined .quiet-signal-opening :is(.qsr-about-inner, .qsr-services-inner),
   .home-refined .esoko-social-inner { width: calc(100% - 2rem); }
-  .home-refined .esoko-story-introduction { padding-inline: 1rem; }
+  .home-refined .esoko-story-introduction:not(.evolution-story) { padding-inline: 1rem; }
   .home-refined .qsr-voice { padding-left: 1rem; }
   .home-refined .home-careers { padding-block: 3.8rem; }
   .home-refined .home-careers h2 { font-size: 2.25rem; }
