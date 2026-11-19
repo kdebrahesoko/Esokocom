@@ -93,7 +93,9 @@ function List({ title, items }: { title: string; items: string[] }) {
 
 export function CareerDetail({ job, related }: { job: PublicJob; related: PublicJob[] }) {
   const expired = jobIsExpired(job);
-  const applyHref = applicationHref(job.id);
+  const external = job.applicationMode === "external";
+  const applyHref = external ? job.applicationUrl : applicationHref(job.id);
+  const canApply = Boolean(applyHref) && !(external && expired);
   const others = related.filter(r => r.id !== job.id).slice(0, 4);
   return <main className="cs-main">
     <nav className="cs-crumbs" aria-label="Breadcrumb"><Link href="/careers/">Careers</Link><span aria-hidden="true">/</span><span aria-current="page">{job.title}</span></nav>
@@ -105,21 +107,27 @@ export function CareerDetail({ job, related }: { job: PublicJob; related: Public
       </div>
       <h1>{job.title}</h1>
       <div className="cs-meta"><span>{job.location}</span>{job.deadline && <span>Deadline: {job.deadline}</span>}</div>
-      {expired && <div className="cs-notice" role="note"><p>The displayed deadline ({job.deadline}) has passed, but this role is still listed as published. Please contact Esoko to confirm the deadline. You can still submit an application below.</p></div>}
-      <div><a href={applyHref} className="cs-btn">Apply now</a></div>
+      {expired && <div className="cs-notice" role="note"><p>{external
+        ? `The application deadline (${job.deadline}) has passed. Applications for this role are closed.`
+        : `The displayed deadline (${job.deadline}) has passed, but this role is still listed as published. Please contact Esoko to confirm the deadline. You can still submit an application below.`}</p></div>}
+      {canApply && <div><a href={applyHref!} className="cs-btn"
+        {...(external ? { target: "_blank", rel: "noopener noreferrer", "aria-label": "Apply now (opens in a new tab)" } : {})}>Apply now</a></div>}
+      {external && !applyHref && !expired && <p className="cs-notice" role="note">The application link is not available. Please check back later.</p>}
     </header>
     <div className="cs-layout">
       <div className="cs-body">
-        {job.about && <section><h2>About the Role</h2><p>{job.about}</p></section>}
+        {external ? <section className="cs-vacancy-description" aria-label="Vacancy description"
+          dangerouslySetInnerHTML={{ __html: job.bodyHtml || "<p>No description has been provided for this vacancy.</p>" }} />
+          : job.about && <section><h2>About the Role</h2><p>{job.about}</p></section>}
         <List title="What You'll Do" items={job.responsibilities} />
         <List title="What We're Looking For" items={job.requirements} />
         <List title="Nice to Have" items={job.niceToHave} />
         <List title="What We Offer" items={job.benefits} />
-        <section id="apply" className="cs-apply" aria-labelledby="apply-h">
+        {!external && <section id="apply" className="cs-apply" aria-labelledby="apply-h">
           <h2 id="apply-h">Apply for this Role</h2>
           <p>Fill in the form below. CV upload is optional but recommended.</p>
           <ApplicationForm key={job.id} jobId={job.id} questions={job.applicationQuestions} />
-        </section>
+        </section>}
       </div>
       <aside className="cs-aside">
         <div className="cs-panel">

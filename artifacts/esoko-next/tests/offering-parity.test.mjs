@@ -197,11 +197,14 @@ test("SikaFields preserves the approved qualitative copy, caption, safe link and
   assert.equal(fs.readFileSync(image).toString("ascii", 8, 12), "WEBP");
 });
 
-test("public Careers mounts the client application form on the central Next apply URL", () => {
+test("delivery Careers uses external application links while retaining the legacy form only for internal jobs", () => {
   const view = read(path.join(migrated, "components/careers/CareersViews.tsx"));
   assert.match(view, /import ApplicationForm/);
   assert.match(view, /<ApplicationForm/);
   assert.match(view, /applicationHref\(job.id\)/);
+  assert.match(view, /job\.applicationMode === "external"/);
+  assert.match(view, /external \? job\.applicationUrl/);
+  assert.match(view, /\{!external && <section id="apply"/);
   assert.ok(fs.existsSync(path.join(migrated, "components/careers/ApplicationForm.tsx")));
 });
 

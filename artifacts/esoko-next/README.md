@@ -170,7 +170,56 @@ exercised. The completed Resources pages have not been run in production mode
 against a published production origin; the `next start` test covered the
 foundation root before Resources implementation.
 
-## Phase 3: public Careers — 2026-11-07
+## Current Careers delivery integration — 2026-11-19
+
+The user approved switching **public Next.js Careers listings and application
+links** to the supplied Careers content-delivery API. This supersedes the
+Express vacancy reads and embedded application form described in historical
+Phase 3 below. Staff jobs/applications, the Express API, and existing database
+records are unchanged.
+
+- `ESOKO_CAREERS_DELIVERY_KEY` is a required **server-only secret**. Never use a
+  `NEXT_PUBLIC_` variable or include it in client code, logs, fixtures, or URLs.
+- Optional server-only `ESOKO_CAREERS_API_URL` overrides the approved QA
+  endpoint `https://qa-content-api.esoko.com/api/v1/delivery/careers/master/entries`.
+  This is a QA source, not a certification for production. Resources still uses
+  its existing internal Express API configuration.
+- The live response is `{ items, total, skip, limit }`; each entry has `sys`
+  publication/slug metadata and localized `fields["fieldName"]["en-US"]`.
+  Vacancy reads request `content_type=vacancy`, `order=-publishedAt`, and pages
+  of ten. All pages are read, with bounds/duplicate checks, so the existing
+  search and filters do not silently omit later vacancies.
+- Only published vacancy entries with a non-future publication timestamp are
+  shown. Fetches are uncached and server-side; failures remain explicit errors
+  rather than showing seeded jobs or falling back to a different source.
+- Details use `/careers/{slug}/`. HTML descriptions are sanitized with a narrow
+  tag/attribute allowlist; active content and tracking images are removed.
+  Metadata and preview-wide noindex remain in place.
+- “Apply now” opens each valid HTTPS `applyUrl` in a new tab. These roles never
+  mount the legacy CV form or post CMS identifiers to the Express applications
+  endpoint. Missing/unsafe URLs show a notice; expired external roles do not
+  offer an application button. Legacy helpers/form remain available for other
+  existing internal callers.
+- The supplied example/live QA vacancy includes Bitwarden-related copy.
+  Production vacancy content and a production delivery endpoint need owner
+  review before launch. Old internal job-ID URLs are not guessed or mapped to
+  unrelated CMS roles.
+
+Verification:
+
+```bash
+pnpm --filter @workspace/esoko-next run typecheck
+node --test artifacts/esoko-next/tests/*.test.mjs
+node artifacts/esoko-next/tests/careers-delivery.browser.mjs
+git diff --check
+```
+
+The browser check reads the live QA feed, mocks existing Express API requests,
+and intercepts application navigation. It does not submit an application or
+contact the external form. Unit checks inject mock fetch functions; they never
+use a live delivery key.
+
+## Phase 3: public Careers — 2026-11-07 (historical; superseded above)
 
 - `/esoko-next/careers/` and `/esoko-next/careers/[id]/` are dynamic Server
   Components. Original API slug IDs and numeric-ID lookup support are preserved.

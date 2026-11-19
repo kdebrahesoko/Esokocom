@@ -214,6 +214,11 @@ async function run() {
     });
 
     const page = await context.newPage();
+    // Brand snapshots exercise static presentation only. Do not let a visual
+    // comparison reach sessions, public data endpoints, or the database.
+    await page.route('**/api/**', route => route.fulfill({
+      status: 200, contentType: 'application/json', body: '[]',
+    }));
 
     console.log(`\nLoading ${baseURL} …`);
     await page.goto(baseURL, { waitUntil: 'networkidle', timeout: 30_000 });

@@ -64,6 +64,12 @@
 .careers-site .cs-body { display: grid; gap: 2.25rem; align-content: start; }
 .careers-site .cs-body h2 { font-size: 1.3rem; color: var(--cs-forest); margin: 0 0 .8rem; }
 .careers-site .cs-body p { margin: 0; line-height: 1.75; color: #2a3a2f; white-space: pre-line; overflow-wrap: anywhere; }
+.careers-site .cs-body .cs-vacancy-description > * + * { margin-top: 1rem; }
+.careers-site .cs-vacancy-description :is(ul, ol) { padding-left: 1.5rem; line-height: 1.75; }
+.careers-site .cs-vacancy-description ul { list-style: disc; }
+.careers-site .cs-vacancy-description ol { list-style: decimal; }
+.careers-site .cs-vacancy-description li + li { margin-top: .5rem; }
+.careers-site .cs-vacancy-description a { color: var(--cs-forest); text-decoration: underline; overflow-wrap: anywhere; }
 .careers-site .cs-list { margin: 0; padding-left: 1.2rem; display: grid; gap: .5rem; line-height: 1.6; color: #2a3a2f; }
 .careers-site .cs-list li::marker { color: var(--cs-leaf); }
 .careers-site .cs-aside { position: sticky; top: 1.5rem; align-self: start; display: grid; gap: 1rem; }

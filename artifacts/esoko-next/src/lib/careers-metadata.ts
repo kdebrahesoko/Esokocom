@@ -22,8 +22,8 @@ export function jobJsonLd(job: PublicJob): string | null {
   // Free-text locations cannot reliably supply a structured postal address.
   // Emit only supported facts; do not invent salary currency or remote eligibility.
   if (jobIsExpired(job) || !date || Number.isNaN(Date.parse(date))) return null;
-  const types: Record<string, string> = { "Full Time": "FULL_TIME", Contract: "CONTRACTOR", Internship: "INTERN", Graduate: "OTHER" };
-  const description = [
+  const types: Record<string, string> = { "Full Time": "FULL_TIME", "Full-time": "FULL_TIME", "Part-time": "PART_TIME", Contract: "CONTRACTOR", Internship: "INTERN", Graduate: "OTHER" };
+  const description = job.bodyHtml || [
     job.about, "Responsibilities", ...job.responsibilities,
     "Requirements", ...job.requirements, "Nice to have", ...job.niceToHave,
   ].map(s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")).join("<br>");

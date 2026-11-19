@@ -9,6 +9,9 @@ export interface PublicJob {
   experience: string;
   featured: boolean;
   about: string;
+  bodyHtml?: string;
+  applicationMode?: "external";
+  applicationUrl?: string | null;
   responsibilities: string[];
   requirements: string[];
   niceToHave: string[];

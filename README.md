@@ -119,6 +119,59 @@ unrelated mismatches. Missing baselines fail rather than being created during
 comparison. Use `test:visual:update` only after explicitly reviewing and
 approving replacement baselines.
 
+### Website validation evidence and limitations
+
+The current remote verification used Node **24.22.3**, pnpm **10.26.1**,
+Playwright **1.52.0**, and discovered Nix Chromium **157.0.8103.38**. This is
+Linux evidence only, not a Windows, WSL, macOS, ARM, or musl certification.
+Workspace overrides were checked: no Darwin, Windows, ARM, or musl native
+packages are excluded. No dependency installation, lockfile regeneration,
+OpenAPI generation, or database declaration refresh was necessary.
+
+- `pnpm --filter @workspace/esoko-website run typecheck:prepare --verbose`
+  reported the API client declarations already up to date; it changed no
+  declarations. Both source and declarations contain the farm-data hooks.
+- `pnpm --filter @workspace/esoko-website run typecheck` passed.
+- The API client passed the independent non-emitting check below. The extra
+  flags disable declaration-only settings for this check, not in configuration:
+
+  ```bash
+  pnpm --filter @workspace/api-client-react exec tsc -p tsconfig.json --noEmit --incremental false --composite false --declaration false --declarationMap false --emitDeclarationOnly false
+  ```
+
+- `PORT=23195 BASE_PATH=/ pnpm --filter @workspace/esoko-website run build`
+  passed using the current website service's configuration. The two values
+  were command-local, not changes to managed variables. Output is ignored under
+  `artifacts/esoko-website/dist/public/`. Non-blocking warnings remain for
+  sourcemap locations in `tooltip.tsx`, `label.tsx`, and `select.tsx`, and the
+  1.32 MB minified JavaScript bundle exceeding Vite's 500 kB warning threshold.
+- The public leadership check passed **32 cases**: eight cards and dialogs at
+  1440, 768, and 402 px, keyboard/focus controls, and eight failed-image fallbacks.
+  API requests were mocked; no authentication or data mutations were tested.
+- The visual suite successfully launched Chromium and reported **4 passed,
+  2 failed**. Navbar-button pixel drift was 55.6% against a 5% limit; hero drift
+  was 36.7% against a 15% limit. Brand-value checks and the stat-card snapshot
+  passed. No baseline was updated. Both visual and leadership scripts intercept
+  API requests, keeping these checks independent of backend/database access.
+- The remote `test:visual` validation now uses the running preview and the
+  browser helper, not an obsolete Nix store path. Set `PLAYWRIGHT_BASE_URL`
+  explicitly when invoking the script against a local running website.
+
+The system Chromium fallback is operational, but is **not Playwright 1.52's
+pinned browser**. Rendering differences and page changes must be investigated
+separately before approving pixel baselines. Do not raise tolerances or update
+baselines just to make this run pass.
+
+Native build-hook review: installed `esbuild@0.27.3` declares
+`postinstall: node install.js`. Inspection confirms it validates the native
+binary and can install/download a fallback from npm when that binary is missing.
+The current Vite build worked without rerunning this hook. The allowlisted
+`@swc/core`, `msw`, and `unrs-resolver` packages were not present in this
+installation, so their hooks were **not** certified. The pnpm allowlist is not
+approval to run every hook. Keep `--ignore-scripts` for a fresh install, then
+review any specific missing native prerequisite before rebuilding it. A fresh
+frozen-lockfile installation and Windows/WSL smoke test remain unperformed.
+
 ## Database and backend safety
 
 Use only the existing Replit-managed PostgreSQL database; do not substitute

@@ -42,3 +42,17 @@ mtime_ms = 1794041725885
 storage_uri = "gcs://replit-rams-assets-spock/rams/assets/repl:3d81903b-8946-4769-983a-8b7e471b429e/a2b80333-d809-4cb5-96e8-5a5882bc7573/5a97b381-6685-41ea-8cf3-a5a496f3e4ac"
 storage_version_token = "1794041783813849"
 content_type = "text/html"
+
+[[outputs]]
+id = "ZEirePBp8pum6Bs4iLWwk"
+uri = "file://artifacts/esoko-website/dist/leadership-review.html"
+type = "html"
+title = "Website validation and leadership review"
+description = "Read-only leadership screenshots, passing checks, and unresolved visual-baseline limitations."
+logical_id = "31c1481f-5f87-4f2f-99a4-12f8822844c8"
+content_hash = "sha256:e9a6423c01b20ed127e44944fbd7b8fcc500c8413eba3db8499b7f4deb1a0802"
+size = 1351254
+mtime_ms = 1795087705221
+storage_uri = "gcs://replit-rams-assets-spock/rams/assets/repl:3d81903b-8946-4769-983a-8b7e471b429e/31c1481f-5f87-4f2f-99a4-12f8822844c8/2425fcec-9d91-4b82-92b6-2a2c2f6ba1e1"
+storage_version_token = "1795087784867755"
+content_type = "text/html"

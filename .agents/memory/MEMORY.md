@@ -9,3 +9,4 @@
 - [Uploaded skill discovery](uploaded-skill-discovery.md) — search existing uploads by YAML name before requesting a missing skill; the latest attachment list can omit earlier files.
 - [Browser hydration evidence](browser-hydration-evidence.md) — compare attribute diffs with clean-browser results before changing code for extension-injected hydration warnings.
 - [Navigation grouping](navigation-grouping.md) — Esoko Platform Ecosystem has exactly three child links; do not infer menu membership from the four-platform overview.
+- [Public Careers delivery](careers-delivery-scope.md) — approved CMS vacancies and external application links; staff records stay separate and QA content is not launch-certified.
