@@ -39,11 +39,11 @@ export function vacancyBody(value: string): string {
 }
 
 /** Delivery metadata, rather than editable content fields, proves publication. */
-export function deliveryVacancy(value: unknown, now = Date.now()): PublicJob | null {
+export function deliveryVacancy(value: unknown, now = Date.now(), contentType: "vacancy" | "careers" = "vacancy"): PublicJob | null {
   const entry = object(value);
   const sys = object(entry.sys);
   const model = object(object(sys.contentType).sys);
-  if (sys.type !== "Entry" || model.id !== "vacancy") return null;
+  if (sys.type !== "Entry" || model.id !== contentType) return null;
   const publishedAt = text(sys.publishedAt);
   if (!validDate(publishedAt) || Date.parse(publishedAt) > now ||
       (sys.status !== undefined && sys.status !== "published" && sys.status !== "Published")) return null;
@@ -51,7 +51,7 @@ export function deliveryVacancy(value: unknown, now = Date.now()): PublicJob | n
   const slug = text(sys.slug);
   const title = text(fields.title);
   if (!slugPattern.test(slug) || !title) throw new Error("Invalid published vacancy identity.");
-  const deadline = text(fields.closingDate);
+  const deadline = text(contentType === "careers" ? fields["closing-date"] : fields.closingDate);
   if (deadline && !deadlineDate(deadline)) throw new Error("Invalid published vacancy closing date.");
   const bodyHtml = vacancyBody(text(fields.body));
   const plain = sanitizeHtml(text(fields.summary) || bodyHtml, {
@@ -59,9 +59,9 @@ export function deliveryVacancy(value: unknown, now = Date.now()): PublicJob | n
   }).replace(/\s+/g, " ").trim();
   return {
     id: slug, slug, title, department: text(fields.department),
-    location: text(fields.location), type: text(fields.employmentType),
+    location: text(fields.location), type: text(contentType === "careers" ? fields["employment-type"] : fields.employmentType),
     about: plain.slice(0, 240), bodyHtml,
-    applicationMode: "external", applicationUrl: safeApplicationUrl(fields.applyUrl),
+    applicationMode: "external", applicationUrl: safeApplicationUrl(contentType === "careers" ? fields["apply-url"] : fields.applyUrl),
     deadline, publishedAt,
     createdAt: validDate(text(sys.createdAt)) ? text(sys.createdAt) : publishedAt,
     updatedAt: validDate(text(sys.updatedAt)) ? text(sys.updatedAt) : publishedAt,
@@ -76,6 +76,7 @@ export interface DeliveryOptions {
   endpoint: string;
   key: string;
   fetcher?: typeof fetch;
+  contentType?: "vacancy" | "careers";
 }
 
 export async function deliveryPage(
@@ -85,9 +86,9 @@ export async function deliveryPage(
   if (url.protocol !== "https:" || url.username || url.password || url.search || url.hash) {
     throw new Error("Careers delivery endpoint must be an HTTPS URL without credentials, query or fragment.");
   }
-  if (!options.key) throw new Error("ESOKO_CAREERS_DELIVERY_KEY is required for Careers.");
+  if (!options.key) throw new Error("A server-only delivery key is required for Careers.");
   if (slug !== undefined && !slugPattern.test(slug)) throw new Error("Invalid vacancy slug.");
-  url.searchParams.set("content_type", "vacancy");
+  url.searchParams.set("content_type", options.contentType ?? "vacancy");
   url.searchParams.set("order", "-publishedAt");
   url.searchParams.set("limit", "10");
   url.searchParams.set("skip", String(skip));
@@ -118,7 +119,7 @@ export async function deliveryJobs(options: DeliveryOptions): Promise<PublicJob[
     if (page.total > 10000) throw new Error("Careers delivery response exceeds the supported vacancy limit.");
     if (page.items.length === 0 && skip < page.total) throw new Error("Careers delivery pagination did not advance.");
     for (const item of page.items) {
-      const job = deliveryVacancy(item);
+      const job = deliveryVacancy(item, Date.now(), options.contentType);
       if (!job) continue;
       if (seen.has(job.slug)) throw new Error("Careers delivery returned duplicate vacancy slugs.");
       seen.add(job.slug);
@@ -133,7 +134,7 @@ export async function deliveryJobs(options: DeliveryOptions): Promise<PublicJob[
 export async function deliveryJob(options: DeliveryOptions, slug: string): Promise<PublicJob | null> {
   if (!slugPattern.test(slug)) return null;
   const page = await deliveryPage(options, 0, slug);
-  const jobs = page.items.map(item => deliveryVacancy(item)).filter(job => job?.slug === slug);
+  const jobs = page.items.map(item => deliveryVacancy(item, Date.now(), options.contentType)).filter(job => job?.slug === slug);
   if (jobs.length > 1) throw new Error("Careers delivery returned an ambiguous vacancy slug.");
   return jobs[0] ?? null;
 }

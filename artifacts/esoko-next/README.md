@@ -170,23 +170,24 @@ exercised. The completed Resources pages have not been run in production mode
 against a published production origin; the `next start` test covered the
 foundation root before Resources implementation.
 
-## Current Careers delivery integration — 2026-11-19
+## Current website CMS integration — 2026-11-19
 
 The user approved switching **public Next.js Careers listings and application
-links** to the supplied Careers content-delivery API. This supersedes the
+links** and **Resources Blog** to the supplied `esoko-website` content-delivery workspace. This supersedes the
 Express vacancy reads and embedded application form described in historical
 Phase 3 below. Staff jobs/applications, the Express API, and existing database
 records are unchanged.
 
-- `ESOKO_CAREERS_DELIVERY_KEY` is a required **server-only secret**. Never use a
+- `ESOKO_WEBSITE_DELIVERY_KEY` is a required **server-only secret**. Never use a
   `NEXT_PUBLIC_` variable or include it in client code, logs, fixtures, or URLs.
-- Optional server-only `ESOKO_CAREERS_API_URL` overrides the approved QA
-  endpoint `https://qa-content-api.esoko.com/api/v1/delivery/careers/master/entries`.
-  This is a QA source, not a certification for production. Resources still uses
-  its existing internal Express API configuration.
+- Optional server-only `ESOKO_WEBSITE_DELIVERY_API_URL` overrides the approved QA
+  endpoint `https://qa-content-api.esoko.com/api/v1/delivery/esoko-website/master/entries`.
+  This is a QA source, not a certification for production. Older Careers
+  credentials remain untouched but are not used by this integration. Other
+  resource types retain their existing internal Express API configuration.
 - The live response is `{ items, total, skip, limit }`; each entry has `sys`
   publication/slug metadata and localized `fields["fieldName"]["en-US"]`.
-  Vacancy reads request `content_type=vacancy`, `order=-publishedAt`, and pages
+  Vacancy reads request `content_type=careers`, `order=-publishedAt`, and pages
   of ten. All pages are read, with bounds/duplicate checks, so the existing
   search and filters do not silently omit later vacancies.
 - Only published vacancy entries with a non-future publication timestamp are
@@ -195,7 +196,8 @@ records are unchanged.
 - Details use `/careers/{slug}/`. HTML descriptions are sanitized with a narrow
   tag/attribute allowlist; active content and tracking images are removed.
   Metadata and preview-wide noindex remain in place.
-- “Apply now” opens each valid HTTPS `applyUrl` in a new tab. These roles never
+- Careers maps `employment-type`, `closing-date`, and `apply-url` exactly.
+  “Apply now” opens each valid HTTPS `apply-url` in a new tab. These roles never
   mount the legacy CV form or post CMS identifiers to the Express applications
   endpoint. Missing/unsafe URLs show a notice; expired external roles do not
   offer an application button. Legacy helpers/form remain available for other
@@ -204,12 +206,27 @@ records are unchanged.
   Production vacancy content and a production delivery endpoint need owner
   review before launch. Old internal job-ID URLs are not guessed or mapped to
   unrelated CMS roles.
+- Blog reads use `content_type=blog`. `body`, `excerpt`, `cover-image`,
+  `featured`, `categories`, and `tags` are mapped from the actual delivery
+  response. The delivery API resolves `cover-image` to a public HTTPS URL;
+  unresolved asset IDs are errors, never guessed storage paths. Article HTML is
+  sanitized. List/detail metadata, Open Graph, Twitter and Article JSON-LD use
+  the existing server-rendered resource presentation.
+- Blog replaces the previous Blog source on `/resources/blog/`, its existing
+  Guides alias, and the combined Resources landing/featured area. CMS IDs use
+  a string namespace distinct from internal numeric resource IDs. Combined
+  resources are filtered and paginated after merging, so counts/search do not
+  silently omit one source. Taxonomy is derived from real published Blog fields
+  and merged by slug. Other typed resource listings/details retain their
+  existing API paths, and their taxonomy reads do not depend on the new CMS.
+- The current QA role has an empty `apply-url`, so it displays an unavailable
+  notice instead of an application button. No application URL was invented.
 
 Verification:
 
 ```bash
 pnpm --filter @workspace/esoko-next run typecheck
-node --test artifacts/esoko-next/tests/*.test.mjs
+node --test --test-concurrency=1 artifacts/esoko-next/tests/*.test.mjs
 node artifacts/esoko-next/tests/careers-delivery.browser.mjs
 git diff --check
 ```
@@ -218,6 +235,26 @@ The browser check reads the live QA feed, mocks existing Express API requests,
 and intercepts application navigation. It does not submit an application or
 contact the external form. Unit checks inject mock fetch functions; they never
 use a live delivery key.
+
+Integration verification in this change: TypeScript passed; 186 unit/contract
+checks passed sequentially. The first parallel run hit an existing 1-second
+VM timeout in the public-form harness; no timeout or assertions were changed.
+The normal repository-wide `git diff --check` hung; the scoped check passed
+with external diff/text conversion and the filesystem monitor disabled for
+that command only:
+
+```bash
+git -c core.fsmonitor=false diff --no-ext-diff --no-textconv --check -- artifacts/esoko-next .agents/memory
+```
+
+Live CMS GETs succeeded for both models and confirmed resolved Blog images.
+Preview screenshots/raw-HTML/browser verification remain **blocked**: the
+Next.js managed restart twice reported readiness-check failure despite its
+log reporting `Ready`; afterwards the artifact returned 502 and its port was
+not listening. The existing website still returned 200. No artifact/workflow
+configuration, production service, database, or API was changed to bypass this.
+Do not treat this integration as visually or production certified until the
+development workflow is healthy and the pending browser checks pass.
 
 ## Phase 3: public Careers — 2026-11-07 (historical; superseded above)
 

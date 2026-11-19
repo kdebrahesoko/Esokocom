@@ -16,6 +16,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ResourceTypePage({ params, searchParams }: Props) {
   const [{ type }, search] = await Promise.all([params, searchParams]);
   if (!isPublicType(type)) notFound();
-  const [data, taxonomy] = await Promise.all([getResources(search, type), getTaxonomy()]);
+  const [data, taxonomy] = await Promise.all([getResources(search, type), getTaxonomy(type)]);
   return <ResourceBrowser data={data} {...taxonomy} search={search} type={type} />;
 }

@@ -183,7 +183,11 @@ test("missing credentials and unsafe endpoints fail before making a request", as
 test("credentials stay in the server-only boundary and UI uses explicit external application mode", () => {
   const api = fs.readFileSync(new URL("../src/lib/careers-api.ts", import.meta.url), "utf8");
   assert.match(api, /import "server-only"/);
-  assert.match(api, /process.env.ESOKO_CAREERS_DELIVERY_KEY/);
+  assert.match(api, /websiteDeliveryOptions/);
+  assert.match(api, /contentType: "careers"/);
+  const config = fs.readFileSync(new URL("../src/lib/website-delivery-config.ts", import.meta.url), "utf8");
+  assert.match(config, /import "server-only"/);
+  assert.match(config, /process.env.ESOKO_WEBSITE_DELIVERY_KEY/);
   assert.doesNotMatch(api, /NEXT_PUBLIC_|ESOKO_INTERNAL_API_BASE_URL/);
   const view = fs.readFileSync(new URL("../src/components/careers/CareersViews.tsx", import.meta.url), "utf8");
   assert.match(view, /external \? job.applicationUrl/);

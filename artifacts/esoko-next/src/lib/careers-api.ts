@@ -1,13 +1,12 @@
 import "server-only";
 import { cache } from "react";
 import { deliveryJob, deliveryJobs } from "./careers-delivery";
+import { websiteDeliveryOptions } from "./website-delivery-config";
 
 function options() {
   return {
-    // User-approved QA source. Override server-side when a production source is approved.
-    endpoint: process.env.ESOKO_CAREERS_API_URL ??
-      "https://qa-content-api.esoko.com/api/v1/delivery/careers/master/entries",
-    key: process.env.ESOKO_CAREERS_DELIVERY_KEY ?? "",
+    ...websiteDeliveryOptions(),
+    contentType: "careers" as const,
   };
 }
 
