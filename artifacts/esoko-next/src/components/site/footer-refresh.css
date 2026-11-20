@@ -1,9 +1,10 @@
-/* Main Esoko orange + black: 5.11:1, unlike white or the lighter foreground token. */
+/* Approved darker Esoko orange: white text contrast is 4.56:1. */
 .site-chrome .esoko-orange-footer {
+  --footer-orange: #C0570C;
   /* Leave room for the existing fixed WhatsApp shortcut without covering credits. */
   padding: 3.5rem 0 5.5rem;
-  background: hsl(var(--brand));
-  color: #000;
+  background: var(--footer-orange);
+  color: hsl(var(--background));
 }
 .esoko-orange-footer .esoko-footer-inner {
   width: min(calc(100% - 3rem), 74rem);
@@ -15,7 +16,7 @@
   justify-content: space-between;
   gap: 2rem;
   padding-bottom: 2rem;
-  border-bottom: 1px solid rgb(0 0 0 / .25);
+  border-bottom: 1px solid hsl(var(--background) / .4);
 }
 .esoko-orange-footer .esoko-footer-logo {
   display: inline-flex;
@@ -33,12 +34,12 @@
 .esoko-orange-footer .esoko-social-footer-link {
   width: 44px;
   height: 44px;
-  border: 1px solid rgb(0 0 0 / .4);
+  border: 1px solid hsl(var(--background) / .6);
   border-radius: 50%;
-  color: #000;
+  color: inherit;
 }
 .esoko-orange-footer .esoko-social-footer-link:hover,
-.esoko-orange-footer .esoko-social-footer-link:focus-visible { color: #000; background: rgb(0 0 0 / .08); }
+.esoko-orange-footer .esoko-social-footer-link:focus-visible { color: inherit; background: hsl(var(--background) / .12); }
 .esoko-orange-footer .esoko-footer-columns {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -47,7 +48,7 @@
 }
 .esoko-orange-footer .esoko-footer-columns h2 {
   margin-bottom: .5rem;
-  color: #000;
+  color: inherit;
   font-family: var(--app-font-heading);
   font-size: 1rem;
   font-weight: 700;
@@ -56,9 +57,9 @@
   display: inline-flex;
   min-height: 44px;
   align-items: center;
-  font-size: .88rem;
+  font-size: 1rem;
   font-weight: 500;
-  color: #000;
+  color: inherit;
   text-decoration: underline;
   text-decoration-color: transparent;
   text-underline-offset: .2rem;
@@ -70,11 +71,11 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  border-top: 1px solid rgb(0 0 0 / .25);
+  border-top: 1px solid hsl(var(--background) / .4);
   padding-top: 1.2rem;
   font-size: .78rem;
 }
-.esoko-orange-footer :is(a, button):focus-visible { outline: 3px solid #000; outline-offset: 3px; }
+.esoko-orange-footer :is(a, button):focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 @media (max-width: 767px) {
   .site-chrome .esoko-orange-footer { padding-top: 2.5rem; }
   .esoko-orange-footer .esoko-footer-inner { width: calc(100% - 2rem); }

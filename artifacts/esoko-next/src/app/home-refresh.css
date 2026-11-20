@@ -135,6 +135,15 @@
 .home-refined .home-careers h2 { font-size: clamp(2.1rem, 4vw, 3.25rem); letter-spacing: -.045em; line-height: 1.12; }
 .home-refined .home-careers .text-brand { color: hsl(var(--background)); }
 .home-refined .home-careers a { background: hsl(var(--background)); color: hsl(var(--primary)); }
+.home-refined .home-careers .home-careers-action {
+  color: hsl(var(--foreground));
+  background: hsl(var(--background));
+  opacity: 1;
+  text-decoration: none;
+  max-width: 100%;
+  white-space: normal;
+}
+.home-refined .home-careers-action:hover { text-decoration: underline; text-underline-offset: .25rem; }
 .home-refined #contact { background: hsl(var(--muted)); }
 .home-refined #contact > .container { max-width: 74rem; }
 .home-refined #contact .grid { gap: clamp(2rem, 6vw, 5rem); }

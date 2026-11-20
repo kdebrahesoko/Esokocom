@@ -11,9 +11,10 @@ export function WhatsAppContact() {
         href={WHATSAPP_CHAT_URL}
         target="_blank"
         rel="noopener noreferrer"
+        aria-label="Chat with Esoko on WhatsApp (opens in a new tab)"
       >
         <MessageCircle aria-hidden="true" width={20} height={20} />
-        <span>Chat on WhatsApp</span>
+        <span className="site-whatsapp-caption">Chat on WhatsApp</span>
         <span className="sr-only"> (opens in a new tab)</span>
       </a>
     </aside>

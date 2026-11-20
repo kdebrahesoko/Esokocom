@@ -43,10 +43,34 @@ test("shared orange footer retains central links and official monochrome social 
   assert.match(footer, /label: 'Pricing', href: '\/pricing'/);
   assert.match(footer, /<SocialLinks compact \/>/);
   assert.doesNotMatch(footer, /filter:|invert\(/);
-  assert.match(css, /background: hsl\(var\(--brand\)\)/);
-  assert.match(css, /color: #000/);
+  assert.match(css, /background: var\(--footer-orange\)/);
+  assert.match(css, /--footer-orange: #C0570C/);
+  assert.match(css, /color: hsl\(var\(--background\)\)/);
+  assert.doesNotMatch(css, /color: #000/);
   assert.match(css, /min-height: 44px/);
   assert.doesNotMatch(nav, /href="\/pricing"|nav-pricing|mobile-pricing/);
+});
+
+test("public navigation has no staff entry in desktop, mobile or Resources menus", async () => {
+  const nav = await read("components/site/Navbar.tsx");
+  assert.doesNotMatch(nav, /\/admin\/login|Staff Login|Staff login|HR Login|Content Login|site-menu-login/);
+});
+
+test("open positions is visible without JavaScript or intersection animation", async () => {
+  const careers = await read("components/home/sections/CareersSection.tsx");
+  assert.match(careers, /View open positions/);
+  assert.match(careers, /home-careers-action/);
+  assert.doesNotMatch(careers, /motion\.|whileInView|opacity: 0|use client/);
+  const css = await read("app/home-refresh.css");
+  assert.match(css, /\.home-careers-action \{[\s\S]*?opacity: 1/);
+});
+
+test("mobile WhatsApp shortcut has a compact target and an explicit accessible name", async () => {
+  const source = await read("components/site/WhatsAppContact.tsx");
+  const css = await read("components/site/whatsapp-contact.css");
+  assert.match(source, /aria-label="Chat with Esoko on WhatsApp \(opens in a new tab\)"/);
+  assert.match(css, /\.site-whatsapp-caption \{ display: none; \}/);
+  assert.match(css, /width: calc\(var\(--spacing\) \* 12\)/);
 });
 
 test("only the featured story thumbnail is replaced; playback, fallback and video IDs remain", async () => {

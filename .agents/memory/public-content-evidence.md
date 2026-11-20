@@ -17,6 +17,12 @@ The user approved the “A quiet signal” opening and subsequently approved rep
 
 The user separately approved adding a dedicated Products & Services discovery section to the Next.js homepage while retaining its existing content.
 
+The user approved darker orange with white text for the shared Next.js footer after the contrast problem with light orange and white was explained. This is an intentional exception to keeping orange limited to small accents.
+
+**Why:** The user explicitly selected the accessible darker-orange treatment rather than light orange with dark text.
+
+**How to apply:** Preserve readable white text in this approved footer treatment; do not extend the large orange background treatment to unrelated sections.
+
 **Why:** Visitors should discover the products without having to use the navigation; this addition is another intentional exception to original-site homepage parity.
 
 **How to apply:** This discovery-section requirement was superseded by the later approved streamlined-homepage design below; keep its dedicated destination, not its homepage instance.

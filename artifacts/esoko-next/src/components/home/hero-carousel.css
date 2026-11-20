@@ -155,8 +155,10 @@
 .photo-hero-opening .esoko-carousel-controls {
   position: absolute;
   z-index: 2;
-  top: 6.25rem;
-  right: max(2rem, calc((100vw - 74rem) / 2));
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
   display: flex;
   align-items: center;
   gap: .25rem;
@@ -306,8 +308,6 @@
     justify-content: center;
   }
   .photo-hero-opening .esoko-carousel-controls {
-    top: 5rem;
-    right: 1rem;
     gap: 0;
   }
   .photo-hero-opening :is(.esoko-carousel-step, .esoko-carousel-dot, .esoko-carousel-toggle) {

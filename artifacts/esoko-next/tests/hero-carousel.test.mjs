@@ -52,6 +52,8 @@ test("carousel CSS reserves its layout and disables crossfades for reduced motio
   assert.match(css, /height: 38rem/);
   assert.match(css, /width: 2\.75rem/);
   assert.match(css, /height: 2\.75rem/);
+  assert.match(css, /\.esoko-carousel-controls \{[^}]*bottom: 1\.5rem;[^}]*left: 50%;[^}]*translateX\(-50%\)/);
+  assert.doesNotMatch(css, /\.esoko-carousel-controls \{[^}]*top:/);
   assert.match(css, /prefers-reduced-motion: reduce[\s\S]*transition: none/);
   assert.doesNotMatch(css, /#[0-9a-f]{3,8}\b|@import|DM Sans|Geist/gi);
 });

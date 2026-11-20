@@ -14,7 +14,7 @@ function useLocation(): [string] {
   return [normalizeSitePath(usePathname())];
 }
 import {
-  Menu, X, ChevronDown, ArrowRight, Lock, Loader2,
+  Menu, X, ChevronDown, ArrowRight, Loader2,
   ClipboardList, FileSearch, MessageSquare, BookOpen,
   Users, ShoppingCart, Smartphone, BarChart2,
   Wheat, Building2, Heart, Sprout, CreditCard, GraduationCap,
@@ -261,50 +261,13 @@ export function Navbar() {
             />
           </div>
 
-          {/* Book a Demo + Staff Login */}
+          {/* Public actions; staff routes remain available outside the navigation. */}
           <div className="hidden xl:flex items-center gap-2">
             <Button asChild className="rounded-full bg-brand hover:bg-brand/80 text-white">
               <a href={GET_STARTED_HREF} data-testid="nav-get-started" onClick={() => setActiveMenu(null)}>
                 Get Started
               </a>
             </Button>
-            {/* Staff Login dropdown */}
-            <div className="relative group">
-              <button
-                type="button"
-                data-menu-trigger
-                aria-expanded={activeMenu === 'Login'}
-                aria-controls="site-menu-login"
-                onClick={() => toggle('Login')}
-                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium border transition-colors ${
-                  isScrolledOrMenuOpen
-                    ? 'border-gray-200 text-gray-600 hover:bg-gray-50'
-                    : 'border-white/30 text-white hover:bg-white/10'
-                }`}
-                aria-label="Staff login"
-              >
-                <Lock className="w-3.5 h-3.5" />
-                Login
-                <ChevronDown className={`w-3 h-3 transition-transform group-hover:rotate-180 ${activeMenu === 'Login' ? 'rotate-180' : ''}`} />
-              </button>
-              {/* Dropdown */}
-              <div id="site-menu-login" className={`absolute right-0 top-full pt-2 transition-all duration-150 z-50 ${activeMenu === 'Login' ? 'opacity-100 pointer-events-auto visible' : 'opacity-0 pointer-events-none invisible group-hover:visible group-hover:opacity-100 group-hover:pointer-events-auto'}`}>
-                <div className="bg-white rounded-xl shadow-xl border border-gray-100 py-1.5 w-44">
-                  <Link href="/admin/login?role=hr" onClick={() => setActiveMenu(null)}
-                    className="flex items-center gap-2.5 px-4 py-2.5 text-sm text-gray-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors"
-                  >
-                    <Users className="w-4 h-4 text-emerald-500 flex-shrink-0" />
-                    HR Login
-                  </Link>
-                  <Link href="/admin/login?role=content" onClick={() => setActiveMenu(null)}
-                    className="flex items-center gap-2.5 px-4 py-2.5 text-sm text-gray-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors"
-                  >
-                    <BookOpen className="w-4 h-4 text-emerald-500 flex-shrink-0" />
-                    Content Login
-                  </Link>
-                </div>
-              </div>
-            </div>
 
             <Button
               asChild
@@ -361,25 +324,6 @@ export function Navbar() {
                   Get Started
                 </a>
               </Button>
-
-              {/* Staff login links — mobile */}
-              <div className="border-t border-gray-100 pt-3 mt-1 space-y-1">
-                <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide px-1 mb-2 flex items-center gap-1.5">
-                  <Lock className="w-3 h-3" /> Staff Login
-                </p>
-                <Link href="/admin/login?role=hr"
-                  onClick={() => setMobileOpen(false)}
-                  className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm text-gray-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors"
-                >
-                  <Users className="w-4 h-4 text-emerald-500 flex-shrink-0" /> HR Login
-                </Link>
-                <Link href="/admin/login?role=content"
-                  onClick={() => setMobileOpen(false)}
-                  className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm text-gray-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors"
-                >
-                  <BookOpen className="w-4 h-4 text-emerald-500 flex-shrink-0" /> Content Login
-                </Link>
-              </div>
 
               <Button
                 asChild
@@ -863,16 +807,6 @@ function ResourcesMegaMenu({
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
 
-              <Link
-                href="/admin/login"
-                onClick={onClose}
-                className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-brand transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded"
-                data-testid="menu-resources-staff-login"
-              >
-                <Lock className="w-3 h-3" />
-                For Esoko Staff — Content &amp; HR Administration
-                <ArrowRight className="w-3 h-3" />
-              </Link>
             </div>
           </motion.div>
         )}
@@ -1103,17 +1037,6 @@ function ResourcesMobileSection({ onClose }: { onClose: () => void }) {
                 View All Resources <ArrowRight className="w-3.5 h-3.5" />
               </Link>
 
-              {/* Staff login */}
-              <Link
-                href="/admin/login"
-                onClick={onClose}
-                className="flex items-center gap-1.5 px-2 py-1.5 text-xs text-muted-foreground hover:text-brand transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded border border-dashed border-gray-200 rounded-lg"
-                data-testid="mobile-menu-staff-login"
-              >
-                <Lock className="w-3 h-3" />
-                For Esoko Staff — Content &amp; HR Administration
-                <ArrowRight className="w-3 h-3 ml-auto" />
-              </Link>
             </div>
           </motion.div>
         )}
