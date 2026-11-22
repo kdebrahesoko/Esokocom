@@ -103,7 +103,7 @@ const NAV_ITEMS = [
       {
         heading: 'Services',
         links: [
-          { label: 'Deployments',          icon: Users,         desc: 'Coordinate Field Agents at Scale',    href: '/solutions/deployments' },
+          { label: 'DCaaS',                icon: Users,         desc: 'Data Collection as a Service',        href: '/solutions/deployments' },
           { label: 'Software Development', icon: Code,          desc: 'Custom AgTech Solutions',             href: '/products-services#software-dev' },
           { label: 'Messaging Services',   icon: MessageSquare, desc: 'Managed Push Campaigns',             href: '/solutions/messaging' },
           { label: 'Content Services',     icon: BookOpen,      desc: 'Editorial & Advisory Delivery',      href: '/solutions/content' },

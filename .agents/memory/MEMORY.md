@@ -1,4 +1,5 @@
 - [Account audiences](account-audiences.md) — Esoko accounts support both staff and public customers or farmers.
+- [DCaaS public content](dcaas-public-content.md) — hide financial amounts, retain supported non-financial highlights, and keep confidential source documents private.
 - [Database source of truth](database-source-of-truth.md) — use only the existing Replit-managed PostgreSQL database; preserve data and follow staged approvals.
 - [RBAC auth design](rbac-auth-design.md) — cookie names, session storage, backward compat shims, bootstrap, and Express type augmentation quirk
 - [Resources CMS architecture](resources-cms.md) — schema design, CONTENT_AUTHOR policy, tag atomicity, scheduler, and Express 5 type quirks

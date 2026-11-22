@@ -31,11 +31,22 @@ function data(file, names = []) {
 }
 
 for (const [file, name] of [["sectors.ts", "SECTORS_DATA"], ["solutions.ts", "SOLUTIONS_DATA"]]) {
-  test(`${name}: every source field, icon, slug, image and item order is preserved`, () => {
+  test(`${name}: source parity is preserved except the approved DCaaS service replacement`, () => {
     const source = data(path.join(original, "data", file))[name];
     const next = data(path.join(migrated, "data", file))[name];
     assert.equal(source.length, 8);
-    assert.deepEqual(next, source);
+    if (name === "SOLUTIONS_DATA") {
+      assert.deepEqual(next.map(item => item.slug), source.map(item => item.slug));
+      assert.deepEqual(next.filter(item => item.slug !== "deployments"), source.filter(item => item.slug !== "deployments"));
+      const dcaas = next.find(item => item.slug === "deployments");
+      assert.equal(dcaas.name, "DCaaS");
+      assert.equal(dcaas.tagline, "Data Collection as a Service");
+      assert.deepEqual(dcaas.stats, []);
+      assert.deepEqual(dcaas.useCases, []);
+      assert.ok(Object.values(dcaas.quote).every(value => value === ""));
+    } else {
+      assert.deepEqual(next, source);
+    }
   });
 }
 
@@ -72,7 +83,13 @@ for (const name of sourcePages) {
       ts.forEachChild(node, child => visit(child, inArray || ts.isArrayLiteralExpression(node)));
     }
     visit(tree(path.join(original, `pages/${name}.tsx`)));
-    for (const text of texts) assert.ok(corpus.includes(text), `Missing/changed copy: ${text}`);
+    for (const text of texts) {
+      if (name === "ProductsServicesPage" && text === "Coordinate Field Agents") {
+        assert.ok(corpus.includes("Data Collection as a Service"), "Approved service rename must remain visible");
+        continue;
+      }
+      assert.ok(corpus.includes(text), `Missing/changed copy: ${text}`);
+    }
   });
 }
 

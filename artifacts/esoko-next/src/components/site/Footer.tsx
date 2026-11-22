@@ -17,7 +17,7 @@ const FOOTER_LINKS: Record<string, { label: string; href: string }[]> = {
     { label: 'Survey', href: '/solutions/survey' },
     { label: 'Messaging', href: '/solutions/messaging' },
     { label: 'Marketplace', href: '/solutions/marketplace' },
-    { label: 'Deployments', href: '/solutions/deployments' },
+    { label: 'Data collection (DCaaS)', href: '/solutions/deployments' },
     { label: 'Content', href: '/solutions/content' },
     { label: 'AI', href: '/solutions/ai-analytics' },
   ],

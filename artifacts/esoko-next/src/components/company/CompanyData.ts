@@ -143,6 +143,6 @@ export const ECOSYSTEM_LINKS = [
   { title: 'PUSH MESSAGING', desc: 'Mass communication', link: '/solutions/messaging', icon: MessageSquare },
   { title: 'E-CONTENT', desc: 'Agricultural advisory', link: '/solutions/content', icon: BookOpen },
   { title: 'MARKETPLACE', desc: 'Connecting buyers & sellers', link: '/products-services', icon: ShoppingCart },
-  { title: 'DEPLOYMENTS', desc: 'Field agent management', link: '/solutions/deployments', icon: Users },
+  { title: 'DCaaS', desc: 'Data Collection as a Service', link: '/solutions/deployments', icon: Users },
   { title: 'SOFTWARE DEV', desc: 'Custom tech solutions', link: '/products-services', icon: Smartphone },
 ];

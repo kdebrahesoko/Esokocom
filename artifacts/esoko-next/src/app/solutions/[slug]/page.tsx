@@ -6,6 +6,7 @@ import { SOLUTIONS_DATA, getSolutionBySlug } from '@/data/solutions';
 import { MarketplacePage } from '@/components/offering/marketplace/MarketplacePage';
 import { MARKETPLACE_TITLE, MARKETPLACE_DESCRIPTION } from '@/components/offering/marketplace/marketplace-content';
 import { NEXT_BASE_PATH } from '@/lib/site-links';
+import { DcaasPage, DCAAS_TITLE, DCAAS_DESCRIPTION } from '@/components/offering/dcaas/DcaasPage';
 import '../../home.css';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -22,6 +23,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return pageMetadata(`Esoko Marketplace | ${MARKETPLACE_TITLE}`, MARKETPLACE_DESCRIPTION,
       '/solutions/marketplace', `${NEXT_BASE_PATH}/site-assets/marketplace/marketplace-social.webp`);
   }
+  if (slug === 'deployments') {
+    return pageMetadata(DCAAS_TITLE, DCAAS_DESCRIPTION, '/solutions/deployments',
+      `${NEXT_BASE_PATH}/site-assets/dcaas/social.webp`);
+  }
   return pageMetadata(`Esoko ${solution.name} | ${solution.tagline}`, solution.description, `/solutions/${solution.slug}`);
 }
 
@@ -30,5 +35,6 @@ export default async function Page({ params }: Props) {
   const solution = getSolutionBySlug(slug);
   if (!solution) notFound();
   if (slug === 'marketplace') return <MarketplacePage />;
+  if (slug === 'deployments') return <DcaasPage />;
   return <SolutionPage solution={solution} />;
 }

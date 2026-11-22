@@ -436,88 +436,36 @@ export const SOLUTIONS_DATA: SolutionData[] = [
   },
   {
     slug: 'deployments',
-    name: 'Deployments',
-    tagline: 'Digitally Coordinate Your Field Workforce',
+    name: 'DCaaS',
+    tagline: 'Data Collection as a Service',
     description:
-      'Manage large-scale field operations with military precision. Esoko Deployments coordinates enumerators, extension agents, and field officers — tracking attendance, assignments, performance, and GPS location across thousands of agents simultaneously.',
+      'Reach rural communities with Esoko’s Insyt platform, experienced field teams, or both. Collect, validate and deliver data for research, agriculture and social protection programmes.',
     heroGradient: 'from-[#1e3a5f] via-[#1d4ed8] to-[#1e3a5f]',
     accentColor: '#1d4ed8',
     icon: Users,
-    stats: [
-      { value: '50,000+', label: 'Field Agents Managed' },
-      { value: '40%', label: 'Productivity Gain' },
-      { value: '99%', label: 'Assignment Accuracy' },
-      { value: '35+', label: 'Active Deployments' },
-    ],
+    stats: [],
     features: [
       {
-        icon: GraduationCap,
-        title: 'Training Management',
-        desc: 'Schedule and track training sessions for field agents. Record attendance, competency assessments, and certifications — with automated training reminders and refresher alerts.',
+        icon: TabletSmartphone,
+        title: 'Platform',
+        desc: 'Use Insyt to collect, manage and report on programme data with your own teams.',
       },
       {
         icon: Users,
-        title: 'Enumerator Coordination',
-        desc: 'Assign geographic zones, household quotas, and daily targets to each agent. Monitor completion rates in real time and reassign workloads dynamically to meet deadlines.',
+        title: 'Field force',
+        desc: 'Work with Esoko’s field teams for recruitment, training, supervision and data collection.',
       },
       {
-        icon: Navigation,
-        title: 'GPS Agent Tracking',
-        desc: 'View the real-time location of every field agent on a live map. Verify that surveys and farm visits are conducted at the assigned location, not remotely.',
-      },
-      {
-        icon: CalendarDays,
-        title: 'Attendance & Scheduling',
-        desc: 'Digital attendance capture via GPS check-in. Automated work schedules, leave management, and overtime tracking for large field teams.',
-      },
-      {
-        icon: Star,
-        title: 'Performance Management',
-        desc: 'Score every agent on productivity, data quality, and compliance. Identify top performers and those needing coaching — with data-driven feedback loops.',
-      },
-      {
-        icon: Target,
-        title: 'Field Monitoring',
-        desc: 'Supervisors conduct spot-checks with a dedicated monitoring form. Compare supervisor observations against enumerator data to detect quality issues early.',
-      },
-      {
-        icon: FileBarChart,
-        title: 'Impact Evaluations',
-        desc: 'Design randomized control trials and impact evaluations directly in Deployments. Randomize treatment and control groups, assign enumerators, and track data collection fidelity.',
-      },
-      {
-        icon: Bell,
-        title: 'Automated Alerts',
-        desc: 'Set productivity thresholds that trigger SMS alerts to supervisors. Catch underperformance before it threatens programme timelines.',
+        icon: ClipboardList,
+        title: 'Platform + field force',
+        desc: 'Combine Insyt and field operations from survey preparation through validation and delivery.',
       },
     ],
-    useCases: [
-      {
-        title: 'Large-scale National Survey',
-        description:
-          'A national statistics office coordinated 3,000 enumerators across all 260 districts using Deployments, completing a national agriculture census 30% ahead of schedule.',
-        sector: 'Government',
-      },
-      {
-        title: 'Extension Agent Network Management',
-        description:
-          'An NGO managing 1,200 extension agents across East Africa used Deployments to eliminate phantom agents, reduce payroll fraud by $1.2M annually, and improve agent productivity by 35%.',
-        sector: 'NGO / Development',
-      },
-      {
-        title: 'Supply Chain Field Force',
-        description:
-          'A tea company coordinated 400 field buyers across 3 countries, using GPS tracking and performance dashboards to optimize routing and reduce collection costs by 22%.',
-        sector: 'Private Sector',
-      },
-    ],
-    quote: {
-      text: 'Managing 2,000 field agents across 10 districts used to require armies of supervisors and mountains of paperwork. With Deployments, two programme managers oversee everything from a single dashboard — in real time.',
-      author: 'Emmanuel Boateng',
-      role: 'Field Operations Manager',
-      org: 'Catholic Relief Services Ghana',
-    },
-    mockupLabel: 'Field Operations Dashboard',
+    // The dedicated DCaaS page uses the supplied project catalogue, not the
+    // legacy generic statistics, illustrative case studies or testimonial.
+    useCases: [],
+    quote: { text: '', author: '', role: '', org: '' },
+    mockupLabel: 'DCaaS',
     mockupColor: '#1d4ed8',
   },
   {

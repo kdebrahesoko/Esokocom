@@ -6,7 +6,7 @@ import {
 } from 'lucide-react';
 
 export const PRODUCTS_SERVICES_TITLE = 'Products & Services | Esoko — Agricultural Technology Platform';
-export const PRODUCTS_SERVICES_DESCRIPTION = 'Explore Esoko\'s complete product ecosystem — Insyt & Survey, Push Messaging, E Content, and Esoko Marketplace — alongside professional services for deployments, software development, and agricultural advisory.';
+export const PRODUCTS_SERVICES_DESCRIPTION = 'Explore Esoko\'s complete product ecosystem — Insyt & Survey, Push Messaging, E Content, and Esoko Marketplace — alongside Data Collection as a Service (DCaaS), software development, and agricultural advisory.';
 export const PRODUCTS_HERO_IMAGE = 'https://images.unsplash.com/photo-1595547802775-6ac58ff5dc9e?w=1600&auto=format&fit=crop&q=80';
 // The original source URL returned 404 on 2026-11-07. Preserve it above for
 // traceability, but use an existing Esoko field photo for display/social cards.
@@ -122,7 +122,7 @@ export const ECOSYSTEM_FLOWS = [
 ];
 
 export const PROFESSIONAL_SERVICES = [
-  { label: 'Deployments', sub: 'Coordinate Field Agents', icon: Users, power: null },
+  { label: 'DCaaS', sub: 'Data Collection as a Service', icon: Users, power: null },
   { label: 'Software Development', sub: '5 specialist service areas', icon: Code, power: null },
   { label: 'Messaging Services', sub: 'Managed push campaigns', icon: MessageSquare, power: 'Push' },
   { label: 'Content Services', sub: 'Editorial & advisory delivery', icon: BookOpen, power: 'E Content' },

@@ -203,7 +203,7 @@ export function ProductsServicesPage() {
             <div className="grid grid-cols-1 lg:grid-cols-2">
               <div className="p-10 lg:p-14">
                 <PoweredBadge label="Powered by Insyt" color="#0B4D2E" />
-                <h3 className="text-3xl font-heading font-bold text-gray-900 mt-5 mb-4">Deployments</h3>
+                <h3 className="text-3xl font-heading font-bold text-gray-900 mt-5 mb-4">Data Collection as a Service (DCaaS)</h3>
                 <p className="text-gray-500 leading-relaxed mb-6">
                   Esoko coordinates large-scale field operations — from training and assigning thousands of enumerators to GPS tracking, performance management, and live progress dashboards.
                 </p>

@@ -31,7 +31,18 @@ test("Company data preserves all source facts, names, roles, biographies, links 
   const next = await data(new URL("CompanyData.ts", migrated));
   assert.equal(next.ASSET_BASE, "/esoko-next/site-assets");
   delete next.ASSET_BASE; // Infrastructure constant is not source editorial content.
-  assert.deepEqual(next, await data(new URL("CompanyData.ts", original)));
+  const source = await data(new URL("CompanyData.ts", original));
+  // Approved service rename only: keep its destination and all other content.
+  for (const value of Object.values(source)) {
+    if (!Array.isArray(value)) continue;
+    for (const item of value) {
+      if (item?.title === "DEPLOYMENTS" && item?.link === "/solutions/deployments") {
+        item.title = "DCaaS";
+        item.desc = "Data Collection as a Service";
+      }
+    }
+  }
+  assert.deepEqual(next, source);
 });
 
 function jsxText(source) {
