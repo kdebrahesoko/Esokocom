@@ -41,7 +41,7 @@ test("the ecosystem overview links to Products & Services and has exactly the re
   assert.equal(products.standaloneLinks[0].href, "/solutions/marketplace");
   assert.ok(products.columns.every(column => !column.links.some(link => link.label === "Marketplace")));
   assert.deepEqual(products.columns.find(column => column.heading === "Services").links.map(link => link.label),
-    ["DCaaS", "Software Development", "Messaging Services", "Content Services"]);
+    ["DCaaS", "Esoko AI Hub", "Software Development", "Messaging Services", "Content Services"]);
 });
 
 test("only the requested group becomes linked and both menu variants share the overview and standalone renderers", () => {

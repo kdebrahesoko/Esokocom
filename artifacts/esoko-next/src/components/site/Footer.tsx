@@ -18,6 +18,7 @@ const FOOTER_LINKS: Record<string, { label: string; href: string }[]> = {
     { label: 'Messaging', href: '/solutions/messaging' },
     { label: 'Marketplace', href: '/solutions/marketplace' },
     { label: 'Data collection (DCaaS)', href: '/solutions/deployments' },
+    { label: 'Esoko AI Hub', href: '/solutions/ai-hub' },
     { label: 'Content', href: '/solutions/content' },
     { label: 'AI', href: '/solutions/ai-analytics' },
   ],

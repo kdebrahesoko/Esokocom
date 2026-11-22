@@ -14,7 +14,7 @@ function useLocation(): [string] {
   return [normalizeSitePath(usePathname())];
 }
 import {
-  Menu, X, ChevronDown, ArrowRight, Loader2,
+  Menu, X, ChevronDown, ArrowRight, Loader2, BrainCircuit,
   ClipboardList, FileSearch, MessageSquare, BookOpen,
   Users, ShoppingCart, Smartphone, BarChart2,
   Wheat, Building2, Heart, Sprout, CreditCard, GraduationCap,
@@ -104,6 +104,7 @@ const NAV_ITEMS = [
         heading: 'Services',
         links: [
           { label: 'DCaaS',                icon: Users,         desc: 'Data Collection as a Service',        href: '/solutions/deployments' },
+          { label: 'Esoko AI Hub',         icon: BrainCircuit,  desc: 'Explore AI for the last mile',        href: '/solutions/ai-hub' },
           { label: 'Software Development', icon: Code,          desc: 'Custom AgTech Solutions',             href: '/products-services#software-dev' },
           { label: 'Messaging Services',   icon: MessageSquare, desc: 'Managed Push Campaigns',             href: '/solutions/messaging' },
           { label: 'Content Services',     icon: BookOpen,      desc: 'Editorial & Advisory Delivery',      href: '/solutions/content' },

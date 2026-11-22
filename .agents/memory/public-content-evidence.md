@@ -104,3 +104,9 @@ The user identifies SikaFields as “our project”; its supplied public referen
 **Why:** SikaFields should be presented as related to Esoko, not as an unrelated third-party customer. That relationship does not establish a particular legal structure or independently prove carbon-credit or financial claims.
 
 **How to apply:** Confirm legal terminology and numerical claims before publication; use factual, qualitative project descriptions when evidence is incomplete. The user approved the qualitative SikaFields feature immediately after the Sustainability hero, using existing no-face maize imagery labelled as library photography. Preserve this intentional parity exception; approval does not validate revenue shares, farmer counts, registry status, or a specific project-site attribution.
+
+The supplied AI Hub brief proposes opportunities and requires honest Live, Pilot or Exploring labels; it is not evidence of availability. A linked product's sign-in page does not verify AI capabilities.
+
+**Why:** Ideas, marketing-page approval and working login destinations do not establish deployed AI products, pilot outcomes, supported languages or compliance.
+
+**How to apply:** Obtain product evidence before promoting an AI concept to Live or Pilot. Lack of evidence also does not prove a feature does not exist. Keep proposed safeguards distinct from certified operational guarantees.
