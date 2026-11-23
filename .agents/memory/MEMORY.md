@@ -9,5 +9,6 @@
 - [Workspace dependency scope](workspace-dependency-scope.md) — filtered pnpm additions can re-resolve unrelated peer graphs; audit the entire lockfile diff.
 - [Uploaded skill discovery](uploaded-skill-discovery.md) — search existing uploads by YAML name before requesting a missing skill; the latest attachment list can omit earlier files.
 - [Browser hydration evidence](browser-hydration-evidence.md) — compare attribute diffs with clean-browser results before changing code for extension-injected hydration warnings.
+- [Browser verification scope](browser-verification-scope.md) — scope UI assertions to the feature and separate intentional HTTP failures from unexpected errors.
 - [Navigation grouping](navigation-grouping.md) — Esoko Platform Ecosystem has exactly three child links; do not infer menu membership from the four-platform overview.
 - [Public CMS delivery](careers-delivery-scope.md) — shared website CMS for Careers and Blog; staff records stay separate and QA content is not launch-certified.

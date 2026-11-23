@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { WhatsAppContact } from "@/components/site/WhatsAppContact";
+import EsokoAssistant from "@/components/assistant/EsokoAssistant";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -18,5 +19,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <div id="site-content" tabIndex={-1}>{children}</div>
     <SiteFooter />
     <WhatsAppContact />
+    <EsokoAssistant />
   </body></html>;
 }
