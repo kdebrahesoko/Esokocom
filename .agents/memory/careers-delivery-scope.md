@@ -10,3 +10,9 @@ The user subsequently selected the shared **esoko-website** CMS workspace for bo
 **Why:** CMS vacancy identifiers are not verified mappings to Express job records. Sending them to the existing CV/application endpoint could attach applications to the wrong role.
 
 **How to apply:** Keep the delivery credential server-only and preserve the Careers employer-brand content. Do not reconnect CMS vacancies to the internal application form without a separately verified identifier mapping and approval. A missing application URL is not permission to invent a destination or reuse an unrelated form. The supplied source is QA and its example/live test role contains Bitwarden-related copy; neither that copy nor a production source has been certified for launch.
+
+On 2026-11-28, the user approved the architectural direction of retaining CMS vacancies and explicitly mapping them to the existing HR application system. This is not approval for exact schema changes, SQL execution, inferred job mappings, or sending emails. Preserve existing external application behavior until a verified replacement is approved and implemented.
+
+**Why:** Applications should remain durably available in the HR pipeline rather than depend on email delivery.
+
+**How to apply:** Propose a server-validated, stable CMS-identity mapping and a separate general-application model for review before implementation. Keep database execution, photo consent, email setup and real test submissions separately gated.
