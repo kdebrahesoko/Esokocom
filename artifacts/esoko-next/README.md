@@ -88,16 +88,18 @@ migrations, production start, or deployment were part of foundation verification
 ### Server environment and routing
 
 `ESOKO_INTERNAL_API_BASE_URL` is server-only and includes the API prefix.
-This artifact's validated service configuration supplies
-`http://127.0.0.1:80/api/`: requests go through this project's shared proxy to
-the existing Express service. This is a configured internal address, not a
-host embedded in application source or a `NEXT_PUBLIC_` variable. No browser
-API base or backend credentials are injected into HTML.
+Development supplies `http://127.0.0.1:80/api/` through the shared preview
+proxy. Production overrides this in the service's production run environment
+with `http://127.0.0.1:8080/api/`, reaching Express on its assigned listener.
+The production container does not have the workspace gateway listening on
+loopback port 80. These are configured internal addresses, not hosts embedded
+in application source or `NEXT_PUBLIC_` variables. No browser API base or
+backend credentials are injected into HTML.
 
-Development and production service configurations use the same project-internal
-proxy arrangement. A different supported hosting topology can set this variable
-to its reachable API base without changing the server adapter. Do not point it
-at an admin endpoint, another database/project, or an untrusted origin.
+A different supported hosting topology must set this variable to its reachable
+API base without changing the server adapter. Keep the production override
+aligned with the API artifact's assigned port. Do not point it at an admin
+endpoint, another database/project, or an untrusted origin.
 
 `ESOKO_PUBLIC_SITE_URL` is a separate public HTTP(S) origin used for absolute
 canonical, OG/Twitter image and JSON-LD URLs. Development can use the

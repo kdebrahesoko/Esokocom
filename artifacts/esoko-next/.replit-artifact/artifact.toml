@@ -22,6 +22,9 @@ args = ["pnpm", "--filter", "@workspace/esoko-next", "run", "start"]
 
 [services.production.run.env]
 NODE_ENV = "production"
+# Production runs the Express process on its assigned port; :80 is only
+# the workspace preview gateway, not a listener inside the deployed container.
+ESOKO_INTERNAL_API_BASE_URL = "http://127.0.0.1:8080/api/"
 
 [services.production.health.startup]
 path = "/esoko-next/"
