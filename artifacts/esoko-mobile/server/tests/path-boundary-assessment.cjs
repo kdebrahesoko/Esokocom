@@ -1,8 +1,8 @@
 /**
- * Assessment only: execute the unchanged server in a VM with a synthetic
+ * Permanent regression suite: execute the server in a VM with a synthetic
  * filesystem tree and a captured HTTP handler. No socket, app data, DB or
- * production requests. Known unsafe helper/symlink behavior is characterized,
- * not asserted secure. Run: node --test server/tests/path-boundary-assessment.cjs
+ * production requests. Original characterization cases now require safe
+ * rejection. Run: node --test server/tests/path-boundary-assessment.cjs
  */
 const { test, after } = require('node:test');
 const assert = require('node:assert/strict');
@@ -29,6 +29,8 @@ write(path.join(app, 'outside/manifest.json'), 'SYNTHETIC_OUTSIDE_MANIFEST');
 write(path.join(app, 'static-build-sibling/canary.txt'), 'SYNTHETIC_SIBLING');
 write(path.join(app, 'outside/canary.txt'), 'SYNTHETIC_OUTSIDE');
 fs.symlinkSync(path.join(app, 'outside/canary.txt'), path.join(staticRoot, 'linked.txt'));
+fs.symlinkSync(path.join(app, 'static-build-sibling'), path.join(staticRoot, 'sibling-link'));
+fs.symlinkSync(path.join(staticRoot, 'asset.js'), path.join(staticRoot, 'internal-link.js'));
 after(() => fs.rmSync(root, { recursive: true, force: true }));
 
 function boot(basePath) {
@@ -104,15 +106,54 @@ for (const base of ['', '/mobile']) {
   });
 }
 
-test('direct manifest helper is unsafe, but HTTP header allowlist guards this call', () => {
-  assert.equal(boot('').helper('serveManifest', '../outside').body, 'SYNTHETIC_OUTSIDE_MANIFEST');
+test('direct manifest helper rejects traversal through its own platform allowlist', () => {
+  const server = boot('');
+  for (const platform of ['../outside', 'IOS', ['ios'], undefined]) {
+    const res = server.helper('serveManifest', platform);
+    assert.equal(res.status, 400);
+    assert.ok(!res.body.includes('SYNTHETIC_OUTSIDE_MANIFEST'));
+  }
 });
-test('lexical root prefix alone accepts sibling names; helper normalization blocks tested traversal', () => {
+test('separator-aware boundary rejects sibling-prefix collisions', () => {
   assert.equal(path.join(app, 'static-build-sibling/canary.txt').startsWith(staticRoot), true);
-  assert.notEqual(boot('').helper('serveStaticFile', '../static-build-sibling/canary.txt').body, 'SYNTHETIC_SIBLING');
+  const res = boot('').helper('serveStaticFile', '../static-build-sibling/canary.txt');
+  assert.equal(res.status, 403);
+  assert.notEqual(res.body, 'SYNTHETIC_SIBLING');
 });
-test('conditional exposure: an existing in-root symlink escapes the static root', () => {
+test('original symlink characterization now refuses an outside target', () => {
   const res = boot('/mobile').request('/mobile/linked.txt');
-  assert.equal(res.status, 200);
-  assert.equal(res.body, 'SYNTHETIC_OUTSIDE');
+  assert.equal(res.status, 403);
+  assert.ok(!res.body.includes('SYNTHETIC_OUTSIDE'));
+});
+test('outside symlinks are refused at root and under the mobile prefix', () => {
+  for (const base of ['', '/mobile']) {
+    const server = boot(base);
+    for (const file of ['/linked.txt', '/sibling-link/canary.txt']) {
+      const res = server.request(base + file);
+      assert.equal(res.status, 403);
+      assert.ok(!res.body.includes('SYNTHETIC_'));
+    }
+    assert.equal(server.request(`${base}/internal-link.js`).body, 'PUBLIC_FIXTURE');
+  }
+});
+test('platform manifest file symlinks cannot escape the static folder', () => {
+  const manifest = path.join(staticRoot, 'ios/manifest.json');
+  const original = fs.readFileSync(manifest);
+  fs.unlinkSync(manifest);
+  fs.symlinkSync(path.join(app, 'outside/manifest.json'), manifest);
+  try {
+    const res = boot('/mobile').request('/mobile/manifest', 'ios');
+    assert.equal(res.status, 403);
+    assert.ok(!res.body.includes('SYNTHETIC_OUTSIDE'));
+  } finally {
+    fs.unlinkSync(manifest);
+    fs.writeFileSync(manifest, original);
+  }
+});
+test('directories, missing files and broken symlinks return not found', () => {
+  fs.symlinkSync(path.join(app, 'does-not-exist'), path.join(staticRoot, 'broken-link'));
+  const server = boot('');
+  for (const file of ['/ios', '/missing.txt', '/broken-link']) {
+    assert.equal(server.request(file).status, 404);
+  }
 });

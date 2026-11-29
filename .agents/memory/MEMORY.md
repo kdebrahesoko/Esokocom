@@ -13,3 +13,4 @@
 - [Navigation grouping](navigation-grouping.md) — Esoko Platform Ecosystem has exactly three child links; do not infer menu membership from the four-platform overview.
 - [Public CMS delivery](careers-delivery-scope.md) — shared website CMS for Careers and Blog; staff records stay separate and QA content is not launch-certified.
 - [Production internal routing](production-internal-routing.md) — the workspace loopback gateway is not a production listener; verify inter-service addresses against deployed topology.
+- [Verification environment](verification-environment.md) — coordinate Metro and component-preview ports; distinguish test cwd/loader failures from application failures.

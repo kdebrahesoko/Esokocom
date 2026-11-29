@@ -46,17 +46,15 @@ function getAppName() {
 }
 
 function serveManifest(platform, res) {
-  const manifestPath = path.join(STATIC_ROOT, platform, 'manifest.json');
-
-  if (!fs.existsSync(manifestPath)) {
-    res.writeHead(404, { 'content-type': 'application/json' });
-    res.end(
-      JSON.stringify({ error: `Manifest not found for platform: ${platform}` }),
-    );
+  // Enforce at the filesystem boundary, not only in the HTTP dispatcher.
+  if (platform !== 'ios' && platform !== 'android') {
+    res.writeHead(400, { 'content-type': 'application/json' });
+    res.end(JSON.stringify({ error: 'Unsupported platform' }));
     return;
   }
-
-  const manifest = fs.readFileSync(manifestPath, 'utf-8');
+  const manifestPath = path.join(STATIC_ROOT, platform, 'manifest.json');
+  const manifest = readContainedFile(manifestPath, res);
+  if (manifest === null) return;
   res.writeHead(200, {
     'content-type': 'application/json',
     'expo-protocol-version': '1',
@@ -82,26 +80,54 @@ function serveLandingPage(req, res, landingPageTemplate, appName) {
 }
 
 function serveStaticFile(urlPath, res) {
-  const safePath = path.normalize(urlPath).replace(/^(\.\.(\/|\\|$))+/, '');
-  const filePath = path.join(STATIC_ROOT, safePath);
-
-  if (!filePath.startsWith(STATIC_ROOT)) {
-    res.writeHead(403);
-    res.end('Forbidden');
-    return;
-  }
-
-  if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
-    res.writeHead(404);
-    res.end('Not Found');
-    return;
-  }
+  // URL paths are not decoded again: encoded separators remain literal names.
+  const filePath = path.resolve(STATIC_ROOT, urlPath.replace(/^\/+/, ''));
+  const content = readContainedFile(filePath, res);
+  if (content === null) return;
 
   const ext = path.extname(filePath).toLowerCase();
   const contentType = MIME_TYPES[ext] || 'application/octet-stream';
-  const content = fs.readFileSync(filePath);
   res.writeHead(200, { 'content-type': contentType });
   res.end(content);
+}
+
+function isContained(root, candidate) {
+  const relative = path.relative(root, candidate);
+  return relative !== '..' &&
+    !relative.startsWith(`..${path.sep}`) &&
+    !path.isAbsolute(relative);
+}
+
+function readContainedFile(filePath, res) {
+  if (!isContained(STATIC_ROOT, filePath)) {
+    res.writeHead(403);
+    res.end('Forbidden');
+    return null;
+  }
+
+  try {
+    // Canonicalize both sides to catch file and directory symlink escapes.
+    // Read the canonical path, not the original symlink path.
+    const realRoot = fs.realpathSync(STATIC_ROOT);
+    const realFile = fs.realpathSync(filePath);
+    if (!isContained(realRoot, realFile)) {
+      res.writeHead(403);
+      res.end('Forbidden');
+      return null;
+    }
+    if (!fs.statSync(realFile).isFile()) {
+      res.writeHead(404);
+      res.end('Not Found');
+      return null;
+    }
+    return fs.readFileSync(realFile);
+  } catch (error) {
+    const missing = ['ENOENT', 'ENOTDIR', 'ELOOP'].includes(error.code);
+    const forbidden = ['EACCES', 'EPERM'].includes(error.code);
+    res.writeHead(missing ? 404 : forbidden ? 403 : 500);
+    res.end(missing ? 'Not Found' : forbidden ? 'Forbidden' : 'Internal Server Error');
+    return null;
+  }
 }
 
 const landingPageTemplate = fs.readFileSync(TEMPLATE_PATH, 'utf-8');

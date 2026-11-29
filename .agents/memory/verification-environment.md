@@ -1,0 +1,27 @@
+---
+name: Workspace verification environment
+description: Build-time port conflicts and test-runner boundaries that can produce false failures.
+---
+
+Coordinate mobile production builds with the component preview service rather
+than changing product listener ports to work around a local build conflict.
+
+**Why:** The build's Metro process needs the same workspace port as the running
+component preview service. A failed non-interactive port prompt can leave the
+build waiting for a server it never started.
+
+**How to apply:** Temporarily stop the managed component preview workflow for a
+mobile production build when necessary, and restore it once Metro exits.
+Distinguish such local orchestration failures from deployed mobile failures.
+
+Use the appropriate existing test runner before attributing broad suite failures
+to application changes.
+
+**Why:** Next source tests assume the workspace root, while assistant tests
+import TypeScript with syntax and extensionless imports that native Node
+strip-only/transform-only execution cannot fully load.
+
+**How to apply:** Run source tests from the workspace root and assistant tests
+with the workspace's existing TypeScript-aware runner. Compilation of shared
+TypeScript references is not permission to execute migrations or DB integration
+tests; keep write-capable integration suites excluded when DB changes are barred.

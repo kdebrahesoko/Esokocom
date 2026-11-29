@@ -4,6 +4,10 @@ Assessment date: 2026-11-29. Task #152 was an archived suggestion when inspected
 no completed assessment was found in the task or targeted project searches.
 This report records assessment only, not remediation or task completion.
 
+**Historical assessment:** The findings below describe the pre-hardening
+server. See the hardening verification section at the end for the subsequent
+approved fix; the permanent tests now assert rejection rather than exposure.
+
 ## Method and results
 
 `node --test artifacts/esoko-mobile/server/tests/path-boundary-assessment.cjs`
@@ -45,3 +49,50 @@ escapes. Define malformed URL/encoding handling without adding an accidental
 second decoding pass. Retest regular assets, prefix collisions, encodings and
 symlinks using only fixtures. Convert the symlink characterization to an
 expected rejection after remediation.
+
+## Approved hardening verification — 2026-11-29
+
+Implemented realpath containment for assets and manifests, separator-aware
+relative-path boundaries, and the manifest helper's internal platform allowlist.
+Reads use the canonical file path. Missing files, broken links and directories
+fail without exposing filesystem paths. The deployment asset tree must remain
+trusted and immutable at runtime; this is not a general-purpose upload server
+or a claim of protection against an attacker concurrently rewriting files.
+
+All original nine cases remain as permanent regressions, with unsafe-behavior
+assertions changed to require rejection. Three additional cases cover file and
+directory symlink escapes, permitted in-root links, manifest symlink escapes,
+and missing/directory/broken-link responses. All **12 passed**. Both the default
+mobile test command and `test:server` run these tests.
+
+Completed verification:
+- Mobile: 12 server regressions and 6 application unit tests passed.
+- API: 388 isolated/mocked unit tests passed; the real-database resource
+  integration suite was deliberately excluded.
+- Next: 212 source/mocked tests passed, plus 38 assistant unit tests passed with
+  the existing `tsx` runner (no real model requests).
+- Configuration: 1 API health-probe and 4 Next API-routing checks passed.
+- Production builds passed for API, Next, mobile (iOS/Android bundles and
+  manifests), legacy website and component sandbox.
+- API, mobile and Next typechecks passed. API required compiling existing shared
+  TypeScript references first; that emits build output, not database operations.
+- Managed Next/mobile/sandbox previews were restored; the Careers screenshot
+  rendered successfully without browser errors.
+
+Invocation corrections: Next source tests must run from the workspace root;
+the assistant's TypeScript imports require the existing `tsx` runner rather
+than native Node strip-only/transform-only loading. Initial broad runner
+attempts failed on cwd/loader setup, not on changed application assertions.
+The mobile build initially failed because the component preview held port 8081;
+temporarily stopping it allowed a clean build, then it was restored. Vite builds
+required their configured PORT/BASE_PATH values.
+
+The existing legacy visual-baseline workflow remains failed (two historical
+snapshot differences); it was not rerun or rebaselined for this server change.
+Browser form suites and real-database integration tests were not run, to avoid
+submissions and database writes. Therefore this is not an assertion that every
+project test suite is green.
+
+No server deployment, live security probes, database changes, migrations,
+email, dependency-version changes or Careers implementation were performed.
+The hardening takes effect in production only after the user republishes.
