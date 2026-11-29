@@ -25,3 +25,16 @@ strip-only/transform-only execution cannot fully load.
 with the workspace's existing TypeScript-aware runner. Compilation of shared
 TypeScript references is not permission to execute migrations or DB integration
 tests; keep write-capable integration suites excluded when DB changes are barred.
+
+Modules that Next source tests import directly must have no extensionless
+runtime imports (type-only imports are fine).
+
+**Why:** Native Node type stripping cannot resolve `./module` without an
+extension, and the Next tsconfig does not allow `.ts` import extensions.
+
+**How to apply:** Keep test-imported data and logic modules dependency-free,
+passing data in as arguments instead of importing it at runtime.
+
+When replacing a public image at the same URL, clear the Next image cache
+before judging screenshots; the optimizer otherwise keeps serving the old file.
+Production `next build` for esoko-next needs ESOKO_PUBLIC_SITE_URL set.

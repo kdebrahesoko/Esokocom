@@ -7,6 +7,7 @@ import { buttonClass } from './button-styles';
 import { FadeUp, RevealUp } from './Motion';
 import { SectorStories } from './SectorStories';
 import { SikaFieldsFeature } from '@/components/offering/SikaFieldsFeature';
+import { SectorDcaasProjects } from './SectorDcaasProjects';
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 const fade = { duration: 0.6, ease: EASE };
@@ -127,6 +128,8 @@ export function SectorDetailPage({ sector }: { sector: SectorData }) {
             </div>
           </div>
         </section>
+
+        <SectorDcaasProjects slug={sector.slug} sectorName={sector.name} />
 
         {/* CMS-BACKED CUSTOMER STORIES */}
         <section className="py-24 bg-gray-50 border-t border-gray-100">

@@ -37,15 +37,3 @@ export const FIELD_SEQUENCE = [
   ["Review the records", "Supervisors and quality teams check submissions; records that need attention can be followed up."],
   ["Hand data back", "Deliver in an agreed format, with dashboards or transfer to your systems where required."],
 ] as const;
-
-export const APPROVED_CLIENT_MARKS = [
-  { name: "International Finance Corporation (IFC)", src: "partner-01.webp" },
-  { name: "Food and Agriculture Organization (FAO)", src: "partner-04.webp" },
-  { name: "Plan International Ghana", src: "partner-05.webp" },
-  { name: "Ghana National Household Registry programme", src: "partner-06.webp" },
-  { name: "World Bank Group", src: "partner-07.webp" },
-  { name: "Tokyo International University", src: "partner-08.webp" },
-  { name: "Ministry of Food and Agriculture, Ghana", src: "partner-09.webp" },
-  { name: "Ministry of Gender, Children and Social Protection, Ghana", src: "partner-10.webp" },
-  { name: "GIZ", src: "partner-11.webp" },
-] as const;

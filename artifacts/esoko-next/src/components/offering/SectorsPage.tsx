@@ -10,6 +10,7 @@ import { ScrollButton } from './ScrollButton';
 import { SectorExplorer } from './SectorExplorer';
 import { OperatingContexts } from './OperatingContexts';
 import { SectorStories } from './SectorStories';
+import { SectorsDcaasGroups } from './SectorsDcaasGroups';
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -78,6 +79,8 @@ export function SectorsPage() {
             <SectorExplorer />
           </div>
         </section>
+
+        <SectorsDcaasGroups />
 
         {/* AFRICA OPERATING-CONTEXT EXPLORER */}
         <section className="py-24 bg-white overflow-hidden border-t border-gray-100">
