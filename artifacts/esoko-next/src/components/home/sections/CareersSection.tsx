@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/i18n/Link';
 import { siteHref } from '@/lib/site-links';
 
 export function CareersSection() {

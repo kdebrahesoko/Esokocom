@@ -40,7 +40,7 @@ test("platform viewer has keyboard tabs, dialog, loading, failure and retry stat
 });
 
 test("removed product sections hand off old Solutions links through the central route map", async () => {
-  const home = await readFile(new URL("../src/app/page.tsx", import.meta.url), "utf8");
+  const home = await readFile(new URL("../src/app/[locale]/page.tsx", import.meta.url), "utf8");
   const { siteHref } = await import("../src/lib/site-links.ts");
   assert.doesNotMatch(home, /SolutionsSection/);
   assert.doesNotMatch(home, /ProductsServicesSection/);

@@ -4,8 +4,8 @@ import { readFile } from "node:fs/promises";
 import { usesOverlayHeader } from "../src/lib/hero-landings.ts";
 
 test("the app foundation uses the existing fonts, not a leftover Geist import", async () => {
-  const layout = await readFile(new URL("../src/app/layout.tsx", import.meta.url), "utf8");
-  const css = await readFile(new URL("../src/app/globals.css", import.meta.url), "utf8");
+  const layout = await readFile(new URL("../src/app/[locale]/layout.tsx", import.meta.url), "utf8");
+  const css = await readFile(new URL("../src/app/[locale]/globals.css", import.meta.url), "utf8");
   assert.doesNotMatch(layout + css, /Geist|geist-|next\/font/);
   assert.match(css, /--app-font-sans:\s*'Inter'/);
   assert.match(css, /--app-font-heading:\s*'Plus Jakarta Sans'/);
@@ -30,11 +30,11 @@ test("restoring the two hero headers does not change other routes or detail page
 });
 
 test("restored route styles cannot override shared responsive utilities with duplicate Tailwind imports", async () => {
-  const global = await readFile(new URL("../src/app/globals.css", import.meta.url), "utf8");
-  assert.match(global, /@source "\.\.\/components\/careers\/parity"/);
-  assert.match(global, /@source "\.\.\/components\/resources\/ResourcesParity\.tsx"/);
+  const global = await readFile(new URL("../src/app/[locale]/globals.css", import.meta.url), "utf8");
+  assert.match(global, /@source "\.\.\/\.\.\/components\/careers\/parity"/);
+  assert.match(global, /@source "\.\.\/\.\.\/components\/resources\/ResourcesParity\.tsx"/);
   for (const route of ["careers", "resources"]) {
-    const css = await readFile(new URL(`../src/app/${route}/${route}.css`, import.meta.url), "utf8");
+    const css = await readFile(new URL(`../src/app/[locale]/${route}/${route}.css`, import.meta.url), "utf8");
     assert.doesNotMatch(css, /@import.*tailwindcss/);
     assert.doesNotMatch(css, /DM Sans/);
   }

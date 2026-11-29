@@ -104,3 +104,9 @@
   .site-chrome .ecosystem-overview-arrow { transition: none; }
   .site-chrome .ecosystem-overview-link:hover .ecosystem-overview-arrow { transform: none; }
 }
+
+/* Translated labels can be longer than English ones: size the fixed-width actions to their text. */
+.site-chrome .esoko-navbar:not(:lang(en)) :is([data-testid="nav-get-started"], [data-testid="nav-book-demo"]) {
+  flex-shrink: 0;
+  width: auto;
+}

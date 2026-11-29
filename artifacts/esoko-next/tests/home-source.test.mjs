@@ -16,7 +16,7 @@ test("the retained legacy hero preserves its five slides for reference", async (
 
 test("approved streamlined homepage preserves the order of all retained source sections", async () => {
   const original = await readFile(new URL("../../esoko-website/src/pages/HomePage.tsx", import.meta.url), "utf8");
-  const migrated = await readFile(new URL("../src/app/page.tsx", import.meta.url), "utf8");
+  const migrated = await readFile(new URL("../src/app/[locale]/page.tsx", import.meta.url), "utf8");
   const sections = s => [...s.matchAll(/<(\w+Section)\s*\/>/g)].map(m => m[1]);
   const replaced = ["HeroSection", "WhoWeAreSection", "WhyEsokoSection", "TrustSection", "SolutionsSection",
     "ProductsServicesSection", "SectorsSection", "DeveloperSection", "ResourcesSection", "LeadershipSection", "PartnersSection"];

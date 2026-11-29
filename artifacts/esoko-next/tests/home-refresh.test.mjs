@@ -14,15 +14,16 @@ test("every removed homepage fragment has a central, real destination", async ()
   assert.equal(siteHref("/company#partners"), "/esoko-next/company/#partners");
   const hash = await read("components/home/HashScroll.tsx");
   assert.match(hash, /HOME_SECTION_DESTINATIONS\[decoded\]/);
-  assert.match(hash, /router\.replace\(destination\)/);
+  // Same destination, kept in the visitor's language (English paths are unchanged).
+  assert.match(hash, /router\.replace\(localizePath\(destination, locale\)\)/);
   assert.doesNotMatch(hash, /router\.replace\(siteHref/);
   assert.match(hash, /removeEventListener\('hashchange'/);
 });
 
 test("logo scrolling includes mobile, pause controls, full-colour marks and reduced-motion fallback", async () => {
   const component = await read("components/home/sections/TrustSection.tsx");
-  const utilities = await read("app/home.css");
-  const css = await read("app/home-refresh.css");
+  const utilities = await read("app/[locale]/home.css");
+  const css = await read("app/[locale]/home-refresh.css");
   assert.doesNotMatch(utilities, /@media \(max-width: 767px\), \(prefers-reduced-motion/);
   assert.match(utilities, /@media \(prefers-reduced-motion: reduce\)/);
   assert.match(component, /className="flex justify-center mb-4"/);
@@ -61,7 +62,7 @@ test("open positions is visible without JavaScript or intersection animation", a
   assert.match(careers, /View open positions/);
   assert.match(careers, /home-careers-action/);
   assert.doesNotMatch(careers, /motion\.|whileInView|opacity: 0|use client/);
-  const css = await read("app/home-refresh.css");
+  const css = await read("app/[locale]/home-refresh.css");
   assert.match(css, /\.home-careers-action \{[\s\S]*?opacity: 1/);
 });
 
@@ -83,7 +84,7 @@ test("only the featured story thumbnail is replaced; playback, fallback and vide
 });
 
 test("homepage refinement preserves live form and screenshot viewer boundaries", async () => {
-  const home = await read("app/page.tsx");
+  const home = await read("app/[locale]/page.tsx");
   const contact = await read("components/home/sections/ContactHandoffSection.tsx");
   const careers = await read("components/home/sections/CareersSection.tsx");
   const showcase = await read("components/home/sections/PlatformDemoSection.tsx");

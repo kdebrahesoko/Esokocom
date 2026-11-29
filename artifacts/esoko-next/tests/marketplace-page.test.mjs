@@ -9,7 +9,7 @@ const photo = fs.readFileSync(base + "MarketplacePhoto.tsx", "utf8");
 const gallery = fs.readFileSync(base + "MarketplaceGallery.tsx", "utf8");
 const content = fs.readFileSync(base + "marketplace-content.ts", "utf8");
 const css = fs.readFileSync(base + "marketplace.css", "utf8");
-const route = fs.readFileSync("artifacts/esoko-next/src/app/solutions/[slug]/page.tsx", "utf8");
+const route = fs.readFileSync("artifacts/esoko-next/src/app/[locale]/solutions/[slug]/page.tsx", "utf8");
 const photos = JSON.parse(fs.readFileSync(base + "marketplace-photos.json", "utf8"));
 
 test("only the Marketplace slug receives the approved redesign and metadata", () => {

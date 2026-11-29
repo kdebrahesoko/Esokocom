@@ -136,6 +136,27 @@ Forms that are not independent frontend routes:
 - The platform mockups and GET filter controls are demonstrations/search,
   not application data-submission endpoints.
 
+## Website languages (Next.js)
+
+- Language list and status live in one file: `artifacts/esoko-next/src/i18n/locales.ts`.
+  `complete` = published; `draft` = dev preview only (labelled "Draft"), never on
+  the published site; `awaiting` = not routed. French is a machine-translated draft
+  that needs a fluent reviewer; Twi, Ewe and Hausa await translation by Esoko staff
+  (never machine-translate them). Arabic/RTL, CMS content, admin and the Vite site
+  are out of scope.
+- English keeps its URLs; other languages use `/fr/...` after the basePath.
+  `src/proxy.ts` rewrites English to the internal `/en` segment and remembers an
+  explicit switcher choice in the `esoko_locale` cookie. Browser language only
+  shows a dismissible suggestion, never a redirect.
+- Components keep English text verbatim. A custom JSX runtime
+  (`artifacts/esoko-next/i18n-jsx`, set via `jsxImportSource`) swaps text and
+  text attributes using `src/i18n/messages/<code>.json` (`{ English: translation }`).
+  Text built from template strings stays in English.
+- Workflow after editing English copy: `pnpm --filter @workspace/esoko-next run i18n:extract`,
+  then `i18n:translate-fr` (French draft only) and `i18n:review` (writes
+  `translations/review/<code>/<page>.md`). English parity against a previous
+  build: `i18n:parity <baselineOrigin> <candidateOrigin>`.
+
 Link routing is controlled by `artifacts/esoko-next/src/lib/site-links.ts`.
 Public API prefixes remain `/api`; they must not be rewritten as legacy-page
 links. Protected staff areas remain on the original site. Public form UI now

@@ -7,9 +7,14 @@
     "dev": "next dev --hostname 0.0.0.0",
     "build": "next build",
     "start": "next start --hostname 0.0.0.0",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "i18n:extract": "node scripts/i18n/extract.mjs",
+    "i18n:translate-fr": "node scripts/i18n/translate-draft.mjs fr",
+    "i18n:review": "node scripts/i18n/review-files.mjs",
+    "i18n:parity": "node scripts/i18n/english-parity.mjs"
   },
   "dependencies": {
+    "@esoko/i18n-jsx": "link:./i18n-jsx",
     "@radix-ui/react-slot": "^1.5.0",
     "class-variance-authority": "catalog:",
     "clsx": "catalog:",

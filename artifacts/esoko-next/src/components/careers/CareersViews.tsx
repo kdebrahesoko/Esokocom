@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from '@/i18n/Link';
 import { jobIsExpired, type PublicJob } from "@/lib/careers";
 import { applicationHref } from "@/lib/site-links";
 import ApplicationForm from "./ApplicationForm";

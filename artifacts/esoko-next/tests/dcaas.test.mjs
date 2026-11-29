@@ -114,7 +114,7 @@ test('service and process coverage preserves all three models and twelve service
 });
 
 test('old URL, shared labels, metadata and central contact route remain consistent', () => {
-  const route = read(root + 'src/app/solutions/[slug]/page.tsx');
+  const route = read(root + 'src/app/[locale]/solutions/[slug]/page.tsx');
   assert.match(route, /if \(slug === 'deployments'\) return <DcaasPage \/>/);
   assert.match(route, /pageMetadata\(DCAAS_TITLE, DCAAS_DESCRIPTION, '\/solutions\/deployments'/);
   assert.match(route, /site-assets\/dcaas\/social\.webp/);

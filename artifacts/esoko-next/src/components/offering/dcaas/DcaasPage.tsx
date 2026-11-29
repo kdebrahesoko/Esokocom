@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/i18n/Link';
 import { ArrowDown, ArrowRight, Database, MapPinned, ShieldCheck, UsersRound } from 'lucide-react';
 import { NEXT_BASE_PATH } from '@/lib/site-links';
 import { SECTORS_DATA } from '@/data/sectors';

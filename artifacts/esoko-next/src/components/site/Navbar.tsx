@@ -24,6 +24,7 @@ import {
   Megaphone, PenLine, Mic, Quote, BookMarked, FileBarChart, LifeBuoy, Blocks, LayoutGrid,
 } from 'lucide-react';
 import { Button } from '@/components/home/ui/button';
+import { LanguageSwitcher } from '@/components/site/LanguageSwitcher';
 import type { ResourceListItem } from '@/lib/resources';
 import { API_TYPE_TO_PUBLIC, resolveImageUrl, formatResourceDate } from '@/lib/resources';
 
@@ -266,6 +267,13 @@ export function Navbar() {
 
           {/* Public actions; staff routes remain available outside the navigation. */}
           <div className="hidden xl:flex items-center gap-2">
+            <LanguageSwitcher
+              id="desktop"
+              isOpen={activeMenu === 'Language-desktop'}
+              isScrolled={isScrolledOrMenuOpen}
+              onToggle={() => toggle('Language-desktop')}
+              onClose={() => setActiveMenu(null)}
+            />
             <Button asChild className="rounded-full bg-brand hover:bg-brand/80 text-white">
               <a href={GET_STARTED_HREF} data-testid="nav-get-started" onClick={() => setActiveMenu(null)}>
                 Get Started
@@ -285,6 +293,17 @@ export function Navbar() {
               <a href={DEMO_HREF} onClick={() => setActiveMenu(null)}>Book a Demo</a>
             </Button>
           </div>
+
+          {/* Mobile: language menu beside the menu toggle */}
+          <LanguageSwitcher
+            id="mobile"
+            className="xl:hidden ml-auto mr-1"
+            compact
+            isOpen={activeMenu === 'Language-mobile'}
+            isScrolled={isScrolledOrMenuOpen}
+            onToggle={() => { setMobileOpen(false); toggle('Language-mobile'); }}
+            onClose={() => setActiveMenu(null)}
+          />
 
           {/* Mobile toggle */}
           <button

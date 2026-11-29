@@ -73,7 +73,7 @@ const ORIGINAL_MARKERS = {
 };
 
 test("Careers page renders the landing around server-fetched jobs, never fixture JOBS", async () => {
-  const page = await read(next, "app/careers/page.tsx");
+  const page = await read(next, "app/[locale]/careers/page.tsx");
   assert.match(page, /getJobs\(\)/);
   assert.match(page, /<CareersLanding jobs=\{jobs\} search=\{search\} \/>/);
   assert.doesNotMatch(page, /use client/);
@@ -175,7 +175,7 @@ test("Careers images keep original assets/alt text through next/image with one p
 /* ───────────────────────── Resources ───────────────────────── */
 
 test("Resources landing keeps server fetching with published-only listing rules", async () => {
-  const page = await read(next, "app/resources/page.tsx");
+  const page = await read(next, "app/[locale]/resources/page.tsx");
   assert.doesNotMatch(page, /use client/);
   assert.match(page, /getResources\(search\)/);
   assert.match(page, /getTaxonomy\(\)/);
@@ -189,7 +189,7 @@ test("Resources landing keeps server fetching with published-only listing rules"
 
 test("restored Resources sections are full-width, not nested inside the narrow listing container", async () => {
   const views = await read(next, "components/resources/ResourceViews.tsx");
-  const css = await read(next, "app/resources/resources.css");
+  const css = await read(next, "app/[locale]/resources/resources.css");
   assert.match(views, /landing \? "resources-main resources-main--landing bg-white" : "resources-main"/);
   assert.match(css, /\.resources-main--landing\s*\{[^}]*width:\s*100%;[^}]*max-width:\s*none;/);
 });
@@ -232,7 +232,7 @@ test("Resources landing composition follows original order; type routes keep the
 });
 
 test("route CSS no longer declares DM Sans and uses project font tokens", async () => {
-  for (const f of ["app/careers/careers.css", "app/resources/resources.css"]) {
+  for (const f of ["app/[locale]/careers/careers.css", "app/[locale]/resources/resources.css"]) {
     const css = await read(next, f);
     assert.doesNotMatch(css, /DM Sans/);
     assert.match(css, /var\(--app-font-sans, var\(--font-sans\)\)/);

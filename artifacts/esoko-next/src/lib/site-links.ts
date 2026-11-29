@@ -1,3 +1,5 @@
+import { LOCALE_PREFIXES } from "../i18n/locales";
+
 /**
  * Link mapping between the migrated Next.js preview and the existing Esoko site.
  *
@@ -67,9 +69,12 @@ export function siteHref(href: string): string {
   return NEXT_BASE_PATH + withSlash + query + hash;
 }
 
-/** Normalise a Next pathname (basePath-free) for active-state comparisons. */
+/** Normalise a Next pathname (basePath-free) for active-state comparisons; any language prefix is removed. */
 export function normalizeSitePath(pathname: string | null | undefined): string {
   if (!pathname) return "/";
+  const prefix = /^\/([a-z]{2,3})(?=\/|$)/.exec(pathname)?.[1];
+  // "/en" is the internal English path reported while static pages are prerendered.
+  if (prefix && (prefix === "en" || LOCALE_PREFIXES.includes(prefix))) pathname = pathname.slice(prefix.length + 1) || "/";
   const trimmed = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
   return trimmed || "/";
 }

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import type { FormEvent, KeyboardEvent } from "react";
 import { ExternalLink, MessageCircleQuestion, RotateCcw, Send, X } from "lucide-react";
-import Link from "next/link";
+import Link from '@/i18n/Link';
 import { NEXT_BASE_PATH } from "@/lib/site-links";
 import { WHATSAPP_CHAT_URL } from "@/lib/whatsapp";
 import "./assistant.css";

@@ -38,13 +38,13 @@ test("the evolution photos use optimized next/image, responsive sizes and descri
   assert.doesNotMatch(css, /#[0-9a-f]{3,8}\b|@import|animation:/gi);
   assert.match(css, /max-width: 767px/);
   assert.match(css, /\.evolution-photographs img[^}]*height: auto/);
-  const refresh = await read("../src/app/home-refresh.css");
+  const refresh = await read("../src/app/[locale]/home-refresh.css");
   assert.match(refresh, /esoko-story-introduction:not\(\.evolution-story\) \.esoko-story-layout/);
   assert.match(refresh, /esoko-story-introduction:not\(\.evolution-story\) \.esoko-story-copy p/);
 });
 
 test("the approved introduction occurs once, directly after trust and immediately before impact", async () => {
-  const home = await read("../src/app/page.tsx");
+  const home = await read("../src/app/[locale]/page.tsx");
   const opening = await read("../src/components/home/QuietSignalOpening.tsx");
   assert.equal((home.match(/<WhoIsEsokoSection\s*\/>/g) ?? []).length, 1);
   assert.match(home, /<TrustSection \/>\s*<WhoIsEsokoSection \/>/);

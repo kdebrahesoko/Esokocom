@@ -5,3 +5,5 @@
 /artifacts/esoko-mobile/static-build/
 .local
 /.recovery-tmp/
+
+/generated-artifacts/

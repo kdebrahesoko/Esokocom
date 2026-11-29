@@ -57,8 +57,8 @@ test("Organization schema derives sameAs from the same site config and remains h
   const metadata = await read("../src/lib/page-metadata.ts");
   assert.match(metadata, /import \{ SITE_SOCIAL_LINKS \} from "\.\/site-config"/);
   assert.match(metadata, /sameAs: SITE_SOCIAL_LINKS\.map\(profile => profile.href\)/);
-  const home = await read("../src/app/page.tsx");
+  const home = await read("../src/app/[locale]/page.tsx");
   assert.equal((home.match(/__html: organizationJsonLd\(\)/g) ?? []).length, 1);
-  const company = await read("../src/app/company/page.tsx");
+  const company = await read("../src/app/[locale]/company/page.tsx");
   assert.doesNotMatch(company, /organizationJsonLd/);
 });

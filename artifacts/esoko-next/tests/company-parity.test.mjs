@@ -87,7 +87,7 @@ test("Company's visible static JSX wording survives server/client extraction unc
   const targets = (await fs.readdir(migrated)).filter(name => /\.tsx$/.test(name));
   const all = [
     ...await Promise.all(targets.map(name => fs.readFile(new URL(name, migrated), "utf8"))),
-    await fs.readFile(new URL("../src/app/company/page.tsx", import.meta.url), "utf8"),
+    await fs.readFile(new URL("../src/app/[locale]/company/page.tsx", import.meta.url), "utf8"),
   ].flatMap(jsxText);
   // The separately approved gallery redesign is covered by the explicit tests
   // below. Every other Company section still has strict original-copy parity.

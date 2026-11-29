@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from '@/i18n/Link';
 import { ArrowRight, BookOpen, Calendar, FileText, Headphones, Sparkles, Users, Video } from "lucide-react";
 import type { ResourceListItem } from "@/lib/resources";
 import { API_TYPE_TO_PUBLIC, TYPE_LABELS, estimateReadTime, formatResourceDate } from "@/lib/resources";

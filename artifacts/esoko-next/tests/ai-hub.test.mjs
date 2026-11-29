@@ -10,7 +10,7 @@ const base = root + 'src/components/offering/ai-hub/';
 const read = file => fs.readFileSync(root + file, 'utf8');
 const page = fs.readFileSync(base + 'AiHubPage.tsx', 'utf8');
 const css = fs.readFileSync(base + 'ai-hub.css', 'utf8');
-const route = read('src/app/solutions/ai-hub/page.tsx');
+const route = read('src/app/[locale]/solutions/ai-hub/page.tsx');
 
 test('every concept has a unique identity and an honest Exploring status', () => {
   assert.equal(AI_SOLUTIONS.length, 8);

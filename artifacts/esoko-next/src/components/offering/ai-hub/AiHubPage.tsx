@@ -9,7 +9,7 @@
  * small status/accent mark on non-text elements. Native <details> for FAQ. Server component.
  */
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/i18n/Link';
 import { ExternalLink, UserRound } from 'lucide-react';
 import { NEXT_BASE_PATH } from '@/lib/site-links';
 import { AI_SOLUTIONS, AUDIENCES, ECLOUD_URL, FAQS, PRINCIPLES } from './ai-hub-content';

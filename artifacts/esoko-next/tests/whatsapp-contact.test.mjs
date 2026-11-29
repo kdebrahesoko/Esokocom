@@ -17,7 +17,7 @@ test("WhatsApp destination uses the approved international number and exactly en
 
 test("WhatsApp shortcut is a shared server-rendered outbound link, not an automatic messaging widget", async () => {
   const component = await read("../src/components/site/WhatsAppContact.tsx");
-  const layout = await read("../src/app/layout.tsx");
+  const layout = await read("../src/app/[locale]/layout.tsx");
   assert.equal((layout.match(/<WhatsAppContact\s*\/>/g) ?? []).length, 1);
   assert.match(component, /href=\{WHATSAPP_CHAT_URL\}/);
   assert.match(component, /target="_blank"/);

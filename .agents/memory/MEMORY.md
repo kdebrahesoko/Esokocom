@@ -15,3 +15,4 @@
 - [Production internal routing](production-internal-routing.md) — the workspace loopback gateway is not a production listener; verify inter-service addresses against deployed topology.
 - [Verification environment](verification-environment.md) — ports, test loader limits, stale Next image cache, build env; separate tooling failures from app failures.
 - [Reduced-motion reveals](reduced-motion-reveals.md) — whileInView must not be removed under reduced motion or SSR-hidden content never appears.
+- [Website languages](website-languages.md) — French draft is preview-only; Twi/Ewe/Hausa staff-translated only; English parity pitfalls (/en prerender path, root matcher).
