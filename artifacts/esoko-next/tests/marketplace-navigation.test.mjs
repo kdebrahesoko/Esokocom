@@ -5,6 +5,7 @@ import vm from "node:vm";
 import ts from "typescript";
 import { siteHref } from "../src/lib/site-links.ts";
 
+const navCss = await readFile(new URL("../src/components/site/navigation-refresh.css", import.meta.url), "utf8");
 const navbar = await readFile(new URL("../src/components/site/Navbar.tsx", import.meta.url), "utf8");
 const ast = ts.createSourceFile("Navbar.tsx", navbar, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
 let navDeclaration;
@@ -53,8 +54,11 @@ test("only the requested group becomes linked and both menu variants share the o
   const overview = navbar.slice(navbar.indexOf("function PlatformOverviewLink"), navbar.indexOf("function StandaloneProductLinks"));
   assert.match(overview, /href=\{column.overviewHref\}/);
   assert.match(overview, /handleNavLinkClick\(column.overviewHref!, onClose\)/);
-  assert.match(overview, /min-h-11/);
-  assert.match(overview, /focus-visible:outline/);
+  assert.match(overview, /className="ecosystem-overview-link group"/);
+  const css = navCss;
+  const rule = css.match(/\.ecosystem-overview-link \{[^}]*\}/)?.[0] ?? "";
+  assert.match(rule, /min-height: (4[4-9]|5\d)px/, "overview target stays at least 44px");
+  assert.match(css, /\.ecosystem-overview-link:focus-visible \{ outline: 3px solid/);
   assert.doesNotMatch(overview, /target=|external: true/);
 });
 

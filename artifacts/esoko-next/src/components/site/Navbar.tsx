@@ -20,6 +20,8 @@ import {
   Wheat, Building2, Heart, Sprout, CreditCard, GraduationCap,
   Info, Award, Briefcase, Handshake, Newspaper, Calendar, Mail, TrendingUp,
   FileText, Headphones, Video, Code, Globe2, Star, ExternalLink,
+  Target, Images, Landmark, HeartHandshake, Leaf, Sun, Truck, Send, UsersRound,
+  Megaphone, PenLine, Mic, Quote, BookMarked, FileBarChart, LifeBuoy, Blocks, LayoutGrid,
 } from 'lucide-react';
 import { Button } from '@/components/home/ui/button';
 import type { ResourceListItem } from '@/lib/resources';
@@ -40,10 +42,10 @@ const NAV_ITEMS = [
         heading: 'About Esoko',
         links: [
           { label: 'About Esoko',       icon: Info,      desc: 'Our story since 2008',                    href: '/company' },
-          { label: 'Our Mission',       icon: Sprout,    desc: 'The purpose behind our work',             href: '/company#mission' },
+          { label: 'Our Mission',       icon: Target,    desc: 'The purpose behind our work',             href: '/company#mission' },
           { label: 'Company Overview',  icon: Globe2,    desc: 'Who we are and what we do',                href: '/company#overview' },
           { label: 'Our Impact',        icon: BarChart2, desc: 'The communities we serve',                 href: '/company#impact' },
-          { label: 'Gallery',            icon: Star,      desc: 'Field work, people, and technology',       href: '/company#gallery' },
+          { label: 'Gallery',            icon: Images,    desc: 'Field work, people, and technology',       href: '/company#gallery' },
         ],
       },
       {
@@ -71,18 +73,18 @@ const NAV_ITEMS = [
         heading: 'Public Sector',
         links: [
           { label: 'Agriculture',         icon: Wheat,          desc: 'Smallholder & commercial farmers', href: '/sectors/agriculture' },
-          { label: 'Government',          icon: Building2,      desc: 'National programme management', href: '/sectors/government' },
-          { label: 'NGOs & Development',  icon: Heart,          desc: 'Beneficiary management & M&E', href: '/sectors/ngos-development' },
+          { label: 'Government',          icon: Landmark,       desc: 'National programme management', href: '/sectors/government' },
+          { label: 'NGOs & Development',  icon: HeartHandshake, desc: 'Beneficiary management & M&E', href: '/sectors/ngos-development' },
           { label: 'Education',           icon: GraduationCap,  desc: 'Agricultural training & extension', href: '/sectors/education' },
         ],
       },
       {
         heading: 'Private Sector',
         links: [
-          { label: 'Sustainability',        icon: Sprout,    desc: 'Carbon & climate-smart farming', href: '/sectors/sustainability' },
+          { label: 'Sustainability',        icon: Leaf,      desc: 'Carbon & climate-smart farming', href: '/sectors/sustainability' },
           { label: 'Financial Inclusion',   icon: CreditCard, desc: 'Digital credit & insurance', href: '/sectors/financial-inclusion' },
-          { label: 'Renewable Energy',      icon: Globe2,    desc: 'Solar adoption tracking', href: '/sectors/renewable-energy' },
-          { label: 'Supply Chain',          icon: Briefcase, desc: 'Farm-to-market traceability', href: '/sectors/supply-chain' },
+          { label: 'Renewable Energy',      icon: Sun,       desc: 'Solar adoption tracking', href: '/sectors/renewable-energy' },
+          { label: 'Supply Chain',          icon: Truck,     desc: 'Farm-to-market traceability', href: '/sectors/supply-chain' },
         ],
       },
     ],
@@ -96,18 +98,18 @@ const NAV_ITEMS = [
         overviewHref: '/products-services',
         links: [
           { label: 'Insyt & Survey',  icon: ClipboardList,  desc: 'Field Operations & AI-powered Data Collection', href: 'https://insyt-survey.esoko.com/', external: true },
-          { label: 'Push Messaging',  icon: MessageSquare,  desc: 'Reach Millions Instantly',                      href: 'https://push.esoko.com/',          external: true },
+          { label: 'Push Messaging',  icon: Send,           desc: 'Reach Millions Instantly',                      href: 'https://push.esoko.com/',          external: true },
           { label: 'E Content',       icon: BookOpen,       desc: 'Agricultural Advisory',                         href: 'https://content-web.esoko.com/',   external: true },
         ],
       },
       {
         heading: 'Services',
         links: [
-          { label: 'DCaaS',                icon: Users,         desc: 'Data Collection as a Service',        href: '/solutions/deployments' },
+          { label: 'DCaaS',                icon: UsersRound,    desc: 'Data Collection as a Service',        href: '/solutions/deployments' },
           { label: 'Esoko AI Hub',         icon: BrainCircuit,  desc: 'Explore AI for the last mile',        href: '/solutions/ai-hub' },
           { label: 'Software Development', icon: Code,          desc: 'Custom AgTech Solutions',             href: '/products-services#software-dev' },
-          { label: 'Messaging Services',   icon: MessageSquare, desc: 'Managed Push Campaigns',             href: '/solutions/messaging' },
-          { label: 'Content Services',     icon: BookOpen,      desc: 'Editorial & Advisory Delivery',      href: '/solutions/content' },
+          { label: 'Messaging Services',   icon: Megaphone,     desc: 'Managed Push Campaigns',             href: '/solutions/messaging' },
+          { label: 'Content Services',     icon: PenLine,       desc: 'Editorial & Advisory Delivery',      href: '/solutions/content' },
         ],
       },
     ],
@@ -119,19 +121,19 @@ const NAV_ITEMS = [
 
 /* Resources mega-menu link definitions */
 const EXPLORE_LINKS = [
-  { label: 'Blog',             icon: FileText,   desc: 'Insights on African agriculture',   href: '/resources/blog' },
+  { label: 'Blog',             icon: Newspaper,  desc: 'Insights on African agriculture',   href: '/resources/blog' },
   { label: 'Webinars',         icon: Video,      desc: 'Live and on-demand sessions',        href: '/resources/webinars' },
   { label: 'Events',           icon: Calendar,   desc: 'Summits and field days',             href: '/resources/events' },
-  { label: 'Podcasts',         icon: Headphones, desc: 'Conversations with innovators',      href: '/resources/podcasts' },
-  { label: 'Customer Stories', icon: Users,      desc: 'Transformation case studies',        href: '/resources/customer-stories' },
+  { label: 'Podcasts',         icon: Mic,        desc: 'Conversations with innovators',      href: '/resources/podcasts' },
+  { label: 'Customer Stories', icon: Quote,      desc: 'Transformation case studies',        href: '/resources/customer-stories' },
 ];
 
 const LEARN_LINKS: NavLink[] = [
-  { label: 'Guides',           icon: BookOpen,   desc: 'Practical how-to guides',            href: '/resources/guides' },
-  { label: 'Reports',          icon: BarChart2,  desc: 'Data-driven analysis & publications', href: '/resources/reports' },
+  { label: 'Guides',           icon: BookMarked, desc: 'Practical how-to guides',            href: '/resources/guides' },
+  { label: 'Reports',          icon: FileBarChart, desc: 'Data-driven analysis & publications', href: '/resources/reports' },
   { label: 'Research',         icon: FileSearch, desc: 'Academic & applied research',         href: '/resources/research' },
-  { label: 'Documentation',    icon: Globe2,     desc: 'Report an issue',                     href: ISSUE_REPORTING_URL, external: true },
-  { label: 'Developer Hub',    icon: Code,       desc: 'APIs, SDKs and sandbox',              href: undefined as string | undefined },
+  { label: 'Documentation',    icon: LifeBuoy,   desc: 'Report an issue',                     href: ISSUE_REPORTING_URL, external: true },
+  { label: 'Developer Hub',    icon: Blocks,     desc: 'APIs, SDKs and sandbox',              href: undefined as string | undefined },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -350,8 +352,16 @@ function PlatformOverviewLink({ column, onClose }: { column: NavColumn; onClose:
   return <Link
     href={column.overviewHref}
     onClick={() => handleNavLinkClick(column.overviewHref!, onClose)}
-    className="flex min-h-11 items-center rounded-md px-2 text-sm font-semibold leading-snug text-foreground hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
-  >{column.heading}</Link>;
+    className="ecosystem-overview-link group"
+    data-testid="nav-ecosystem-overview"
+  >
+    <span className="ecosystem-overview-icon" aria-hidden="true"><LayoutGrid className="h-4 w-4" /></span>
+    <span className="min-w-0 flex-1">
+      <span className="ecosystem-overview-title">{column.heading}</span>
+      <span className="ecosystem-overview-desc" aria-hidden="true">View all platforms</span>
+    </span>
+    <ArrowRight className="ecosystem-overview-arrow h-4 w-4" aria-hidden="true" />
+  </Link>;
 }
 
 /** Independent product entries must not become ecosystem children or services. */
@@ -411,13 +421,13 @@ function DesktopDropdown({
             className={`${
               isCompany
                 ? 'fixed top-[68px] left-4 right-4 mx-auto w-auto max-w-[980px]'
-                : 'absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[520px]'
+                : `absolute top-full left-1/2 -translate-x-1/2 mt-2 ${item.label === 'Products & Services' ? 'w-[600px]' : 'w-[520px]'}`
             } bg-white rounded-2xl shadow-2xl border border-border overflow-hidden`}
             id={`site-menu-${item.label.toLowerCase().replace(/[^a-z]+/g, '-')}`}
           >
             <div className={`grid gap-0 divide-x divide-border ${isCompany ? 'grid-cols-3' : 'grid-cols-2'}`}>
               {item.columns.map(col => (
-                <div key={col.heading} className="p-5 min-w-0"
+                <div key={col.heading} className={`p-5 min-w-0${col.overviewHref ? ' ecosystem-group' : ''}`}
                   role={col.overviewHref ? 'group' : undefined} aria-label={col.overviewHref ? col.heading : undefined}>
                   {col.overviewHref ? <div className="mb-3"><PlatformOverviewLink column={col} onClose={onClose} /></div> : <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-3 px-2">
                     {col.heading}
@@ -846,7 +856,7 @@ function MobileNavSection({ item, onClose }: { item: NavItem; onClose: () => voi
           >
             <div className="pb-3 space-y-4">
               {item.columns.map(col => (
-                <div key={col.heading}
+                <div key={col.heading} className={col.overviewHref ? 'ecosystem-group' : undefined}
                   role={col.overviewHref ? 'group' : undefined} aria-label={col.overviewHref ? col.heading : undefined}>
                   {col.overviewHref ? <div className="mb-1"><PlatformOverviewLink column={col} onClose={onClose} /></div> : <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground mb-1 px-2">
                     {col.heading}
@@ -856,8 +866,8 @@ function MobileNavSection({ item, onClose }: { item: NavItem; onClose: () => voi
                       const Icon = link.icon;
                       const inner = (
                         <div className="w-full flex items-start gap-3 px-2 py-2 rounded-lg hover:bg-brand/5 text-left transition-colors group">
-                          <div className="w-7 h-7 rounded-md bg-brand/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                            <Icon className="w-3.5 h-3.5 text-brand" />
+                          <div className="w-8 h-8 rounded-lg bg-brand/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <Icon className="w-4 h-4 text-brand" />
                           </div>
                           <div className="min-w-0">
                             <span className="text-sm text-foreground/80 group-hover:text-brand transition-colors flex items-center gap-1">
@@ -978,10 +988,10 @@ function ResourcesMobileSection({ onClose }: { onClose: () => void }) {
                         <div className={`w-full flex items-center gap-3 px-2 py-2 rounded-lg transition-colors group ${
                           isActive ? 'bg-brand/10' : 'hover:bg-brand/5'
                         }`}>
-                          <div className={`w-7 h-7 rounded-md flex items-center justify-center flex-shrink-0 ${
+                          <div className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 ${
                             isActive ? 'bg-brand/20' : 'bg-brand/10'
                           }`}>
-                            <Icon className="w-3.5 h-3.5 text-brand" />
+                            <Icon className="w-4 h-4 text-brand" />
                           </div>
                           <span className={`text-sm transition-colors ${
                             isActive ? 'text-brand font-medium' : 'text-foreground/80 group-hover:text-brand'

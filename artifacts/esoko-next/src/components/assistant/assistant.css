@@ -36,7 +36,14 @@
   box-shadow: var(--shadow-md);
   cursor: pointer;
 }
-.ea-launcher:hover { background: hsl(var(--ea-muted)); }
+/* Approved darker Esoko orange: white text contrast is 4.56:1 (AA); hover is darker still. */
+.esoko-assistant .ea-launcher {
+  border-color: #C0570C;
+  background: #C0570C;
+  color: hsl(var(--background));
+}
+.esoko-assistant .ea-launcher:hover { background: #A64B0A; border-color: #A64B0A; }
+.esoko-assistant .ea-launcher:focus-visible { outline-color: hsl(var(--foreground)); outline-offset: 3px; }
 @media (max-width: 39.9375rem) {
   .ea-launcher {
     padding: 0; width: 48px; height: 48px; border-radius: 50%;

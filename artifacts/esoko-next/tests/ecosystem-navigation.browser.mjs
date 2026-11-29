@@ -30,7 +30,7 @@ try {
       label: a.textContent.trim(), href: a.getAttribute("href"), target: a.target, rel: a.rel,
     })));
     assert.equal(links.length, 4, "Overview plus exactly three platform children");
-    assert.equal(links[0].label, "Esoko Platform Ecosystem");
+    assert.ok(links[0].label.startsWith("Esoko Platform Ecosystem"));
     assert.equal(links[0].href, path);
     for (const [index, label, href] of [
       [1, "Insyt & Survey", "https://insyt-survey.esoko.com/"],

@@ -110,3 +110,8 @@ The supplied AI Hub brief proposes opportunities and requires honest Live, Pilot
 **Why:** Ideas, marketing-page approval and working login destinations do not establish deployed AI products, pilot outcomes, supported languages or compliance.
 
 **How to apply:** Obtain product evidence before promoting an AI concept to Live or Pilot. Lack of evidence also does not prove a feature does not exist. Keep proposed safeguards distinct from certified operational guarantees.
+On 2026-11-29 the user requested an orange Ask Esoko launcher across Next.js; it uses the same darker orange with white text (4.56:1) as the footer.
+
+**Why:** The normal brand orange fails AA for small white text.
+
+**How to apply:** Keep the launcher on the darker orange; do not extend large orange fills to other controls without a request.
