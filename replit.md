@@ -183,6 +183,15 @@ Phase 6 verification (2026-11-07):
 No checkbox below is authorization to publish, mutate a database or alter
 production settings. Each operational step requires its own approval.
 
+- [ ] Fix mobile manifest and launch bundle 404s on the published site.
+  Explicitly deferred from the Careers upgrade: the landing page returned 200,
+  but valid iOS/Android manifest and advertised launch-bundle requests returned
+  404. Investigate routing/runtime packaging and possible hardening involvement
+  without assuming the cause or weakening containment. See
+  `docs/proposals/postpublish-verification-2026-11-29.md`.
+- [ ] Add malware scanning for applicant uploads as a separate follow-up.
+  The first Careers phase is validation-only (PDF/DOCX, private HR downloads);
+  do not label content validation as a clean malware scan.
 - [ ] Task #119: demonstrate the isolated backup restore in a separately
   identified empty test database; retain dated checksum, schema, migration
   ledger and record-count evidence. Do not restore into the application project.

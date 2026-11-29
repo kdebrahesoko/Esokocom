@@ -84,3 +84,17 @@ mtime_ms = 1795940880600
 storage_uri = "gcs://replit-rams-assets-spock/rams/assets/repl:3d81903b-8946-4769-983a-8b7e471b429e/3f2f70be-597c-4166-a477-4c2341a95499/69cddd0a-3d57-4b23-910e-dec4272eb9a6"
 storage_version_token = "1795940893049302"
 content_type = "text/markdown"
+
+[[outputs]]
+id = "8FR0aTG95JCR3u1DD-1wO"
+uri = "file://docs/proposals/careers-vacancy-pairings-review.md"
+type = "text"
+title = "Careers vacancy pairings — confirmation required"
+description = "Both current CMS entries, their candidate stable IDs, all HR job candidates and mismatches. No pairing or database change has been applied."
+logical_id = "bf8bf141-0c1b-4c15-a6a3-b164f2f3845d"
+content_hash = "sha256:d1c1ab7934de9126d7a302bf8f41f89022134f02bdb465f623e5f7b821cfa1a8"
+size = 4853
+mtime_ms = 1795941917229
+storage_uri = "gcs://replit-rams-assets-spock/rams/assets/repl:3d81903b-8946-4769-983a-8b7e471b429e/bf8bf141-0c1b-4c15-a6a3-b164f2f3845d/26140184-e7a5-4961-8f1d-b948ced500e3"
+storage_version_token = "1795941932341439"
+content_type = "text/markdown"

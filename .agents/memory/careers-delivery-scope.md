@@ -30,3 +30,20 @@ people without confirmed marketing permission.
 specific permission is confirmed. Prepare exact schema/SQL for separate review;
 retention, email provider/sender, test inbox and actual job pairings still need
 approval. Do not infer these approvals from the approved design.
+
+The user's later instructions on 2026-11-29 supersede the unconfirmed-photo
+gate: they confirmed everyone in the newly attached Careers hero photo agreed
+to its use on the Careers page. Optimize to WebP and remove EXIF/GPS before
+public use. This permission does not extend to unrelated photos.
+
+**Why:** The user explicitly confirmed consent in the attached implementation
+instructions; repeating the old unconfirmed gate would ignore that decision.
+
+**How to apply:** Follow the ordered rollout and stop for explicit vacancy
+pairing confirmation before schema/intake/UI work. Unconfirmed vacancies must
+use clearly labelled general intake, never a guessed job association; closed
+roles must not be presented as open. First-phase uploads are PDF/DOCX only,
+with strict content validation and private download-only HR access; malware
+scanning is deferred, not performed or implied. Never send to the real HR
+inbox in this task. Provider/test-inbox placeholders and retention policy
+require resolution before their corresponding operations.
