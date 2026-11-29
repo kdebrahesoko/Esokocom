@@ -1,3 +1,38 @@
 /* /company page-scoped helpers (theme vars come from .esoko-home in home.css). */
 .company-page .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 .company-page .hide-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Leadership LinkedIn control: clear, 44px target, darker green text on white. */
+.company-page .team-linkedin-button {
+  display: inline-flex; min-height: 44px; align-items: center; gap: .5rem;
+  border: 1px solid hsl(var(--primary)); border-radius: 9999px; padding: .5rem 1rem;
+  font-weight: 600; color: hsl(var(--primary)); background: hsl(var(--background));
+  transition: background-color .2s, color .2s;
+}
+.company-page .team-linkedin-button:hover { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
+.company-page .team-linkedin-button:focus-visible { outline: 3px solid hsl(var(--secondary)); outline-offset: 2px; }
+
+/* Vision and Mission cards */
+.company-page .vision-card { border: 1px solid hsl(var(--border)); border-radius: 1rem; background: hsl(var(--muted)); padding: 1.5rem; }
+.company-page .vision-card h4 { margin-top: 1rem; font-family: var(--app-font-heading); font-size: 1.25rem; font-weight: 700; color: hsl(var(--foreground)); }
+.company-page .vision-card p { margin-top: .5rem; font-size: 1rem; line-height: 1.6; color: hsl(var(--muted-foreground)); }
+.company-page .vision-card .vision-lead { font-weight: 600; color: hsl(var(--foreground)); }
+.company-page .vision-icon, .company-page .accolade-icon {
+  display: inline-flex; height: 2.5rem; width: 2.5rem; align-items: center; justify-content: center;
+  border-radius: 9999px; background: hsl(var(--primary)); color: hsl(var(--primary-foreground));
+}
+
+/* Accolades */
+.company-page .accolade-card { display: flex; flex-direction: column; gap: .35rem; border: 1px solid hsl(var(--border)); border-radius: 1rem; padding: 1.25rem; background: hsl(var(--background)); }
+.company-page .accolade-card h3 { margin-top: .5rem; font-family: var(--app-font-heading); font-size: 1.05rem; font-weight: 700; line-height: 1.35; color: hsl(var(--foreground)); }
+.company-page .accolade-card p { font-size: 1rem; color: hsl(var(--muted-foreground)); }
+.company-page .accolade-card .accolade-card-year { margin-top: auto; padding-top: .5rem; font-weight: 700; color: hsl(var(--primary)); }
+.company-page .accolade-chart { border: 1px solid hsl(var(--border)); border-radius: 1rem; background: hsl(var(--muted)); padding: 1.5rem; }
+.company-page .accolade-chart figcaption { display: flex; flex-direction: column; gap: .25rem; }
+.company-page .accolade-chart figcaption strong { font-family: var(--app-font-heading); font-size: 1.15rem; color: hsl(var(--foreground)); }
+.company-page .accolade-chart figcaption span { font-size: .95rem; color: hsl(var(--muted-foreground)); }
+.company-page .accolade-columns { display: grid; gap: .5rem; height: 12rem; margin-top: 1.25rem; align-items: end; }
+.company-page .accolade-column { display: flex; height: 100%; flex-direction: column; justify-content: flex-end; align-items: center; gap: .35rem; }
+.company-page .accolade-bar { width: 100%; max-width: 3.5rem; min-height: .5rem; border-radius: .5rem .5rem 0 0; background: hsl(var(--primary)); }
+.company-page .accolade-value { font-weight: 700; color: hsl(var(--foreground)); }
+.company-page .accolade-year { font-size: .85rem; font-weight: 600; color: hsl(var(--muted-foreground)); }

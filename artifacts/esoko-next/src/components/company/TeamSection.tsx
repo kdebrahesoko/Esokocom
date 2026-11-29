@@ -49,9 +49,9 @@ export function TeamSection() {
       <div className="relative z-10 container mx-auto px-4 md:px-6">
         <motion.div
           initial={reduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.5 }}
+          transition={reduced ? { duration: 0 } : { duration: 0.5 }}
           className="text-center mb-16"
         >
           <span className="mb-4 inline-block rounded-full border border-white/40 px-5 py-2 text-sm font-semibold text-white">
@@ -67,37 +67,52 @@ export function TeamSection() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {TEAM.map((member, i) => (
-            <motion.button
-              type="button"
+            <motion.article
               key={member.name}
               initial={reduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 }}
-              whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.5, delay: i * 0.07 }}
-              onClick={(event) => { triggerRef.current = event.currentTarget; setSelectedMember(member); }}
-              className="group relative flex flex-col overflow-hidden rounded-xl bg-background
-                transition-all duration-300 text-left w-full
-                hover:-translate-y-1 hover:shadow-md
-                focus:outline-none focus-visible:ring-4 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
-              aria-label={`View ${member.name}'s profile`}
-              data-testid={`team-member-${member.initials}`}
+              transition={reduced ? { duration: 0 } : { duration: 0.5, delay: Math.min(i, 7) * 0.07 }}
+              className="group relative flex flex-col overflow-hidden rounded-xl bg-background transition-all duration-300 hover:-translate-y-1 hover:shadow-md motion-reduce:hover:translate-y-0"
+              data-testid={`team-card-${member.initials}`}
             >
-              <div className="relative h-72 w-full shrink-0 overflow-hidden bg-muted sm:h-64 lg:h-60">
-                <LeadershipPortrait member={member} sizes={CARD_SIZES} />
-                <div className="absolute inset-0 z-20 flex items-center justify-center bg-primary/0 transition-colors duration-200 group-hover:bg-primary/35">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-background opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-                    <ArrowUpRight className="h-5 w-5 text-primary" />
+              <button
+                data-testid={`team-member-${member.initials}`}
+                type="button"
+                onClick={(event) => { triggerRef.current = event.currentTarget; setSelectedMember(member); }}
+                className="flex flex-1 flex-col text-left focus:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-secondary"
+                aria-label={`View ${member.name}'s profile`}
+              >
+                <div className="relative h-72 w-full shrink-0 overflow-hidden bg-muted sm:h-64 lg:h-60">
+                  <LeadershipPortrait member={member} sizes={CARD_SIZES} />
+                  <div className="absolute inset-0 z-20 flex items-center justify-center bg-primary/0 transition-colors duration-200 group-hover:bg-primary/35">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-background opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                      <ArrowUpRight className="h-5 w-5 text-primary" aria-hidden="true" />
+                    </div>
                   </div>
                 </div>
-              </div>
-
-              <div className="flex min-h-28 flex-col justify-center p-5">
-                <p className="font-heading text-lg font-bold leading-snug text-foreground">{member.name}</p>
-                <p className="mt-1 text-base font-semibold leading-snug text-primary">
-                  {member.role}
-                </p>
-              </div>
-            </motion.button>
+                <div className="flex flex-col justify-center px-5 pb-3 pt-5">
+                  <p className="font-heading text-lg font-bold leading-snug text-foreground">{member.name}</p>
+                  <p className="mt-1 text-base font-semibold leading-snug text-primary">{member.role}</p>
+                </div>
+              </button>
+              {member.linkedinUrl && (
+                <div className="px-5 pb-5">
+                  <a
+                    href={member.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${member.name} on LinkedIn (opens in a new tab)`}
+                    data-testid={`team-card-linkedin-${member.initials}`}
+                    className="team-linkedin-button"
+                  >
+                    <Linkedin className="h-5 w-5" aria-hidden="true" />
+                    <span>LinkedIn</span>
+                    <ArrowUpRight className="h-4 w-4 opacity-70" aria-hidden="true" />
+                  </a>
+                </div>
+              )}
+            </motion.article>
           ))}
         </div>
       </div>
@@ -145,9 +160,10 @@ export function TeamSection() {
                     target="_blank"
                     rel="noopener noreferrer"
                     data-testid={`team-link-linkedin-${selectedMember.initials}`}
-                    className="inline-flex min-h-11 items-center gap-2 rounded p-1 font-semibold text-primary transition-colors hover:text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    aria-label={`Connect with ${selectedMember.name} on LinkedIn (opens in a new tab)`}
+                    className="team-linkedin-button"
                   >
-                    <Linkedin className="w-5 h-5" /> Connect on LinkedIn
+                    <Linkedin className="h-5 w-5" aria-hidden="true" /> <span>Connect on LinkedIn</span>
                   </a>
                 )}
               </div>

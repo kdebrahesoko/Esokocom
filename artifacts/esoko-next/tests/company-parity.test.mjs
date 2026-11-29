@@ -42,6 +42,25 @@ test("Company data preserves all source facts, names, roles, biographies, links 
       }
     }
   }
+  // Approved leadership update: "Mr." removed from names, new COO portrait,
+  // Evelyn Wullar added as Product Manager, and the supplied accolades list.
+  for (const member of source.TEAM) {
+    member.name = member.name.replace(/^Mr\. /, "");
+    if (member.initials === "SM") {
+      member.portrait = "/leadership/solomon-tematey-mensah-portrait.webp";
+      member.portraitPosition = "center 10%";
+    }
+  }
+  assert.ok(next.TEAM.every(member => !/^Mr\.?\s/.test(member.name)));
+  const added = next.TEAM.at(-1);
+  assert.deepEqual(
+    { name: added.name, role: added.role, linkedinUrl: added.linkedinUrl },
+    { name: "Evelyn Wullar", role: "Product Manager", linkedinUrl: "https://www.linkedin.com/in/evelyn-wullar" },
+  );
+  source.TEAM.push(added);
+  assert.equal(next.ACCOLADES.length, 13);
+  assert.deepEqual(next.ACCOLADES.map(a => a.year), [2024, 2023, 2023, 2023, 2021, 2018, 2018, 2018, 2016, 2016, 2015, 2011, 2009]);
+  source.ACCOLADES = next.ACCOLADES;
   assert.deepEqual(next, source);
 });
 

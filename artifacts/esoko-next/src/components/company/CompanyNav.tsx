@@ -9,6 +9,7 @@ const SECTIONS = [
   { id: 'journey', label: 'Journey' },
   { id: 'impact', label: 'Impact' },
   { id: 'team', label: 'Leadership' },
+  { id: 'accolades', label: 'Accolades' },
   { id: 'gallery', label: 'Gallery' },
   { id: 'partners', label: 'Partners' },
 ];

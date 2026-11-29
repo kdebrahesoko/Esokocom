@@ -34,7 +34,7 @@ export const TEAM = [
   },
   { 
     initials: 'WO', 
-    name: 'Mr. William Osei Agyemang', 
+    name: 'William Osei Agyemang', 
     portrait: `${ASSET_BASE}/leadership/william-osei-agyemang.webp`,
     portraitPosition: 'center 0%',
     role: 'Chief Finance Officer — CFO', 
@@ -52,16 +52,16 @@ export const TEAM = [
   },
   { 
     initials: 'SM', 
-    name: 'Mr. Solomon Tematey Mensah', 
-    portrait: `${ASSET_BASE}/leadership/solomon-tematey-mensah.webp`,
-    portraitPosition: 'center 25%',
+    name: 'Solomon Tematey Mensah', 
+    portrait: `${ASSET_BASE}/leadership/solomon-tematey-mensah-portrait.webp`,
+    portraitPosition: 'center 10%',
     role: 'Chief Operating Officer — COO', 
     grad: 'from-purple-500 to-purple-700',
     linkedinUrl: 'https://www.linkedin.com/in/solomon-mensah' 
   },
   { 
     initials: 'PA', 
-    name: 'Mr. Philip Asihene', 
+    name: 'Philip Asihene', 
     portrait: `${ASSET_BASE}/leadership/philip-asihene.webp`,
     portraitPosition: 'center 0%',
     role: 'Director of Operations', 
@@ -79,7 +79,7 @@ export const TEAM = [
   },
   { 
     initials: 'HY', 
-    name: 'Mr. Henry Osei Yankson', 
+    name: 'Henry Osei Yankson', 
     portrait: `${ASSET_BASE}/leadership/henry-osei-yankson.webp`,
     portraitPosition: 'center 10%',
     role: 'Business Development Associate', 
@@ -88,14 +88,40 @@ export const TEAM = [
   },
   { 
     initials: 'TK', 
-    name: 'Mr. Thomas Kensah', 
+    name: 'Thomas Kensah', 
     portrait: `${ASSET_BASE}/leadership/thomas-kensah.webp`,
     portraitPosition: 'center 10%',
     role: 'Engineering Manager', 
     grad: 'from-slate-500 to-slate-700',
     linkedinUrl: 'https://www.linkedin.com/in/thomas-kensah/' 
   },
+  { 
+    initials: 'EW', 
+    name: 'Evelyn Wullar', 
+    portrait: `${ASSET_BASE}/leadership/evelyn-wullar.webp`,
+    portraitPosition: 'center 8%',
+    role: 'Product Manager', 
+    grad: 'from-teal-500 to-emerald-700',
+    linkedinUrl: 'https://www.linkedin.com/in/evelyn-wullar' 
+  },
 ];
+
+/** Awards supplied by Esoko; most recent first. Keep nomination/finalist labels. */
+export const ACCOLADES = [
+  { title: 'Agritech Company of the Year', body: 'Ghana Business Awards', year: 2024 },
+  { title: 'Corporate Social Responsibility CEO of the Year', body: 'Ghana Industry CEO Awards', year: 2023 },
+  { title: 'Information Technology Company of the Year', body: 'Ghana Industry CEO Awards', year: 2023 },
+  { title: 'Agritech Company of the Year', body: 'Ghana Agriculture & Agro-processing Awards', year: 2023 },
+  { title: 'Best Agricultural Communication Service (Africa)', body: 'Telecoms Awards', year: 2021 },
+  { title: 'Best Technology in Agriculture (Ghana)', body: 'MOBEX Innovation Award', year: 2018 },
+  { title: 'Outstanding Company in Agriculture', body: 'Ghana E-commerce Awards', year: 2018 },
+  { title: 'Outstanding Innovation in Agribusiness Technology', body: 'Chamber of Agribusiness Award', year: 2018 },
+  { title: 'Societal Development (Nomination)', body: 'West Africa Mobile Awards', year: 2016 },
+  { title: 'Facebook Innovations Challenge', body: 'Facebook', year: 2016 },
+  { title: 'Best Disruptive Innovation (Finalist)', body: 'Appsafrica.com Innovation Awards', year: 2015 },
+  { title: 'Best Innovative Mobile Project of the Year', body: 'Ghana Telecom Awards', year: 2011 },
+  { title: 'E-Content and Creativity', body: 'UN World Summit Award', year: 2009 },
+] as const;
 
 export const VALUES = [
   { icon: Target,  title: 'Purpose',     desc: 'Every decision is measured against one question: does it meaningfully improve the lives of farmers and communities?', grad: 'from-emerald-400 to-green-600' },

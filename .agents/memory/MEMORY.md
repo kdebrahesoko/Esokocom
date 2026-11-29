@@ -14,3 +14,4 @@
 - [Public CMS delivery](careers-delivery-scope.md) — shared website CMS for Careers and Blog; staff records stay separate and QA content is not launch-certified.
 - [Production internal routing](production-internal-routing.md) — the workspace loopback gateway is not a production listener; verify inter-service addresses against deployed topology.
 - [Verification environment](verification-environment.md) — ports, test loader limits, stale Next image cache, build env; separate tooling failures from app failures.
+- [Reduced-motion reveals](reduced-motion-reveals.md) — whileInView must not be removed under reduced motion or SSR-hidden content never appears.

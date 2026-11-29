@@ -54,7 +54,16 @@ try {
       }
     }
     const profiles = page.locator('[data-testid^="team-member-"]');
-    assert.equal(await profiles.count(), 8);
+    assert.equal(await profiles.count(), 9);
+    assert.equal(await page.locator('[data-testid^="team-card-linkedin-"]').count(), 9);
+    for (const link of await page.locator('[data-testid^="team-card-linkedin-"]').all()) {
+      const box = await link.boundingBox();
+      assert.ok(box && box.height >= 44, "LinkedIn target is at least 44px tall");
+      assert.equal(await link.getAttribute("target"), "_blank");
+    }
+    assert.equal(await page.getByText(/\bMr\./).count(), 0, "No Mr. titles");
+    assert.equal(await page.locator('[data-testid="accolade-list"] li').count(), 13);
+    assert.equal(await page.locator("#vision").count(), 1);
     await profiles.first().scrollIntoViewIfNeeded();
     await profiles.first().focus();
     await profiles.first().press("Enter");
@@ -72,7 +81,7 @@ try {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
       `No body overflow at ${width}px`);
     assert.deepEqual(errors, []);
-    console.log(`PASS ${width}px: metadata, images, hero keyboard action, eight leadership profiles, gallery retained, no overflow or console/hydration errors.`);
+    console.log(`PASS ${width}px: metadata, images, hero keyboard action, nine leadership profiles, LinkedIn targets, vision and 13 accolades, gallery retained, no overflow or console/hydration errors.`);
     await context.close();
   }
 } finally {
