@@ -35,6 +35,7 @@ const FOOTER_LINKS: Record<string, { label: string; href: string }[]> = {
     { label: 'Customer Stories', href: '/resources/customer-stories' },
     { label: 'Reports', href: '/resources/reports' },
     { label: 'Webinars', href: '/resources/webinars' },
+    { label: 'Weather', href: '/weather' },
     { label: 'All Resources', href: '/resources' },
   ],
   Explore: [

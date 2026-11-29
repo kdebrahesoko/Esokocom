@@ -16,6 +16,7 @@ import { CareersSection } from "@/components/home/sections/CareersSection";
 import { ContactHandoffSection } from "@/components/home/sections/ContactHandoffSection";
 import { FloatingCTA } from "@/components/home/FloatingCTA";
 import { SocialFollowSection } from "@/components/home/sections/SocialFollowSection";
+import { WeatherPreviewSection } from "@/components/weather/WeatherPreviewSection";
 
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
   const locale = await initRequestLocale(params);
@@ -38,6 +39,7 @@ export default async function HomePage({ params }: LocaleParams) {
           </>
         } />
         <ImpactSection />
+        <WeatherPreviewSection />
         <PlatformDemoSection />
         <CustomerStoriesSection />
         <CareersSection />

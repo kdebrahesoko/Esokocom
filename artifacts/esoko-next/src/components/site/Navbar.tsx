@@ -21,7 +21,7 @@ import {
   Info, Award, Briefcase, Handshake, Newspaper, Calendar, Mail, TrendingUp,
   FileText, Headphones, Video, Code, Globe2, Star, ExternalLink,
   Target, Images, Landmark, HeartHandshake, Leaf, Sun, Truck, Send, UsersRound,
-  Megaphone, PenLine, Mic, Quote, BookMarked, FileBarChart, LifeBuoy, Blocks, LayoutGrid,
+  Megaphone, PenLine, Mic, Quote, BookMarked, FileBarChart, LifeBuoy, Blocks, LayoutGrid, CloudSun,
 } from 'lucide-react';
 import { Button } from '@/components/home/ui/button';
 import { LanguageSwitcher } from '@/components/site/LanguageSwitcher';
@@ -127,6 +127,7 @@ const EXPLORE_LINKS = [
   { label: 'Events',           icon: Calendar,   desc: 'Summits and field days',             href: '/resources/events' },
   { label: 'Podcasts',         icon: Mic,        desc: 'Conversations with innovators',      href: '/resources/podcasts' },
   { label: 'Customer Stories', icon: Quote,      desc: 'Transformation case studies',        href: '/resources/customer-stories' },
+  { label: 'Weather',          icon: CloudSun,   desc: 'Forecasts and official warnings',    href: '/weather' },
 ];
 
 const LEARN_LINKS: NavLink[] = [

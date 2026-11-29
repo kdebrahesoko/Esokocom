@@ -199,6 +199,15 @@ Phase 6 verification (2026-11-07):
   restored and Next returned to its development workflow. No API restart,
   dependency changes, data writes, migrations or publishing were performed.
 
+## Weather page (Next.js)
+- `/weather` (Resources menu and footer) plus a homepage preview after the Impact section. English only; French pages show these strings in English.
+- Data is fetched server-side through `src/app/weather-data/*` (outside `/api`, which Express owns) with a short in-memory cache:
+  forecast and "now" from MET Norway Locationforecast (CC BY 4.0; requires an identifying User-Agent), past 7 days from
+  NASA POWER (about 4 days' lag), town search from Nominatim (submit-only, per its usage policy).
+- Warnings come only from the GMet CAP feed (public domain). Never derive alerts from forecast values.
+- "Now" is a model estimate for the current hour, not a station reading. The page credits every source.
+- Tests: `tests/weather.test.mjs` (parsers, fixtures) and `tests/weather.browser.mjs` (live data, 360/1440px).
+
 ## Launch checklist
 
 No checkbox below is authorization to publish, mutate a database or alter

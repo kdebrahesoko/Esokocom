@@ -26,14 +26,18 @@ with the workspace's existing TypeScript-aware runner. Compilation of shared
 TypeScript references is not permission to execute migrations or DB integration
 tests; keep write-capable integration suites excluded when DB changes are barred.
 
-Modules that Next source tests import directly must have no extensionless
-runtime imports (type-only imports are fine).
+Modules that Next source tests import directly must not use extensionless
+runtime imports (type-only imports are fine). The Next tsconfig now allows
+`.ts` import extensions, so write `from "./locales.ts"` where a test-imported
+module needs a runtime import.
 
 **Why:** Native Node type stripping cannot resolve `./module` without an
-extension, and the Next tsconfig does not allow `.ts` import extensions.
+extension; several source tests silently broke when an extensionless import
+was added to a shared module.
 
-**How to apply:** Keep test-imported data and logic modules dependency-free,
-passing data in as arguments instead of importing it at runtime.
+**How to apply:** Run the full source suite after touching any module that
+tests import (site-links, i18n paths/locales, weather parse/locations).
+Assistant tests still need tsx (`esoko-website/node_modules/.bin/tsx --test`).
 
 When replacing a public image at the same URL, clear the Next image cache
 before judging screenshots; the optimizer otherwise keeps serving the old file.

@@ -21,8 +21,9 @@ test("approved streamlined homepage preserves the order of all retained source s
   const replaced = ["HeroSection", "WhoWeAreSection", "WhyEsokoSection", "TrustSection", "SolutionsSection",
     "ProductsServicesSection", "SectorsSection", "DeveloperSection", "ResourcesSection", "LeadershipSection", "PartnersSection"];
   const expected = sections(original).map(s => s === "ContactSection" ? "ContactHandoffSection" : s).filter(s => !replaced.includes(s));
-  assert.deepEqual(sections(migrated).filter(s => !["ProductsServicesSection", "SocialFollowSection", "TrustSection", "WhoIsEsokoSection", "ImpactSection"].includes(s)), expected.filter(s => s !== "ImpactSection"));
-  assert.match(migrated, /\} \/>\s*<ImpactSection \/>\s*<PlatformDemoSection \/>/);
+  assert.deepEqual(sections(migrated).filter(s => !["ProductsServicesSection", "SocialFollowSection", "TrustSection", "WhoIsEsokoSection", "ImpactSection", "WeatherPreviewSection"].includes(s)), expected.filter(s => s !== "ImpactSection"));
+  // The weather preview was approved for the homepage, directly after Impact.
+  assert.match(migrated, /\} \/>\s*<ImpactSection \/>\s*<WeatherPreviewSection \/>\s*<PlatformDemoSection \/>/);
   for (const removed of replaced.filter(s => !["HeroSection", "WhoWeAreSection", "WhyEsokoSection", "TrustSection"].includes(s))) {
     assert.ok(!migrated.includes(removed), `${removed} is no longer imported or rendered on the homepage`);
   }

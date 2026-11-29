@@ -49,7 +49,7 @@ test("the approved introduction occurs once, directly after trust and immediatel
   assert.equal((home.match(/<WhoIsEsokoSection\s*\/>/g) ?? []).length, 1);
   assert.match(home, /<TrustSection \/>\s*<WhoIsEsokoSection \/>/);
   assert.match(opening, /\{afterHero\}\s*<\/div>/);
-  assert.match(home, /\} \/>\s*<ImpactSection \/>\s*<PlatformDemoSection \/>/);
+  assert.match(home, /\} \/>\s*<ImpactSection \/>\s*<WeatherPreviewSection \/>\s*<PlatformDemoSection \/>/);
   assert.doesNotMatch(opening, /qsr-about|qsr-services/);
 });
 

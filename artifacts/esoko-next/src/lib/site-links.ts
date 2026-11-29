@@ -1,4 +1,4 @@
-import { LOCALE_PREFIXES } from "../i18n/locales";
+import { LOCALE_PREFIXES } from "../i18n/locales.ts";
 
 /**
  * Link mapping between the migrated Next.js preview and the existing Esoko site.
@@ -13,7 +13,7 @@ import { LOCALE_PREFIXES } from "../i18n/locales";
 export const SITE_ROUTES = {
   previewBasePath: "/esoko-next",
   existingSiteBase: "",
-  migratedPrefixes: ["/", "/resources", "/careers", "/company", "/products-services", "/sectors", "/solutions", "/pricing", "/demo"] as readonly string[],
+  migratedPrefixes: ["/", "/resources", "/careers", "/company", "/products-services", "/sectors", "/solutions", "/pricing", "/demo", "/weather"] as readonly string[],
 };
 export const NEXT_BASE_PATH = SITE_ROUTES.previewBasePath;
 

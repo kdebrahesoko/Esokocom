@@ -13,6 +13,8 @@
 @source "../../components/company";
 @source "../../components/offering";
 @source "../../components/forms";
+@source "../../components/weather";
+@source "./weather";
 @source "../../components/careers/parity";
 @source "../../components/resources/ResourcesParity.tsx";
 @source "./demo";

@@ -1,5 +1,5 @@
-import { DEFAULT_LOCALE, LOCALE_PREFIXES } from "./locales";
-import { NEXT_BASE_PATH, SITE_ROUTES } from "../lib/site-links";
+import { DEFAULT_LOCALE, LOCALE_PREFIXES } from "./locales.ts";
+import { NEXT_BASE_PATH, SITE_ROUTES } from "../lib/site-links.ts";
 
 /**
  * Remove a leading language prefix from a basePath-free pathname ("/fr/company/" -> "/company/").
