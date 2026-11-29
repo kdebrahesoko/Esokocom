@@ -16,3 +16,17 @@ On 2026-11-28, the user approved the architectural direction of retaining CMS va
 **Why:** Applications should remain durably available in the HR pipeline rather than depend on email delivery.
 
 **How to apply:** Propose a server-validated, stable CMS-identity mapping and a separate general-application model for review before implementation. Keep database execution, photo consent, email setup and real test submissions separately gated.
+
+On 2026-11-29, the user approved the proposed Careers application **design only**:
+explicit immutable CMS-to-HR identity mapping, durable HR intake with private
+documents and notification links, separate general applications and opt-in
+talent membership. They explicitly selected **photo permission not confirmed**.
+
+**Why:** Design approval must not be treated as permission to execute database
+changes, activate email delivery, implement the page, or publish identifiable
+people without confirmed marketing permission.
+
+**How to apply:** Keep the newly supplied Careers group photo private until its
+specific permission is confirmed. Prepare exact schema/SQL for separate review;
+retention, email provider/sender, test inbox and actual job pairings still need
+approval. Do not infer these approvals from the approved design.
