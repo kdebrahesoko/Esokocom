@@ -29,3 +29,14 @@ financial-amounts-only rule; it is not permission to delete project records.
 from DCaaS presentation, including client-facing filters. Display supported
 project years or an honest undocumented-year label; never invent dates to make
 the catalogue appear complete.
+
+On 2026-11-29 the user asked to remove project tallies from the DCaaS hero
+"at a glance" strip and the sector-experience section (organization-type counts,
+projects-by-sector/country charts, per-sector link counts, the projects-over-time
+chart). Present breadth as text instead, and frame experience as "18 years" (since 2008).
+
+**Why:** The user does not want project counts shown publicly; they want the
+experience to read as long-standing rather than countable.
+
+**How to apply:** Do not reintroduce counts there. List sectors, countries and
+organization types by name only, and drop the "Not specified" group from display.

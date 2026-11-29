@@ -6,7 +6,7 @@ import { SECTORS_DATA } from '@/data/sectors';
 import { DELIVERY_MODELS, FIELD_SEQUENCE, SERVICES } from './dcaas-content';
 import { DcaasProjects } from './DcaasProjects';
 import { DCAAS_PROJECTS as ALL } from './dcaas-projects';
-import { DcaasBarChart, DcaasYearChart } from './DcaasCharts';
+import { DcaasBarChart } from './DcaasCharts';
 import {
   SECTOR_GROUPS, countryCounts, groupCounts, modelCounts, projectsByStartYear,
   projectsForSector, sectorCounts, serviceCounts,
@@ -18,14 +18,13 @@ export const DCAAS_DESCRIPTION = 'Reach rural communities with Esoko’s Insyt t
 const asset = (path: string) => `${NEXT_BASE_PATH}/site-assets/${path}`;
 
 const timeline = projectsByStartYear(ALL);
-const countries = countryCounts(ALL);
-const groups = groupCounts(ALL);
-const linkedSectors = SECTORS_DATA
-  .map(sector => ({ sector, count: projectsForSector(sector.slug, ALL).length }))
-  .filter(entry => entry.count > 0);
-const undocumentedNote = timeline.undocumented
-  ? ` ${timeline.undocumented} ${timeline.undocumented === 1 ? 'project has' : 'projects have'} no documented year and ${timeline.undocumented === 1 ? 'is' : 'are'} not plotted.`
-  : '';
+/** Years of documented project experience, counted from the first dated project (2008). */
+const yearsOfExperience = new Date().getFullYear() - timeline.first;
+// Lists only, no counts: the public page describes the breadth of experience, not tallies.
+const countries = countryCounts(ALL).map(datum => datum.label);
+const sectors = sectorCounts(ALL).map(datum => datum.label);
+const groups = groupCounts(ALL).map(datum => datum.label);
+const linkedSectors = SECTORS_DATA.filter(sector => projectsForSector(sector.slug, ALL).length > 0);
 
 /** Service copy and charts stay on the server; the catalogue is the only client island. */
 export function DcaasPage() {
@@ -47,10 +46,10 @@ export function DcaasPage() {
         <figcaption>Illustrative image</figcaption>
       </figure>
       <dl className="dcaas-glance" aria-label="DCaaS at a glance">
-        <div><dt>Project experience since</dt><dd>{timeline.first}</dd></div>
-        <div><dt>Countries in project experience</dt><dd>{countries.length}</dd></div>
-        <div><dt>Delivery models</dt><dd>{DELIVERY_MODELS.length}</dd></div>
-        <div><dt>Service lines</dt><dd>{SERVICES.length}</dd></div>
+        <div><dt>Field data collection experience</dt><dd>{yearsOfExperience} years</dd></div>
+        <div><dt>Where we have worked</dt><dd className="dcaas-glance-text">Ghana and across Africa</dd></div>
+        <div><dt>How we deliver</dt><dd className="dcaas-glance-text">Our platform, our field teams, or both</dd></div>
+        <div><dt>What we do</dt><dd className="dcaas-glance-text">From focused studies to national registries</dd></div>
       </dl>
     </section>
 
@@ -138,7 +137,7 @@ export function DcaasPage() {
       <div className="dcaas-sectors-intro">
         <div className="dcaas-section-heading">
           <h2 id="dcaas-sectors-title">Public and private sector experience.</h2>
-          <p>Projects are grouped by the documented type of organization that commissioned the work. Where a type is not documented, we say so rather than guess.</p>
+          <p>Since {timeline.first}, Esoko has delivered data collection for government programmes, multilateral agencies, companies, NGOs and research institutions, from single-district studies to national programmes.</p>
         </div>
         <figure>
           <Image src={asset('dcaas/cocoa-field-data.webp')} width={1200} height={805} sizes="(max-width: 760px) 100vw, 40vw" alt="Illustration: a young woman records information on a phone while an older farmer holds an open cocoa pod." />
@@ -146,30 +145,23 @@ export function DcaasPage() {
         </figure>
       </div>
       <div className="dcaas-groups">
-        {SECTOR_GROUPS.map(group => {
-          const count = groups.find(datum => datum.label === group.name)?.value ?? 0;
-          return count ? <div className="dcaas-group" key={group.name}>
-            <strong>{count}</strong><h3>{group.name}</h3><p>{group.description}</p>
-          </div> : null;
-        })}
+        {SECTOR_GROUPS.filter(group => group.name !== 'Not specified' && groups.includes(group.name)).map(group => <div className="dcaas-group" key={group.name}>
+          <h3>{group.name}</h3><p>{group.description}</p>
+        </div>)}
       </div>
-      <div className="dcaas-chart-grid">
-        <DcaasBarChart title="Projects by sector" note="Each project is counted once, under its main sector." data={sectorCounts(ALL)} />
-        <DcaasBarChart title="Projects by country" note="A project delivered in several countries counts once in each." data={countries} tone="forest" />
+      <div className="dcaas-reach">
+        <div><h3>Sectors</h3><ul>{sectors.map(name => <li key={name}>{name}</li>)}</ul></div>
+        <div><h3>Countries</h3><ul>{countries.map(name => <li key={name}>{name}</li>)}</ul></div>
       </div>
       <div className="dcaas-sector-links">
         <h3>See this experience on our sector pages</h3>
         <ul>
-          {linkedSectors.map(({ sector, count }) => <li key={sector.slug}>
-            <Link href={`/sectors/${sector.slug}#dcaas-experience`}><span>{sector.name}</span><span>{count} {count === 1 ? 'project' : 'projects'}</span><ArrowRight size={18} aria-hidden="true" /></Link>
+          {linkedSectors.map(sector => <li key={sector.slug}>
+            <Link href={`/sectors/${sector.slug}#dcaas-experience`}><span>{sector.name}</span><ArrowRight size={18} aria-hidden="true" /></Link>
           </li>)}
         </ul>
         <p>A project can appear on more than one sector page, for example a government agriculture programme.</p>
       </div>
-    </section>
-
-    <section className="dcaas-timeline" aria-label="Project experience over time">
-      <DcaasYearChart title="Project experience over time" note={`Projects by first year of work, ${timeline.first}–${timeline.last}.${undocumentedNote}`} data={timeline.data} />
     </section>
 
     <DcaasProjects />

@@ -102,7 +102,7 @@ test('service and process coverage preserves all three models and twelve service
   // The supplied catalogue has no qualitative-only reference; do not invent
   // a client assignment just to populate all twelve service filter options.
   assert.equal(new Set(DCAAS_PROJECTS.slice(0, 33).flatMap(project => project.services)).size, 11);
-  const order = ['className="dcaas-hero"', 'id="approach"', 'id="services"', 'className="dcaas-dashboard-feature"', 'className="dcaas-field-feature"', 'className="dcaas-process', 'className="dcaas-accountability"', 'id="sectors"', 'className="dcaas-timeline"', '<DcaasProjects', 'className="dcaas-cta"'];
+  const order = ['className="dcaas-hero"', 'id="approach"', 'id="services"', 'className="dcaas-dashboard-feature"', 'className="dcaas-field-feature"', 'className="dcaas-process', 'className="dcaas-accountability"', 'id="sectors"', '<DcaasProjects', 'className="dcaas-cta"'];
   const positions = order.map(marker => page.indexOf(marker));
   assert.ok(positions.every(position => position >= 0));
   assert.deepEqual(positions, [...positions].sort((a, b) => a - b));
@@ -136,7 +136,10 @@ test('charts are derived from the catalogue and never invent figures', () => {
   assert.equal(modelCounts(DCAAS_PROJECTS).reduce((sum, datum) => sum + datum.value, 0), DCAAS_PROJECTS.length);
   assert.equal(countryCounts(DCAAS_PROJECTS).find(datum => datum.label === 'Mali').value, 1);
   assert.ok(serviceCounts(DCAAS_PROJECTS).every(datum => datum.value <= DCAAS_PROJECTS.length));
-  assert.match(page, /<DcaasYearChart/);
+  // The public page lists sectors, countries and organization types without project counts.
+  assert.doesNotMatch(page, /<DcaasYearChart|Projects by sector|Projects by country|Project experience since/);
+  assert.doesNotMatch(page, /\{count\}/);
+  assert.match(page, /yearsOfExperience\} years/);
   assert.match(read(base + 'DcaasCharts.tsx'), /sr-only/);
 });
 
