@@ -1,61 +1,48 @@
 import Image from "next/image";
-import { ArrowRight, CheckCircle2, ChevronDown, Clock } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { CONTACT_HREF } from "@/lib/site-links";
-import { PROGRAMMES } from "./CareersData";
 import {
   ASSET_BASE, BENEFITS, DI_HIGHLIGHTS, HERO_STATS, MOSAIC_IMAGES, PROCESS_STEPS, TESTIMONIALS, WHY_JOIN,
 } from "./CareersStatic";
-import { FaqList, LifeVideoButton, TeamGrid } from "./CareersIslands";
+import { FaqList, LifeVideoButton } from "./CareersIslands";
 
 /* Server-rendered parity of the original esoko-website CareersPage marketing sections. */
 
-const ORANGE_BTN = "inline-flex items-center justify-center bg-[#D9531E] hover:bg-[#C84B16] text-white rounded-full px-8 h-13 text-base font-semibold shadow-[0_8px_32px_rgba(217,83,30,0.45)] transition-colors";
+const ORANGE_BTN = "inline-flex items-center justify-center bg-brand hover:brightness-90 text-white rounded-full px-8 min-h-14 py-3 text-xl font-bold shadow-lg transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white";
 const OUTLINE_BTN = "inline-flex items-center justify-center rounded-full px-8 h-13 text-base font-semibold border border-white/30 text-white hover:bg-white/10 bg-transparent transition-colors";
 
 /* ══ S1 HERO ══ */
+/* Approved real photograph; left-weighted forest overlay keeps copy above 4.5:1. */
 export function CareersHeroSection() {
   return (
-    <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden" style={{ background: "#051c0e" }}>
+    <section aria-labelledby="careers-hero-title" className="relative min-h-[100dvh] flex items-end md:items-center overflow-hidden" style={{ background: "#051c0e" }}>
       <div className="absolute inset-0">
-        <Image src={`${ASSET_BASE}/hero-slide-1.jpg`} alt="Esoko team at work" fill priority sizes="100vw" className="w-full h-full object-cover object-center" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#051c0e]/85 via-[#051c0e]/65 to-[#051c0e]/95" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#051c0e]/50 via-transparent to-[#051c0e]/30" />
+        <Image src={`${ASSET_BASE}/careers-approved-hero.webp`} alt="Esoko colleagues gathered outside the Esoko office" fill priority sizes="100vw" className="object-cover object-[65%_center]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#051c0e]/95 via-[#051c0e]/70 to-[#051c0e]/35 md:bg-gradient-to-r md:from-[#051c0e]/95 md:via-[#051c0e]/75 md:to-[#051c0e]/15" />
       </div>
 
-      <div className="relative z-10 container mx-auto px-4 md:px-6 text-center py-40 md:py-52">
-        <span className="inline-block text-xs font-semibold tracking-[0.2em] uppercase text-emerald-400 mb-6 bg-emerald-400/10 px-5 py-2 rounded-full border border-emerald-400/20">
-          Careers at Esoko
-        </span>
-
-        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-heading font-bold text-white max-w-5xl mx-auto leading-[1.06] mb-6">
-          Build Technology That<br className="hidden md:block" />{" "}
-          <span className="bg-gradient-to-r from-emerald-400 to-[#D9531E] bg-clip-text text-transparent">
-            Transforms Africa
-          </span>
-        </h1>
-
-        <p className="text-lg md:text-xl text-white/65 max-w-2xl mx-auto mb-10 leading-relaxed">
-          Join Esoko and help create digital solutions that connect millions of farmers, empower communities, and build a sustainable agricultural future.
-        </p>
-
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
-          <a href="#open-positions" className={ORANGE_BTN}>View Open Positions <ArrowRight className="ml-2 w-4 h-4" /></a>
-          <a href={CONTACT_HREF} className={`${OUTLINE_BTN} hover:border-white/50`}>Join Talent Community</a>
-          <LifeVideoButton variant="hero" />
+      <div className="relative z-10 container mx-auto px-4 md:px-6 pt-40 pb-16 md:py-40">
+        <div className="max-w-2xl careers-hero-copy">
+          <p className="text-sm font-semibold text-emerald-300 mb-5">Careers at Esoko</p>
+          <h1 id="careers-hero-title" className="text-4xl sm:text-5xl md:text-6xl font-heading font-bold text-white leading-[1.06] mb-6">
+            Help connect last-mile communities with the services they need
+          </h1>
+          <p className="text-lg md:text-xl text-white/85 max-w-xl mb-10 leading-relaxed">
+            The people behind Esoko build digital tools for farmers, field agents and the organisations that serve them. Find a role where your work reaches rural Africa.
+          </p>
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-12">
+            <a href="#open-positions" className={ORANGE_BTN}>View open positions <ArrowRight className="ml-2 w-4 h-4" aria-hidden="true" /></a>
+            <LifeVideoButton variant="hero" />
+          </div>
+          <dl className="grid grid-cols-2 sm:grid-cols-4 gap-6 border-t border-white/20 pt-8">
+            {HERO_STATS.map(s => (
+              <div key={s.label}>
+                <dd className="text-2xl md:text-3xl font-heading font-bold text-white">{s.display ?? `${s.num.toLocaleString("en-US")}${s.unit}`}</dd>
+                <dt className="text-white/75 text-xs mt-1">{s.label}</dt>
+              </div>
+            ))}
+          </dl>
         </div>
-
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-2xl mx-auto border-t border-white/10 pt-10">
-          {HERO_STATS.map(s => (
-            <div key={s.label} className="flex flex-col items-center">
-              <p className="text-3xl md:text-4xl font-heading font-bold text-white">{s.display ?? `${s.num.toLocaleString("en-US")}${s.unit}`}</p>
-              <p className="text-white/50 text-xs mt-1 text-center">{s.label}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2" aria-hidden="true">
-        <ChevronDown className="w-6 h-6 text-white/30 motion-safe:animate-bounce" />
       </div>
     </section>
   );
@@ -150,54 +137,6 @@ export function LifeAtEsokoSection() {
               <p className="text-white/50 text-sm">See what drives us every day</p>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ══ S5 INTERNSHIP & GRADUATE ══ */
-export function ProgrammesSection() {
-  return (
-    <section className="py-24 bg-white">
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="text-center mb-14">
-          <span className="inline-block text-xs font-semibold tracking-widest uppercase text-[#D9531E]/80 mb-4 bg-orange-50 px-5 py-2 rounded-full border border-orange-100">
-            Early Careers
-          </span>
-          <h2 className="text-3xl md:text-4xl font-heading font-bold text-gray-900 mb-4">
-            Start Your Technology Journey With Esoko
-          </h2>
-          <p className="text-gray-500 max-w-xl mx-auto">
-            Develop your skills while contributing to meaningful digital agriculture solutions that change lives.
-          </p>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {PROGRAMMES.map(p => (
-            <div
-              key={p.id}
-              className="relative bg-white border border-gray-100 rounded-3xl p-7 shadow-[0_4px_24px_rgba(0,0,0,0.05)] hover:shadow-[0_12px_40px_rgba(0,0,0,0.1)] hover:-translate-y-1.5 transition-all duration-300"
-            >
-              <span className={`text-xs font-semibold px-3 py-1 rounded-full mb-4 inline-block ${p.type === "Internship" ? "bg-blue-50 text-blue-600" : "bg-emerald-50 text-emerald-600"}`}>
-                {p.type}
-              </span>
-              <h3 className="font-heading font-bold text-gray-900 text-lg mb-1">{p.title}</h3>
-              <div className="flex items-center gap-1.5 text-xs text-gray-400 mb-3">
-                <Clock className="w-3.5 h-3.5" /> {p.duration}
-              </div>
-              <p className="text-sm text-gray-500 mb-4"><span className="font-medium text-gray-700">Eligibility:</span> {p.eligibility}</p>
-              <ul className="space-y-1.5 mb-6">
-                {p.outcomes.map(o => (
-                  <li key={o} className="flex items-start gap-2 text-xs text-gray-500">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 flex-shrink-0 mt-0.5" /> {o}
-                  </li>
-                ))}
-              </ul>
-              <a href="#open-positions" className="inline-flex items-center justify-center w-full h-9 text-sm font-medium rounded-xl border border-emerald-200 text-emerald-700 hover:bg-emerald-50 transition-colors">
-                Apply Now
-              </a>
-            </div>
-          ))}
         </div>
       </div>
     </section>
@@ -302,24 +241,6 @@ export function DiversitySection() {
   );
 }
 
-/* ══ S9 MEET THE TEAM ══ */
-export function MeetTeamSection() {
-  return (
-    <section className="py-24 bg-white">
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="text-center mb-10">
-          <span className="inline-block text-xs font-semibold tracking-widest uppercase text-emerald-600 mb-4 bg-emerald-50 px-5 py-2 rounded-full border border-emerald-100">
-            The People
-          </span>
-          <h2 className="text-3xl md:text-4xl font-heading font-bold text-gray-900 mb-4">Meet Our Team</h2>
-          <p className="text-gray-500 max-w-xl mx-auto">Talented people from across Africa and beyond — united by a mission to transform agriculture.</p>
-        </div>
-        <TeamGrid />
-      </div>
-    </section>
-  );
-}
-
 /* ══ S10 FAQ ══ */
 export function FaqSection() {
   return (
@@ -358,12 +279,12 @@ export function FinalCtaSection() {
             Your next role could help feed millions. Take a look at our open positions and find where you belong.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a href="#open-positions" className={ORANGE_BTN}>Browse Jobs <ArrowRight className="ml-2 w-4 h-4" /></a>
-            <a href={CONTACT_HREF} className={OUTLINE_BTN}>Submit Your CV</a>
-            <a href={CONTACT_HREF} className="inline-flex items-center justify-center rounded-full px-8 h-13 text-base font-semibold border border-emerald-400/40 text-emerald-400 hover:bg-emerald-400/10 bg-transparent transition-colors">
-              Join Talent Community
-            </a>
+            <a href="#open-positions" className={ORANGE_BTN}>Browse Jobs <ArrowRight className="ml-2 w-4 h-4" aria-hidden="true" /></a>
+            <a href={CONTACT_HREF} className={OUTLINE_BTN}>Contact us about future roles</a>
           </div>
+          <p className="careers-intake-note text-white/80 text-sm mt-6 max-w-lg mx-auto">
+            We do not accept CV uploads or talent sign-ups on this page yet. The contact link opens our general enquiry form; nothing is sent until you submit it there.
+          </p>
         </div>
       </div>
     </section>

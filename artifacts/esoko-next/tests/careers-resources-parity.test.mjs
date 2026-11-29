@@ -48,10 +48,21 @@ function rendered(source, fnName, names) {
 
 /* ───────────────────────── Careers ───────────────────────── */
 
-const CAREERS_ORDER = [
+const ORIGINAL_ORDER = [
   "CareersHeroSection", "WhyJoinSection", "LifeAtEsokoSection", "CareersListing", "ProgrammesSection",
   "RecruitmentProcessSection", "BenefitsSection", "DiversitySection", "MeetTeamSection", "FaqSection", "FinalCtaSection",
 ];
+// Approved visual pass: Early Careers/Programmes and Meet Our Team are removed from the landing.
+const APPROVED_REMOVED_SECTIONS = ["ProgrammesSection", "MeetTeamSection"];
+const CAREERS_ORDER = ORIGINAL_ORDER.filter(n => !APPROVED_REMOVED_SECTIONS.includes(n));
+const APPROVED_HERO = ["/careers-approved-hero.webp", "Esoko colleagues gathered outside the Esoko office"];
+// Copy intentionally retired by the approved upgrade (removed sections, new hero, honest intake CTAs).
+const APPROVED_REMOVED_COPY = new Set([
+  "Early Careers", "Start Your Technology Journey With Esoko", "Develop your skills while contributing to meaningful digital agriculture solutions that change lives.",
+  "Eligibility:", "Apply Now", "The People", "Meet Our Team", "Talented people from across Africa and beyond — united by a mission to transform agriculture.",
+  "Build Technology That", "Transforms Africa", "Join Esoko and help create digital solutions that connect millions of farmers, empower communities, and build a sustainable agricultural future.",
+  "View Open Positions", "Join Talent Community", "Submit Your CV",
+]);
 // Original section markers, in source order, mapped to the migrated components.
 const ORIGINAL_MARKERS = {
   "S1 HERO": "CareersHeroSection", "S2 WHY JOIN": "WhyJoinSection", "S3 LIFE AT ESOKO": "LifeAtEsokoSection",
@@ -79,9 +90,14 @@ test("Careers page renders the landing around server-fetched jobs, never fixture
 test("Careers section composition matches the original section order", async () => {
   const original = await read(site, "pages/CareersPage.tsx");
   const markers = [...original.matchAll(/\{\/\* ══ (.+?) ═/g)].map(m => m[1].trim()).filter(m => m in ORIGINAL_MARKERS);
-  assert.deepEqual(markers.map(m => ORIGINAL_MARKERS[m]), CAREERS_ORDER);
+  assert.deepEqual(markers.map(m => ORIGINAL_MARKERS[m]), ORIGINAL_ORDER);
   const landing = await read(next, "components/careers/parity/CareersLanding.tsx");
-  assert.deepEqual(rendered(landing, "CareersLanding", CAREERS_ORDER), CAREERS_ORDER);
+  assert.deepEqual(rendered(landing, "CareersLanding", ORIGINAL_ORDER), CAREERS_ORDER);
+  const sections = await read(next, "components/careers/parity/CareersSections.tsx");
+  for (const n of APPROVED_REMOVED_SECTIONS) {
+    assert.doesNotMatch(landing, new RegExp(`\\b${n}\\b`), `${n} must not render`);
+    assert.doesNotMatch(sections, new RegExp(`function ${n}\\b`), `${n} removed`);
+  }
 });
 
 test("Careers programmes, FAQ and team data equal the original data module", async () => {
@@ -108,20 +124,25 @@ test("Careers visible copy survives; each section renders its original heading",
   const all = (await Promise.all(files.map(f => read(next, f)))).flatMap(jsxText);
   // Fixture-job card / client filter strings replaced by the existing server jobs browser.
   const browserOnly = new Set(["Clear all", "found", "No positions match your filters.", "Clear filters", "Posted", "d ago", "View Position", "·"]);
-  for (const t of original) if (!browserOnly.has(t)) assert.ok(all.includes(t), `missing/changed copy "${t}"`);
+  for (const t of APPROVED_REMOVED_COPY) assert.ok(original.includes(t), `fixture drift: "${t}" not in original`);
+  for (const t of original) if (!browserOnly.has(t) && !APPROVED_REMOVED_COPY.has(t)) assert.ok(all.includes(t), `missing/changed copy "${t}"`);
 
   const sections = await read(next, "components/careers/parity/CareersSections.tsx");
   const headings = {
-    WhyJoinSection: "Why Join Esoko?", LifeAtEsokoSection: "Life at Esoko", ProgrammesSection: "Start Your Technology Journey With Esoko",
+    WhyJoinSection: "Why Join Esoko?", LifeAtEsokoSection: "Life at Esoko",
     RecruitmentProcessSection: "Our Recruitment Process", BenefitsSection: "We Take Care of Our Team", DiversitySection: "Everyone Belongs",
-    MeetTeamSection: "Meet Our Team", FaqSection: "Common Questions", FinalCtaSection: "Future of Agriculture?",
+    FaqSection: "Common Questions", FinalCtaSection: "Future of Agriculture?",
   };
   for (const [fn, h] of Object.entries(headings)) {
     const body = sections.slice(sections.indexOf(`export function ${fn}(`));
     const end = body.indexOf("\nexport function ", 10);
     assert.ok((end > 0 ? body.slice(0, end) : body).includes(h), `${fn} must render "${h}"`);
   }
-  assert.match(sections.slice(sections.indexOf("function MeetTeamSection")), /<TeamGrid \/>/);
+  assert.doesNotMatch(sections, /<TeamGrid\b/);
+  assert.match(sections, /Join the Mission/);
+  assert.match(sections, /href="#open-positions" className=\{ORANGE_BTN\}>Browse Jobs/);
+  assert.match(sections, /Contact us about future roles/);
+  assert.match(sections, /We do not accept CV uploads or talent sign-ups on this page yet/);
   assert.match(sections.slice(sections.indexOf("function FaqSection")), /<FaqList \/>/);
 });
 
@@ -143,11 +164,12 @@ test("Careers images keep original assets/alt text through next/image with one p
   assert.match(sections, /from "next\/image"/);
   assert.doesNotMatch(sections, /<img\b/);
   const migrated = [...sections.matchAll(/<Image src=\{`\$\{ASSET_BASE\}(\/[^`]+)`\} alt="([^"]+)"/g)].map(m => [m[1], m[2]]);
-  assert.deepEqual(migrated, srcs);
+  const expected = srcs.map(s => s[0] === "/hero-slide-1.jpg" ? APPROVED_HERO : s);
+  assert.deepEqual(migrated, expected);
   const tags = [...sections.matchAll(/<Image\b[^>]*>/g)].map(m => m[0]);
   assert.ok(tags.every(t => /\bsizes=/.test(t)), "all images need sizes");
   assert.equal(tags.filter(t => /\bpriority\b/.test(t)).length, 1);
-  assert.match(tags.find(t => /priority/.test(t)), /hero-slide-1/);
+  assert.match(tags.find(t => /priority/.test(t)), /careers-approved-hero\.webp/);
 });
 
 /* ───────────────────────── Resources ───────────────────────── */

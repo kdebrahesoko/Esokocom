@@ -118,5 +118,7 @@
   .animate-hero-zoom { animation: hero-zoom 18s ease-in-out infinite alternate; will-change: transform; }
   .hide-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
   .hide-scrollbar::-webkit-scrollbar { display: none; }
-  @media (prefers-reduced-motion: reduce) { .animate-hero-zoom { animation: none; } }
+  @keyframes careers-hero-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  .careers-hero-copy { animation: careers-hero-in .6s ease-out both; }
+  @media (prefers-reduced-motion: reduce) { .animate-hero-zoom, .careers-hero-copy { animation: none; } }
 }
