@@ -47,3 +47,18 @@ with strict content validation and private download-only HR access; malware
 scanning is deferred, not performed or implied. Never send to the real HR
 inbox in this task. Provider/test-inbox placeholders and retention policy
 require resolution before their corresponding operations.
+
+The user subsequently requested **both automatic role applications and external
+links**, including future posted vacancies. Manual matching must not be a
+permanent prerequisite for every new role.
+
+**Why:** They explicitly chose both options rather than external-only or
+automatic-only intake. The architecture is still subject to schema review;
+this choice alone is not permission to execute SQL or activate HR emails.
+
+**How to apply:** Keep website and external application options distinct.
+Offer a valid supplied external destination alongside native intake once
+implemented. Preserve stable source identity, never infer a title-based HR
+pairing, and keep expired/unpublished roles closed. The proposed CMS-native
+registry and unified HR display are a review proposal, not an approved or
+implemented replacement for the existing system.

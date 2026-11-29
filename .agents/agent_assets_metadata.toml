@@ -98,3 +98,17 @@ mtime_ms = 1795941917229
 storage_uri = "gcs://replit-rams-assets-spock/rams/assets/repl:3d81903b-8946-4769-983a-8b7e471b429e/bf8bf141-0c1b-4c15-a6a3-b164f2f3845d/26140184-e7a5-4961-8f1d-b948ced500e3"
 storage_version_token = "1795941932341439"
 content_type = "text/markdown"
+
+[[outputs]]
+id = "dUlku0AlgNnu5w8F3PAlF"
+uri = "file://docs/proposals/careers-hybrid-intake-review.md"
+type = "text"
+title = "Careers applications — website and external links"
+description = "Revised design and exact proposed SQL for automatic CMS role registration and applications, with optional external links. Review only; nothing executed."
+logical_id = "beaf8fc6-2cce-4247-8e02-b37b31be5eb8"
+content_hash = "sha256:cd63c377a065c63ba5af4805ab4d315be257b8ac06237eff45f218ccf6433a5f"
+size = 18965
+mtime_ms = 1795945765660
+storage_uri = "gcs://replit-rams-assets-spock/rams/assets/repl:3d81903b-8946-4769-983a-8b7e471b429e/beaf8fc6-2cce-4247-8e02-b37b31be5eb8/d8457da8-28b9-4352-8e1e-9a21caeb1bf4"
+storage_version_token = "1795945790632970"
+content_type = "text/markdown"

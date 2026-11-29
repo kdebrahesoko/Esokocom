@@ -1,5 +1,11 @@
 # Careers intake: schema and SQL for review
 
+> **Superseded draft:** the user subsequently requested both automatic
+> role applications and external links. Review
+> [the hybrid intake replacement](careers-hybrid-intake-review.md) instead.
+> Do not execute this SQL or combine it with the replacement. This document
+> is retained only as historical design context.
+
 **Status: proposal only — not executed.** Prepared 29 November 2026.
 
 This is the proposed additive database design for the existing Careers upgrade.
