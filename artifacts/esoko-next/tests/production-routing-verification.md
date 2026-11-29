@@ -85,10 +85,35 @@ git diff --check
   migrations, schema pushes, API restarts or production modifications were
   performed for this repair. Normal read-only public application GETs were
   used; these may read application data through the existing API.
-- Publishing and post-publish verification remain pending. After the user
-  republishes, recheck the deployed revision, Resources/Careers/list/detail
-  responses and raw metadata, and inspect fresh runtime logs before closing
-  the task.
+- Post-publish verification was completed on 2026-11-29, as recorded below.
+
+## Published verification — 2026-11-29
+
+- Deployment metadata confirmed a public autoscale deployment with a successful
+  build at `https://esokocom.replit.app`.
+- Read-only revision investigation identified serving build
+  `23195619-3312-4066-bceb-217813291608`, updated
+  2026-11-28T11:03:25.826Z, after the failing revision.
+- Direct public GETs returned HTTP 200 for Careers, Resources, all eight resource
+  listings above, the linked vacancy and the linked research detail. All twelve
+  responses contained titles, descriptions, Open Graph titles/images and the
+  expected production canonical URLs, with no server-error or not-found markers.
+  Existing noindex remained present; search-engine launch approval was not part
+  of this repair.
+- A screenshot of published Resources showed the hero, navigation and resource
+  filters rendering correctly.
+- Revision-scoped log searches through 2026-11-29T06:51Z found no
+  `ECONNREFUSED` or `fetch failed` recurrence. The latest-hour API resource
+  requests all returned 200 (34 requests). Careers did not emit matching route
+  logs, so its positive evidence is the direct public HTML response.
+- Separate generic health-check errors appeared at 06:45:37–06:45:40Z for
+  `/api`, `/mobile/` and `/esoko-next`. Subsequent direct checks returned 200
+  for Mobile and the Next homepage, while bare `/api` returned 404. These are
+  not established as Resources/Careers failures and do not justify claiming
+  every deployment health check is clean.
+- No forms, email, applicant uploads, database operations or production changes
+  were performed during verification. Existing QA-content and strict Careers
+  not-found-status limitations above remain outside this routing repair.
 
 ## Generated output
 
