@@ -61,14 +61,14 @@ content_type = "text/html"
 id = "k7pZJcRQ3CRPYynH7V1t1"
 uri = "file://docs/proposals/careers-intake-schema-review.md"
 type = "text"
-title = "Careers schema and exact SQL — review only"
-description = "Additive eight-table proposal with applicant fields, verified vacancy mapping, private files, consent, retry protection and HR notifications. No SQL executed."
+title = "Revised Careers schema and SQL proposal"
+description = "Review-only proposal with permanent vacancy mappings, legacy submission bypass closure, staff-deletion rules and future regression cases. Exact SQL unchanged; nothing executed."
 logical_id = "206a00e3-f9bd-4367-a0cb-a9f88902f4e5"
-content_hash = "sha256:ce70a711cee84c5488246a3a83bf436bac60c03c68ff0eb1ce9c48a5a5335c52"
-size = 24264
-mtime_ms = 1795940793602
-storage_uri = "gcs://replit-rams-assets-spock/rams/assets/repl:3d81903b-8946-4769-983a-8b7e471b429e/206a00e3-f9bd-4367-a0cb-a9f88902f4e5/d10df149-7c6d-41f3-8163-23fdd606a9c8"
-storage_version_token = "1795940828584187"
+content_hash = "sha256:6a0f5123ecf15842a4a9760e8c156521522695e47d589f96c2eecbd21f3af5af"
+size = 31338
+mtime_ms = 1795941026677
+storage_uri = "gcs://replit-rams-assets-spock/rams/assets/repl:3d81903b-8946-4769-983a-8b7e471b429e/206a00e3-f9bd-4367-a0cb-a9f88902f4e5/d716a2db-0ed9-4b24-ba05-cc453dc43897"
+storage_version_token = "1795941044713608"
 content_type = "text/markdown"
 
 [[outputs]]

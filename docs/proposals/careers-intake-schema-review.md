@@ -6,6 +6,14 @@ This is the proposed additive database design for the existing Careers upgrade.
 It is not a migration file, is not imported by the application, and must not be
 placed in a migration runner or a publishing/startup command.
 
+### Review refinements
+
+This revision adds explicit requirements for immutable mapping history, closure
+of the legacy public submission bypass, and approver-account deletion. These
+are proposed implementation and operational safeguards, not implemented
+features. The eight-table SQL block below is unchanged; it does not enforce
+all of these behaviors by itself.
+
 ## Approval boundary
 
 Approval of this document would approve the design, not SQL execution.
@@ -87,9 +95,80 @@ religion, marital status or sensitive demographic information.
   Do not trust browser-supplied job IDs or stale browser content.
 - A material metadata change requires disabling and re-reviewing the mapping.
   Preserve snapshots on accepted applications.
+- The source workspace, source environment, immutable CMS entry ID and
+  internal HR job ID form a mapping's permanent association. Do not edit those
+  four fields after creation, even while the mapping is disabled. To correct
+  or replace an association, disable the old row and create a new disabled row
+  requiring fresh HR approval. Never repoint an old row to another vacancy.
+- Accepted applications retain their original mapping row. Their server-owned
+  vacancy snapshot must include the source workspace/environment, immutable
+  CMS entry ID, internal HR job ID, reviewed public metadata and approval time,
+  so later re-review of display metadata cannot rewrite application history.
+  No applicant-supplied snapshot is accepted.
+- Mapping changes and submission finalization must use the same row-locking
+  discipline. A replacement cannot accept intake until its fresh approval
+  and active-uniqueness checks succeed. Concurrent replacement/finalization
+  must never attach an application to a different job.
 - Unmapped jobs retain a validated existing external application destination,
   clearly labelled, or show applications unavailable. Never guess a pairing.
 - No real mappings or test records are inserted by the proposed SQL.
+
+### Closing the legacy public submission bypass
+
+The existing `POST /api/jobs/:id/apply` accepts an internal numeric ID or slug.
+Adding a new form or a new endpoint alone would leave that older public path
+available without the new mapping, required CV, privacy and scanning checks.
+
+The proposed cutover is to retire that public POST path when native intake is
+activated. It must return **410 Gone before multipart parsing, upload URL
+creation, storage writes or database writes**. It must not redirect or forward
+an old payload into a guessed CMS mapping.
+
+Inventory current first-party callers before cutover and move the intended
+public form to the validated native intake service. Existing authenticated HR
+reading, notes, stages and authorized legacy CV downloads remain unaffected.
+Any separately required staff submission workflow needs an explicitly
+authorized design and must not become an anonymous fallback.
+
+All new public vacancy and general-intake finalization routes must call the
+same validation/acceptance service for their applicable rules. Do not
+substitute a client-supplied "validated" flag, job ID, file status or mapping ID.
+Hiding the old form, changing links, origin checks alone or rate limiting the
+old handler does not close this bypass.
+
+Deployment must not expose a window where the new native form is active while
+the old unprotected public POST still accepts submissions. A rollback disables
+native intake and retains only separately validated external destinations; it
+must not reactivate the retired anonymous handler.
+
+### Staff deactivation and deletion
+
+The proposed `approved_by ... ON DELETE SET NULL` foreign key and the
+`careers_mapping_approval` CHECK work together as follows:
+
+- An enabled mapping cannot lose its approver. A physical deletion of that
+  staff record would attempt to clear the foreign key and therefore fail the
+  CHECK. This is an intentional fail-closed behavior, not an automatic mapping
+  disablement.
+- Prefer normal account deactivation where appropriate: the user record and
+  historical approval identity remain. Approval authority is checked when
+  approving/reapproving; deactivation alone does not erase a past approval.
+  HR may separately disable mappings if that approval should be revoked.
+- Before an authorized physical deletion, enumerate mappings approved by that
+  staff member, lock the affected rows and disable them or have an authorized
+  HR staff member explicitly review and reapprove them. Recheck under the
+  deletion transaction; unresolved enabled mappings must block deletion.
+- If a disabled mapping loses its approver through deletion, its approval
+  timestamp and accepted-application snapshots remain, but it cannot be
+  re-enabled without a new valid approver and explicit review.
+- Return a clear administrative conflict rather than silently deleting,
+  silently transferring approval, clearing application history or retrying
+  around the constraint. Do not add a cascade or trigger as a workaround.
+
+These new foreign keys introduce deletion dependencies on existing users,
+jobs and applications. They do not change the existing tables' definitions,
+but the administrative deletion flow must handle those dependencies before
+rollout. Ordinary account deactivation and HR pipeline updates are not deletes.
 
 ## Exact proposed PostgreSQL SQL
 
@@ -421,6 +500,39 @@ COMMIT;
     requirements. Do not log applicant details, capabilities or document
     contents. Successful acceptance is shown only after the durable commit;
     email failure does not turn it into a failed application.
+11. Enforce permanent mapping associations in every administrative write path,
+    not only in the public form. The proposed foreign keys and unique indexes
+    do not themselves make a mapping immutable or verify that its job matches
+    the application. This SQL contains no immutability trigger. Direct database
+    maintenance must follow the same approved restriction; any future
+    database-level enforcement needs a separately reviewed proposal.
+12. Retire the legacy public submission handler at cutover and implement the
+    staff-deletion conflict handling described above. Neither behavior is
+    provided by creating the new tables.
+
+## Required regression cases for the later build
+
+These tests are specified for future implementation; none were run against a
+database or live application during this document-only revision.
+
+- Attempts to reassign any permanent mapping identity field are rejected for
+  enabled and disabled mappings, including those with historical applications.
+- Replacing a mapping creates a new approved association; accepted applications
+  retain their old row and snapshot. Concurrent mapping replacement and
+  submission either accept the originally validated role or fail safely.
+- Direct anonymous POSTs to the retired numeric-ID and slug application routes
+  return 410 before invoking multipart parsing, object storage or database
+  insertion, with and without files or forged validation fields.
+- Each new public finalization route rejects missing/mismatched mappings,
+  missing CV/privacy acknowledgement, unclean or foreign-owned files, expired
+  roles and invalid role questions. An alternate route cannot bypass checks.
+- Account deactivation preserves historical approver identity. Physical
+  deletion is blocked while an enabled mapping still requires that approver.
+  Explicit disablement or authorized reapproval resolves the conflict without
+  rewriting accepted applications; deletion races fail safely.
+- Rollback/feature-disable paths never restore the retired public handler.
+  Authenticated HR reads, notes, stage changes and authorized historical CV
+  downloads still work.
 
 ## Retention and rollback
 
@@ -437,13 +549,17 @@ Foreign keys deliberately restrict accidental deletion of linked records;
 this must not be mistaken for a complete retention policy.
 
 If a later rollout fails, disable the new intake feature and workers and keep
-the existing external application links. Keep additive tables and accepted
+only validated external application links; never reopen the retired public
+submission endpoint. Keep additive tables and accepted
 records for investigation; do not drop tables containing applicant records as
 an automatic rollback. Review any data cleanup separately.
 
 ## Outstanding approvals and launch gates
 
 - Review these eight tables and the exact SQL; execution remains separately gated.
+- Review the immutable mapping, retired public endpoint and staff-deletion
+  safeguards above as implementation requirements; document review is not
+  permission to change those live behaviors.
 - Confirm immutable CMS entry identity and approved real CMS-to-HR job pairings.
 - Approve current production CMS content/source for launch; the existing
   QA example vacancy is not certified by this proposal.
