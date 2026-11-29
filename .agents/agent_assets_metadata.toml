@@ -112,3 +112,17 @@ mtime_ms = 1795945765660
 storage_uri = "gcs://replit-rams-assets-spock/rams/assets/repl:3d81903b-8946-4769-983a-8b7e471b429e/beaf8fc6-2cce-4247-8e02-b37b31be5eb8/d8457da8-28b9-4352-8e1e-9a21caeb1bf4"
 storage_version_token = "1795945790632970"
 content_type = "text/markdown"
+
+[[outputs]]
+id = "WSsGbVHnSCFeMqpAyBuWV"
+uri = "file://docs/proposals/careers-migration-preparation-review.md"
+type = "text"
+title = "Careers development migration — review only"
+description = "Generated eight-table migration candidate, read-only metadata findings, 13 passing safety tests and the separate execution approval boundary. No database changes."
+logical_id = "5fb877b8-02f1-4ee1-afd1-fe03bb220fe1"
+content_hash = "sha256:2bfb3b077961f61c54e53a3ce7851605b3ace15c982083cd4705179d9d2143d9"
+size = 6065
+mtime_ms = 1795946218872
+storage_uri = "gcs://replit-rams-assets-spock/rams/assets/repl:3d81903b-8946-4769-983a-8b7e471b429e/5fb877b8-02f1-4ee1-afd1-fe03bb220fe1/4946294f-90e5-4ae0-9362-3f11e6dd3f86"
+storage_version_token = "1795946247538939"
+content_type = "text/markdown"
