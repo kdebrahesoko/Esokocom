@@ -59,6 +59,7 @@ this choice alone is not permission to execute SQL or activate HR emails.
 **How to apply:** Keep website and external application options distinct.
 Offer a valid supplied external destination alongside native intake once
 implemented. Preserve stable source identity, never infer a title-based HR
-pairing, and keep expired/unpublished roles closed. The proposed CMS-native
-registry and unified HR display are a review proposal, not an approved or
-implemented replacement for the existing system.
+pairing, and keep expired/unpublished roles closed. The user approved the
+CMS-native registry and unified HR display **design only** on 2026-11-29.
+That approval does not authorize migration execution, email activation or
+publishing, and does not mean native application intake is implemented.
