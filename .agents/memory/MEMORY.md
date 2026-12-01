@@ -1,4 +1,5 @@
 - [Account audiences](account-audiences.md) — Esoko accounts support both staff and public customers or farmers.
+- [Customer voice scope](customer-voice-scope.md) — phone and website support; requested languages require separate speech verification.
 - [DCaaS public content](dcaas-public-content.md) — no financial amounts, no client names, no project tallies; frame as 18 years of experience.
 - [Database source of truth](database-source-of-truth.md) — use only the existing Replit-managed PostgreSQL database; preserve data and follow staged approvals.
 - [RBAC auth design](rbac-auth-design.md) — cookie names, session storage, backward compat shims, bootstrap, and Express type augmentation quirk
