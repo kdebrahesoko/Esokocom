@@ -20,8 +20,12 @@ component boundaries follow the source files. No stock library families remain.
 | Scroll button | [scroll-button](components/scroll-button.md) | Framer Motion, reduced-motion hook, buttonClass | ProductsServicesPage and SectorsPage | 1 | implemented |
 | Hero dots | [hero-dots](components/hero-dots.md) | Framer Motion, reduced-motion hook | ProductsServicesPage | 2 | implemented |
 | Social brand icon | [social-brand-icon](components/social-brand-icon.md) | Public platform type, CC0 paths | SocialLinks | 2 | implemented |
+| Source Button | [button](components/button.md) | Radix Slot, CVA, cn | Six homepage, Navbar and form consumers | Migration audit | implemented |
 
-The five-family pilot was approved before chunk 2. All seven families are now
+The five-family pilot was approved before chunk 2. The recursive migration audit
+found the Button nested under home/ui; it is captured as an additional family
+rather than left as a local duplicate. All eight families are now
 implemented with matching demos and navigation entries. No pending, deferred or
 blocked family remains in this extraction. Applying the package to any existing
-screen or canvas mockup still requires separate user approval.
+screen or canvas mockup requires separate approval. The user has approved Next.js
+only; no legacy-site, mobile or canvas adoption is implied.

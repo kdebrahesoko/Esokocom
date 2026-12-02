@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { useReducedMotion } from '@/hooks/use-reduced-motion';
+import { useReducedMotion } from '@workspace/esoko-design-system/hooks/use-reduced-motion';
 import { OPERATING_CONTEXTS } from '@/data/sectors-page';
 
 const EASE = [0.16, 1, 0.3, 1] as const;

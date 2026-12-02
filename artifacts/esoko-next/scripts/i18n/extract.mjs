@@ -15,6 +15,7 @@ const require = createRequire(import.meta.url);
 const ts = require("typescript");
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
 const SRC = path.join(ROOT, "src");
+const DESIGN_SYSTEM_SRC = path.resolve(ROOT, "../esoko-design-system/src");
 const APP = path.join(SRC, "app", "[locale]");
 
 export const PAGES = [
@@ -148,6 +149,7 @@ function extractFile(file) {
 function resolveImport(fromFile, spec) {
   let base;
   if (spec.startsWith("@/")) base = path.join(SRC, spec.slice(2));
+  else if (spec.startsWith("@workspace/esoko-design-system/")) base = path.join(DESIGN_SYSTEM_SRC, spec.slice("@workspace/esoko-design-system/".length));
   else if (spec.startsWith(".")) base = path.resolve(path.dirname(fromFile), spec);
   else return null;
   for (const candidate of [base, `${base}.tsx`, `${base}.ts`, path.join(base, "index.tsx"), path.join(base, "index.ts")]) {
@@ -170,7 +172,7 @@ function closure(entries) {
     seen.add(file);
     for (const spec of info(file).imports) {
       const resolved = resolveImport(file, spec);
-      if (resolved && resolved.startsWith(SRC) && !resolved.includes(`${path.sep}i18n${path.sep}`)) stack.push(resolved);
+      if (resolved && (resolved.startsWith(SRC) || resolved.startsWith(DESIGN_SYSTEM_SRC)) && !resolved.includes(`${path.sep}i18n${path.sep}`)) stack.push(resolved);
     }
   }
   return [...seen];

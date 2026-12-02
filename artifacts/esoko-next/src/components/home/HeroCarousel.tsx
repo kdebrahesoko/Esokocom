@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import Image from "next/image";
 import { motion, AnimatePresence } from 'framer-motion';
-import { useReducedMotion } from '@/hooks/use-reduced-motion';
+import { useReducedMotion } from '@workspace/esoko-design-system/hooks/use-reduced-motion';
 import {
   ChevronLeft, ChevronRight, ArrowRight, Play, Pause,
   MessageSquare, Satellite, BrainCircuit,
@@ -11,7 +11,7 @@ import {
   Leaf, CheckCircle2, Wifi, Signal, CloudLightning,
   Users, Globe2, Database
 } from 'lucide-react';
-import { Button } from '@/components/home/ui/button';
+import { Button } from '@workspace/esoko-design-system/components/ui/button';
 import { DEMO_HREF } from '@/lib/site-links';
 
 /* ─────────────────────────────────────────────────────────────────── */

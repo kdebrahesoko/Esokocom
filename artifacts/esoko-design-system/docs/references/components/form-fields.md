@@ -17,3 +17,8 @@ than silently change behavior during extraction.
 Light styling is source-identical. Derived dark additions only: red-300 inline
 error text, card surface behind the reference number, muted reset hover surface.
 These preserve light appearance and do not change props or behavior.
+During Next adoption the modules gained an explicit React JSX pragma and optional
+ComponentTextProvider integration. Field labels/errors, required marker, server
+feedback, pending text, confirmation/reference/reset and noscript guidance use
+the consumer's callback. Identity is the default. No route, catalog or submission
+logic is part of this library; English node structure and source ARIA are retained.

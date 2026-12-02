@@ -3,11 +3,11 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useReducedMotion } from '@/hooks/use-reduced-motion';
+import { useReducedMotion } from '@workspace/esoko-design-system/hooks/use-reduced-motion';
 import { Activity, CheckCircle2, Database, ArrowUpRight } from 'lucide-react';
 import { SECTORS_DATA } from '@/data/sectors';
 import { siteHref } from '@/lib/site-links';
-import { buttonClass } from './button-styles';
+import { buttonClass } from '@workspace/esoko-design-system/lib/button-styles';
 
 type Tab = 'Public Sector' | 'Private Sector';
 const PUBLIC_SECTORS = SECTORS_DATA.filter(s => s.category === 'Public Sector');

@@ -7,10 +7,10 @@ on it and import its theme and components directly.
 
 ## What's here
 
-- This is the completed seven-family source extraction. Read
+- This is the completed eight-family source extraction. Read
   `docs/references/component-inventory.md`, `docs/references/runtime.md`, and the
   relevant `docs/references/components/<family>.md` before modifying a family.
-- Seven source families replace the stock shadcn library: offering motion,
+- Eight source families replace the stock shadcn library: Button, offering motion,
   Company reveal, Company actions, fields/feedback, scroll button, hero dots,
   and social brand icons. Every family has a registered story and build reference.
   Application-specific pages, business forms and navigation stay in the app.
@@ -21,14 +21,16 @@ on it and import its theme and components directly.
   explicit provider callback. It never submits a form or guesses a URL.
 - Generator extensions carry the source's heading font and orange through
   `tokens.json`; never hardcode these in generated files.
-- Existing Esoko screens and canvas frames are not consumers of this package.
-  The user approved continued extraction, not application. Do not migrate any
-  screen or mockup until the user separately approves applying the system.
+- The user separately approved adoption in Esoko Next.js after presentation.
+  This is parity work, not permission to redesign pages. Legacy Vite, mobile
+  and canvas adoption still need their own approval.
 
 - `tokens.json` — the single source of truth (DTCG format): colors (full light
   and dark sets), typography, spacing, and radius.
 - `scripts/build-tokens.mjs` — generates the outputs below from `tokens.json`.
 - `src/index.css` — GENERATED token theme (web), exported as `./styles.css`.
+- `src/next.css` — GENERATED token-only source-light scopes, exported as
+  `./next.css`, without global preflight or utility imports.
 - `src/generated/tokens.tsx` — GENERATED hex token object, the package's `.` and
   `./tokens` entry. Mobile (Expo) and other platforms import this.
 - `public/favicon.svg` — GENERATED app icon from `tokens.json` + the title.
@@ -68,6 +70,7 @@ not add `.ts` files here.
 ".":              "./src/generated/tokens.tsx",
 "./tokens":       "./src/generated/tokens.tsx",
 "./styles.css":   "./src/index.css",
+"./next.css":     "./src/next.css",
 "./components/*": "./src/components/*.tsx",
 "./lib/*":        "./src/lib/*.tsx",
 "./hooks/*":      "./src/hooks/*.tsx"
@@ -83,7 +86,7 @@ consumer-safe because they resolve against this package.
 ## Editing and maintaining the design system
 
 Edit `tokens.json` only, then run `pnpm tokens`; the dev server also regenerates
-on change. Never hand-edit `src/index.css` or `src/generated/tokens.tsx`.
+on change. Never hand-edit `src/index.css`, `src/next.css` or `src/generated/tokens.tsx`.
 
 Every user-facing web component under `src/components/ui/` must have a family
 story in `src/preview/demos/` covering its variants, sizes, and important states.
@@ -151,8 +154,10 @@ Before migrating an entire app, render one platform-appropriate primitive from
 the package and run the consumer's typecheck and dev server. Proceed only after
 the import resolves and the primitive uses this design system's theme.
 
-For this extraction, use `ScrollButton` with `buttonClass` as that primitive,
-not a nonexistent scaffold Button. No toast or native library is shipped.
+For this extraction, use `ScrollButton` with `buttonClass` as that primitive.
+The recursive migration audit also captured the nested homepage Button, with
+its source API, variants, sizes, Slot and ref behavior. No toast or native
+library is shipped.
 Source light is `.esoko-home` / `.site-chrome`; dark, sidebar and chart
 assignments are derived. Careers/Resources and unscoped-root themes remain
 documented differences, not permission to normalize them.
@@ -163,4 +168,8 @@ documented differences, not permission to normalize them.
   consuming app.
 - Keep product data, navigation, application state, and product-specific
   compositions in the app. Product-agnostic visual primitives belong here.
+- JSX modules explicitly select React's runtime, so a consumer's application
+  JSX transform never leaks into the package. Form text goes through the
+  optional `lib/component-text` provider (identity/English by default); consumers
+  own catalogs. Do not add an application i18n dependency to this package.
 - Read these docs in place. Do not copy them into another artifact.

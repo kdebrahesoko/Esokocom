@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { useReducedMotion } from '@/hooks/use-reduced-motion';
+import { useReducedMotion } from '@workspace/esoko-design-system/hooks/use-reduced-motion';
 import { ECOSYSTEM_NODES } from '@/data/products-services';
 
 /** Source EcosystemDiagram (animated SVG). */

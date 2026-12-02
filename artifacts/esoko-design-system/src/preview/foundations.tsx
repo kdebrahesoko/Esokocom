@@ -10,13 +10,14 @@ import { buttonClass } from '../lib/button-styles';
 import { useState } from 'react';
 import { HeroDots } from '../components/ui/hero-dots';
 import { SocialBrandIcon, type SocialPlatform } from '../components/ui/social-brand-icon';
+import { Button } from '../components/ui/button';
 
 export function OverviewPage() {
   const [opened, setOpened] = useState(false);
   return <div className="space-y-8">
     <div className="rounded-lg border border-border bg-muted p-5">
       <p className="font-semibold">Source extraction complete</p>
-      <p className="mt-2 text-sm text-muted-foreground">Seven reusable component families, source-backed foundations and usage guidelines are ready for review. Nothing has been applied to the website or canvas.</p>
+      <p className="mt-2 text-sm text-muted-foreground">Eight reusable component families, source-backed foundations and usage guidelines. Next.js adoption is approved; existing canvas mockups remain separate.</p>
     </div>
     <div className="grid gap-4 sm:grid-cols-3">
       {(['primary', 'secondary', 'accent'] as const).map(role => <div key={role} className="overflow-hidden rounded-lg border">
@@ -30,6 +31,10 @@ export function OverviewPage() {
       <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">Inter keeps information clear. Plus Jakarta Sans establishes a confident heading hierarchy. Green controls, orange accents and generous whitespace retain the existing Esoko identity.</p>
     </section>
     <div className="grid gap-5 lg:grid-cols-2">
+      <section className="space-y-4 rounded-xl border p-6 lg:col-span-2">
+        <h2 className="text-lg font-semibold">Button</h2>
+        <div className="flex flex-wrap gap-3"><Button onClick={() => setOpened(true)}>Primary action</Button><Button variant="outline">Outline</Button><Button disabled>Disabled</Button></div>
+      </section>
       <section className="space-y-4 rounded-xl border p-6">
         <h2 className="text-lg font-semibold">Company actions</h2>
         <DemoHandoffProvider onOpen={() => setOpened(true)}>

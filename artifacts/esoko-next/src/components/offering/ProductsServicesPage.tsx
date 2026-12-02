@@ -10,10 +10,10 @@ import {
   ECOSYSTEM_FLOWS, PROFESSIONAL_SERVICES, DEPLOYMENT_FEATURES, MESSAGING_SERVICE_FEATURES,
   ARCHITECTURE_LAYERS, PRODUCTS_HERO_DISPLAY_IMAGE, PRODUCTS_CTA_IMAGE,
 } from '@/data/products-services';
-import { buttonClass } from './button-styles';
-import { Motion, FadeUp, RevealUp } from './Motion';
-import { ScrollButton } from './ScrollButton';
-import { HeroDots } from './HeroDots';
+import { buttonClass } from '@workspace/esoko-design-system/lib/button-styles';
+import { Motion, FadeUp, RevealUp } from '@workspace/esoko-design-system/components/ui/motion';
+import { ScrollButton } from '@workspace/esoko-design-system/components/ui/scroll-button';
+import { HeroDots } from '@workspace/esoko-design-system/components/ui/hero-dots';
 import { EcosystemDiagram } from './EcosystemDiagram';
 import { ProductCard, PoweredBadge } from './ProductCard';
 

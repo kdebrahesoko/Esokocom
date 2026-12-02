@@ -204,9 +204,40 @@ export default tokens;
 `;
 }
 
+/** Token-only, source-scoped entry: Next keeps its existing reset and utilities. */
+function buildNextCss(tokens) {
+  const kebab = name => name.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`);
+  const values = colorEntries("light", tokens);
+  const channels = Object.entries(values).map(([name, value]) =>
+    `  --esoko-ds-${kebab(name)}: ${hexToHslChannels(value)};`).join("\n");
+  const bindings = Object.keys(values).map(name =>
+    `  --${kebab(name)}: var(--esoko-ds-${kebab(name)});`).join("\n");
+  return `/* GENERATED FROM tokens.json -- DO NOT EDIT. No global reset or utility import. */
+@source "./components";
+@custom-variant dark (&:is(.dark *));
+:root {
+${channels}
+  --esoko-ds-brand: ${hexToHslChannels(resolveValue(tokens.source.brand, tokens))};
+  --esoko-ds-font-sans: ${toFontStack(resolveValue(tokens.typography.fontFamily.sans, tokens))};
+  --esoko-ds-font-heading: ${toFontStack(resolveValue(tokens.typography.fontFamily.heading, tokens))};
+  --esoko-ds-radius: ${resolveValue(tokens.radius.base, tokens)};
+}
+.esoko-home, .site-chrome {
+${bindings}
+  --brand: var(--esoko-ds-brand);
+  --gold: var(--secondary);
+  --card-border: var(--border);
+  --app-font-sans: var(--esoko-ds-font-sans);
+  --app-font-heading: var(--esoko-ds-font-heading);
+  --radius: var(--esoko-ds-radius);
+}
+`;
+}
+
 export function buildTokens() {
   const tokens = JSON.parse(readFileSync(tokensPath, "utf8"));
   writeFileSync(cssOut, buildCss(tokens));
+  writeFileSync(join(root, "src", "next.css"), buildNextCss(tokens));
   mkdirSync(tsOutDir, { recursive: true });
   writeFileSync(join(tsOutDir, "tokens.tsx"), buildTs(tokens));
   mkdirSync(dirname(faviconOut), { recursive: true });

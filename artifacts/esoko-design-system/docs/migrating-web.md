@@ -1,8 +1,8 @@
 # Web migration gate
 
-No migration is authorized. The source inventory is complete; obtain the user's
-separate approval to apply this system before changing any existing screen.
-Pilot approval means continue extraction, not migrate the site.
+The user approved application to Esoko Next.js after the completed extraction
+was presented. Pilot approval alone was not migration permission. Other apps
+and canvas frames remain outside that approval.
 
 After approval:
 1. Read docs/AGENTS.md, consuming-web.md and references/runtime.md.
@@ -17,5 +17,9 @@ After approval:
 6. Remove a local implementation only when all its exports are captured,
    source consumers have moved, and responsive/interaction checks pass.
 
-Do not delete generic UI or toast files based on scaffold migration examples;
-this package ships neither a generic Button nor a toast system.
+Use the generated `next.css` entry rather than the standalone global theme in
+Next. Keep application-owned translation and navigation providers; moving form
+visuals must not change labels, errors or routing in translated pages.
+
+Do not delete UI or toast files merely because a scaffold example says so.
+Only the captured source Button is replaced here; no toast system is shipped.

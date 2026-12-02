@@ -1,6 +1,6 @@
 ---
 name: esoko-design-system
-description: Source-backed Esoko Next.js visual language and seven reusable component families.
+description: Source-backed Esoko Next.js visual language and eight reusable component families.
 ---
 
 # Source-derived guidelines

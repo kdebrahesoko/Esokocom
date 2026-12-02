@@ -31,7 +31,8 @@ test("social destinations are declared only once in application source", async (
 
 test("shared social links have safe new-tab labels and inline brand SVGs without widgets or tracking", async () => {
   const component = await read("../src/components/site/SocialLinks.tsx");
-  const icon = await read("../src/components/site/SocialBrandIcon.tsx");
+  const icon = await read("../../esoko-design-system/src/components/ui/social-brand-icon.tsx");
+  assert.match(component, /@workspace\/esoko-design-system\/components\/ui\/social-brand-icon/);
   const section = await read("../src/components/home/sections/SocialFollowSection.tsx");
   const footer = await read("../src/components/site/Footer.tsx");
   assert.match(component, /SITE_SOCIAL_LINKS\.map/);

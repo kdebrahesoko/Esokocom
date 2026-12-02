@@ -1,9 +1,9 @@
 import Image from 'next/image';
 import { ArrowRight, MapPin } from 'lucide-react';
 import { SiteLink } from '@/components/site/SiteLink';
-import { Reveal } from './Reveal';
+import { Reveal } from '@workspace/esoko-design-system/components/ui/reveal';
 import { JourneyTimeline } from './JourneyTimeline';
-import { ScrollToButton } from './CompanyButtons';
+import { ScrollToButton } from '@workspace/esoko-design-system/components/ui/company-actions';
 import {
   ASSET_BASE, IMPACT_PATH, MISSION_PILLARS, OVERVIEW_BLOCKS,
   WHY_ESOKO, ECOSYSTEM_LINKS, VALUES

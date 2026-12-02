@@ -1,3 +1,4 @@
+/** @jsxImportSource react */
 export type SocialPlatform = 'Facebook' | 'Instagram' | 'LinkedIn' | 'X' | 'YouTube';
 
 /**

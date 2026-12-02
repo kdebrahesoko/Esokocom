@@ -1,5 +1,5 @@
 import { SITE_SOCIAL_LINKS } from "@/lib/site-config";
-import { SocialBrandIcon } from "./SocialBrandIcon";
+import { SocialBrandIcon } from "@workspace/esoko-design-system/components/ui/social-brand-icon";
 import "./social-links.css";
 
 /** Ordinary outbound anchors: no SDK, tracking, feeds or client-side handlers. */

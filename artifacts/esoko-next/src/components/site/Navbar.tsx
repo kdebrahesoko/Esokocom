@@ -23,7 +23,7 @@ import {
   Target, Images, Landmark, HeartHandshake, Leaf, Sun, Truck, Send, UsersRound,
   Megaphone, PenLine, Mic, Quote, BookMarked, FileBarChart, LifeBuoy, Blocks, LayoutGrid, CloudSun,
 } from 'lucide-react';
-import { Button } from '@/components/home/ui/button';
+import { Button } from '@workspace/esoko-design-system/components/ui/button';
 import { LanguageSwitcher } from '@/components/site/LanguageSwitcher';
 import type { ResourceListItem } from '@/lib/resources';
 import { API_TYPE_TO_PUBLIC, resolveImageUrl, formatResourceDate } from '@/lib/resources';

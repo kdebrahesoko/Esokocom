@@ -13,3 +13,13 @@ to be consulted before any screens change.
 **How to apply:** Keep source application screens and canvas mockups unchanged
 during extraction. Obtain a separate application decision after the full system
 is ready; follow the design system's consumer docs for any approved adoption.
+
+The user subsequently approved applying the presented system to **Esoko Next.js
+only**. This does not authorize a redesign or adoption in the legacy Vite site,
+mobile app or existing canvas mockups.
+
+**Why:** The application decision explicitly selected “Apply to Next.js.”
+
+**How to apply:** Preserve existing screen content, layouts, interactions and
+page-specific palettes during this adoption. Ask separately before expanding
+to another app or changing the design.

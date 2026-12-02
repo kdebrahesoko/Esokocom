@@ -12,17 +12,22 @@ Snapshot: `508d38dc11d4735a5638c57f28ba523f7e2c1356`.
 - `artifacts/esoko-next/src/hooks/use-reduced-motion.ts:1–24`: reactive
   useSyncExternalStore media-query hook, stable false SSR snapshot. Ported without
   behavior changes under a relative package import.
-- Source uses an application i18n JSX runtime. This English library uses ordinary
-  React JSX; translations stay application-owned. No custom JSX runtime is needed
-  for these source families' behavior.
+- Source uses an application i18n JSX runtime. Library JSX modules explicitly
+  select ordinary React JSX. ComponentTextProvider bridges shared form labels,
+  errors and feedback to an application-owned translation callback; default
+  identity preserves English. No application-specific runtime dependency leaks
+  into this package.
 - Framer Motion is the original behavior dependency; do not replace it with
   hand-rolled CSS lookalikes. Lucide remains the source feedback icon library.
+- Next adoption found and corrected a source hydration defect in Motion:
+  reduced-motion updates must retain final animation/reveal targets with zero
+  duration, not drop all props after SSR has emitted opacity 0. Normal motion
+  is unchanged. This is a documented source-parity exception for visible content.
 - `BookDemoContext.tsx` is navigation, not a visual provider. Library preserves
   useBookDemo's shape through an explicit DemoHandoffProvider; absence throws.
   Consumers retain their real locale-aware routing callback.
-- Generated theme owns Tailwind and applies preflight. Existing Next uses scoped
-  preflight without global reset; migration must audit this difference rather
-  than blindly importing CSS or deleting local styles.
+- Standalone styles.css owns Tailwind/preflight; token-only next.css has neither.
+  Next uses next.css to preserve its scoped reset and per-page palettes.
 - Stock scaffold hooks, UI modules, demos and their preview imports were removed.
   The preview uses native shell controls, not unlisted exported primitives.
 - No Next Image or Link shim is required by these families. No source alias or

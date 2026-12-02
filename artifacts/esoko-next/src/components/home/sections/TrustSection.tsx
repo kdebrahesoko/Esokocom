@@ -2,7 +2,7 @@
 
 import { useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { useReducedMotion } from '@/hooks/use-reduced-motion';
+import { useReducedMotion } from '@workspace/esoko-design-system/hooks/use-reduced-motion';
 
 const ASSET_BASE = '/esoko-next/site-assets';
 /* ─── Partner logos ─────────────────────────────────────────────────── */

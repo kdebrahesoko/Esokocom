@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { Code2, Terminal, Key, GitBranch } from 'lucide-react';
-import { Button } from '@/components/home/ui/button';
+import { Button } from '@workspace/esoko-design-system/components/ui/button';
 import { CONTACT_HREF } from '@/lib/site-links';
 
 export function DeveloperSection() {

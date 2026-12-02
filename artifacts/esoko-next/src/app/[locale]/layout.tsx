@@ -5,6 +5,7 @@ import { WhatsAppContact } from "@/components/site/WhatsAppContact";
 import EsokoAssistant from "@/components/assistant/EsokoAssistant";
 import { I18nProvider } from "@/i18n/I18nProvider";
 import { LanguageSuggestion } from "@/components/site/LanguageSuggestion";
+import { DesignSystemProvider } from "@/components/site/DesignSystemProvider";
 import { catalogFor, initRequestLocale, translate } from "@/i18n/server";
 import { getLocale, routableLocales } from "@/i18n/locales";
 import "./globals.css";
@@ -32,6 +33,7 @@ export default async function RootLayout({ children, params }: Props) {
   // dir is only needed for right-to-left languages; omitting it keeps English markup unchanged.
   return <html lang={locale} dir={config?.dir === "rtl" ? "rtl" : undefined}><body>
     <I18nProvider locale={locale} catalog={catalogFor(locale)}>
+      <DesignSystemProvider>
       <a className="site-skip-link" href="#site-content">Skip to content</a>
       <SiteHeader />
       <div id="site-content" tabIndex={-1}>{children}</div>
@@ -39,6 +41,7 @@ export default async function RootLayout({ children, params }: Props) {
       <WhatsAppContact />
       <EsokoAssistant />
       {routableLocales().length > 1 && <LanguageSuggestion />}
+      </DesignSystemProvider>
     </I18nProvider>
   </body></html>;
 }

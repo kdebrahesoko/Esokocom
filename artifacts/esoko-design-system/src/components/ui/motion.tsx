@@ -1,3 +1,4 @@
+/** @jsxImportSource react */
 'use client';
 import type { CSSProperties, ReactNode } from 'react';
 import { motion, type TargetAndTransition, type Transition } from 'framer-motion';
@@ -14,7 +15,11 @@ export function Motion({
 }) {
   const reduced = useReducedMotion() ?? false;
   const Tag = TAGS[as];
-  const props = reduced && respectReduced ? {} : { initial, animate, whileInView, whileHover, viewport, transition };
+  // Hydration starts with the server snapshot (false). Dropping the target when
+  // the preference updates leaves the SSR opacity/transform stuck on the node.
+  const props = reduced && respectReduced
+    ? { initial: false as const, animate: animate ?? whileInView, whileInView, viewport, transition: { duration: 0 } }
+    : { initial, animate, whileInView, whileHover, viewport, transition };
   return <Tag {...props} id={id} className={className} style={style}>{children}</Tag>;
 }
 export function FadeUp({ delay = 0, duration = 0.55, ease, as, className, children }: {

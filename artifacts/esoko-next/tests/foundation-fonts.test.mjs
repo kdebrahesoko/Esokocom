@@ -6,9 +6,11 @@ import { usesOverlayHeader } from "../src/lib/hero-landings.ts";
 test("the app foundation uses the existing fonts, not a leftover Geist import", async () => {
   const layout = await readFile(new URL("../src/app/[locale]/layout.tsx", import.meta.url), "utf8");
   const css = await readFile(new URL("../src/app/[locale]/globals.css", import.meta.url), "utf8");
+  const shared = await readFile(new URL("../../esoko-design-system/src/next.css", import.meta.url), "utf8");
   assert.doesNotMatch(layout + css, /Geist|geist-|next\/font/);
-  assert.match(css, /--app-font-sans:\s*'Inter'/);
-  assert.match(css, /--app-font-heading:\s*'Plus Jakarta Sans'/);
+  assert.match(css, /@import "@workspace\/esoko-design-system\/next.css"/);
+  assert.match(shared, /--esoko-ds-font-sans:\s*["']?Inter["']?, sans-serif/);
+  assert.match(shared, /--esoko-ds-font-heading:\s*["']?Plus Jakarta Sans["']?, sans-serif/);
 });
 
 test("the development indicator cannot request its root-relative Geist font", async () => {

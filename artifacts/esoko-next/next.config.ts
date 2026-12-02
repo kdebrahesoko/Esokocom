@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const nextConfig: NextConfig = {
+  transpilePackages: ["@workspace/esoko-design-system"],
   basePath: "/esoko-next",
   trailingSlash: true,
   poweredByHeader: false,

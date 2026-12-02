@@ -2,10 +2,10 @@
 
 import { motion } from 'framer-motion';
 import { MapPin, Phone, PhoneCall, Mail } from 'lucide-react';
-import { Button } from '@/components/home/ui/button';
+import { Button } from '@workspace/esoko-design-system/components/ui/button';
 import { DEMO_HREF } from '@/lib/site-links';
 import { ContactForm } from '@/components/forms/ContactForm';
-import { useReducedMotion } from '@/hooks/use-reduced-motion';
+import { useReducedMotion } from '@workspace/esoko-design-system/hooks/use-reduced-motion';
 
 /*
  * Migrated source ContactSection (name kept for homepage parity). Same heading,

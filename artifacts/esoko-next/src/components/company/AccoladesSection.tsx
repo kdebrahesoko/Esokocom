@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import { Award } from 'lucide-react';
 import { ACCOLADES, ASSET_BASE } from './CompanyData';
-import { Reveal } from './Reveal';
+import { Reveal } from '@workspace/esoko-design-system/components/ui/reveal';
 
 /** Count of accolades per year, oldest first, for the year chart. */
 function accoladesByYear() {

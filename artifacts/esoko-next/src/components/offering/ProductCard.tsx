@@ -1,6 +1,6 @@
 import { CheckCircle2, ExternalLink, Zap } from 'lucide-react';
 import type { Product } from '@/data/products-services';
-import { Motion } from './Motion';
+import { Motion } from '@workspace/esoko-design-system/components/ui/motion';
 
 export function PoweredBadge({ label, color }: { label: string; color: string }) {
   return (

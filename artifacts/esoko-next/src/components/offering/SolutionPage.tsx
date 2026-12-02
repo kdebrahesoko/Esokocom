@@ -2,8 +2,8 @@ import { ArrowRight, ArrowLeft, Quote, CheckCircle2, ChevronRight } from 'lucide
 import { SiteLink } from '@/components/site/SiteLink';
 import { DEMO_HREF } from '@/lib/site-links';
 import { SOLUTIONS_DATA, type SolutionData } from '@/data/solutions';
-import { buttonClass } from './button-styles';
-import { Motion } from './Motion';
+import { buttonClass } from '@workspace/esoko-design-system/lib/button-styles';
+import { Motion } from '@workspace/esoko-design-system/components/ui/motion';
 
 const IN = { initial: { opacity: 0, y: 20 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true } };
 

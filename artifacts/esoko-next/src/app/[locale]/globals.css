@@ -8,6 +8,7 @@
 @layer theme, base, components, utilities;
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "@workspace/esoko-design-system/next.css";
 @source "../../components/home";
 @source "../../components/site";
 @source "../../components/company";
@@ -64,15 +65,15 @@
 
 :root {
   --background: 150 20% 97%;
-  --foreground: 215 28% 17%;
+  --foreground: var(--esoko-ds-foreground);
   --border: 150 14% 87%;
   --card: 150 30% 99%;
-  --primary: 149 81% 23%;
+  --primary: var(--esoko-ds-primary);
   --primary-foreground: 150 30% 99%;
   --muted-foreground: 215 16% 40%;
-  --gold: 44 100% 48%;
+  --gold: var(--esoko-ds-secondary);
   --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
-  --radius: 1.25rem;
+  --radius: var(--esoko-ds-radius);
 }
 
 * { box-sizing: border-box; }
@@ -86,40 +87,14 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* ── Source site theme (esoko-website index.css), scoped to homepage + shared chrome ── */
+/* Shared brand tokens come from the generated design-system next.css entry.
+ * Keep this source-specific interaction runtime and scoped reset unchanged. */
 .esoko-home,
 .site-chrome {
   --button-outline: rgba(0, 0, 0, 0.1);
   --opaque-button-border-intensity: -8;
   --elevate-1: rgba(0, 0, 0, 0.03);
   --elevate-2: rgba(0, 0, 0, 0.08);
-
-  --background: 0 0% 100%;
-  --foreground: 215 28% 17%;
-  --border: 214 32% 91%;
-  --card: 0 0% 100%;
-  --card-foreground: 215 28% 17%;
-  --card-border: 214 32% 91%;
-  --popover: 0 0% 100%;
-  --popover-foreground: 215 28% 17%;
-  --primary: 149 81% 23%;
-  --primary-foreground: 0 0% 100%;
-  --gold: 44 100% 48%;
-  --secondary: var(--gold);
-  --secondary-foreground: 215 28% 17%;
-  --muted: 210 40% 98%;
-  --muted-foreground: 215 16% 47%;
-  --accent: 142 76% 36%;
-  --accent-foreground: 0 0% 100%;
-  --destructive: 0 84% 60%;
-  --destructive-foreground: 0 0% 100%;
-  --input: 214 32% 91%;
-  --ring: 149 81% 23%;
-  /* Esoko brand orange ≈ #D9531E */
-  --brand: 17 76% 48%;
-  --app-font-sans: 'Inter', sans-serif;
-  --app-font-heading: 'Plus Jakarta Sans', sans-serif;
-  --radius: 1.25rem;
 
   --primary-border: hsl(from hsl(var(--primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
   --secondary-border: hsl(from hsl(var(--secondary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);

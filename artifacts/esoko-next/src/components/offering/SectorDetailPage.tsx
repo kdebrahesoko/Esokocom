@@ -3,8 +3,8 @@ import { ArrowRight, ChevronRight, CheckCircle2, Globe2, Building2 } from 'lucid
 import { SiteLink } from '@/components/site/SiteLink';
 import { DEMO_HREF } from '@/lib/site-links';
 import type { SectorData } from '@/data/sectors';
-import { buttonClass } from './button-styles';
-import { FadeUp, RevealUp } from './Motion';
+import { buttonClass } from '@workspace/esoko-design-system/lib/button-styles';
+import { FadeUp, RevealUp } from '@workspace/esoko-design-system/components/ui/motion';
 import { SectorStories } from './SectorStories';
 import { SikaFieldsFeature } from '@/components/offering/SikaFieldsFeature';
 import { SectorDcaasProjects } from './SectorDcaasProjects';

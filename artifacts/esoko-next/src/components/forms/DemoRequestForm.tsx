@@ -1,9 +1,9 @@
 'use client';
 
-import { Button } from '@/components/home/ui/button';
+import { Button } from '@workspace/esoko-design-system/components/ui/button';
 import { DEMO_COUNTRIES, DEMO_USE_CASES, type DemoRequestInput } from '@/lib/public-forms';
 import { usePublicForm } from './usePublicForm';
-import { Field, errorProps, inputClass, NoScriptNote, ServerError, SubmitLabel, SuccessPanel } from './fields';
+import { Field, errorProps, inputClass, NoScriptNote, ServerError, SubmitLabel, SuccessPanel } from '@workspace/esoko-design-system/components/ui/form-fields';
 
 const EMPTY: DemoRequestInput = { name: '', email: '', organization: '', country: '', useCase: '' };
 

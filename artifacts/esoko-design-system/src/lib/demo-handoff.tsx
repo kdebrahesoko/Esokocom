@@ -1,3 +1,4 @@
+/** @jsxImportSource react */
 'use client';
 import { createContext, useContext, type ReactNode } from 'react';
 const Context = createContext<null | (() => void)>(null);

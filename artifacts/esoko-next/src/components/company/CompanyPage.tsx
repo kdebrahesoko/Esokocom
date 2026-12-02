@@ -5,8 +5,8 @@ import { SiteLink } from '@/components/site/SiteLink';
 import { DEMO_HREF } from '@/lib/site-links';
 import { CompanyNav } from './CompanyNav';
 import { CompanyHero } from './CompanyHero';
-import { Reveal } from './Reveal';
-import { ScrollToButton, WorkWithEsokoButton } from './CompanyButtons';
+import { Reveal } from '@workspace/esoko-design-system/components/ui/reveal';
+import { ScrollToButton, WorkWithEsokoButton } from '@workspace/esoko-design-system/components/ui/company-actions';
 import { ASSET_BASE } from './CompanyData';
 import {
   MissionSection, OverviewSection, ImpactSection, JourneySection,

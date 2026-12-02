@@ -514,6 +514,9 @@ importers:
       '@esoko/i18n-jsx':
         specifier: link:./i18n-jsx
         version: link:i18n-jsx
+      '@workspace/esoko-design-system':
+        specifier: workspace:*
+        version: link:../esoko-design-system
       '@radix-ui/react-slot':
         specifier: ^1.5.0
         version: 1.5.0(@types/react@19.2.17)(react@19.3.1)

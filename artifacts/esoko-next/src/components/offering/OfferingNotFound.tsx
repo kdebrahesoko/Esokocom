@@ -1,5 +1,5 @@
 import { SiteLink } from "@/components/site/SiteLink";
-import { buttonClass } from "./button-styles";
+import { buttonClass } from "@workspace/esoko-design-system/lib/button-styles";
 
 export function SectorNotFound() {
   return <div className="esoko-home min-h-screen flex flex-col items-center justify-center bg-gray-50">
