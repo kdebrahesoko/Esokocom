@@ -1,0 +1,19 @@
+kind = "design-system"
+previewPath = "/esoko-design-system/"
+title = "Esoko Design System"
+description = "Source-backed Esoko Next.js tokens, reusable components and usage guidelines. Extracted separately for review; no website screens are changed."
+version = "1.0.0"
+id = "artifacts/esoko-design-system"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/esoko-design-system/" ]
+localPort = 23198
+
+[services.development]
+run = "pnpm --filter @workspace/esoko-design-system run dev"
+
+[services.env]
+PORT = "23198"
+BASE_PATH = "/esoko-design-system/"
