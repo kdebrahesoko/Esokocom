@@ -1,6 +1,6 @@
 ---
 name: esoko-design-system
-description: Source-backed Esoko Next.js visual language and reusable component pilot.
+description: Source-backed Esoko Next.js visual language and seven reusable component families.
 ---
 
 # Source-derived guidelines
@@ -24,7 +24,7 @@ global CSS. Source snapshot and family build contracts are in docs/references.
   Esoko people. Use meaningful alt text, dignified context, optimized images.
 - Use visible labels, helpful errors, clear success states and visible focus.
 - Motion should explain feedback. Respect reduced motion. Carousels require
-  visible controls and pause behavior; no carousel is ported in this pilot.
+  visible controls and pause behavior; application carousels are not ported.
 - Plain language, benefits first, no invented statistics or unsupported claims.
 - The Next source has multiple page scopes; this library is based on its public
   brand scope, not a silent replacement for paper/forest Careers and Resources.

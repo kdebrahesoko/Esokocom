@@ -18,9 +18,10 @@ component boundaries follow the source files. No stock library families remain.
 | Company actions | [company-actions](components/company-actions.md) | Explicit demo callback provider | Two Company consumers, demo action on CompanyPage | 1 | implemented |
 | Fields and feedback | [form-fields](components/form-fields.md) | React, Framer Motion, Lucide | ContactForm and DemoRequestForm | 1 | implemented |
 | Scroll button | [scroll-button](components/scroll-button.md) | Framer Motion, reduced-motion hook, buttonClass | ProductsServicesPage and SectorsPage | 1 | implemented |
-| Hero dots | [hero-dots](components/hero-dots.md) | Framer Motion, reduced-motion hook | ProductsServicesPage | 2 | pending |
-| Social brand icon | [social-brand-icon](components/social-brand-icon.md) | Public platform type, CC0 paths | SocialLinks | 2 | pending |
+| Hero dots | [hero-dots](components/hero-dots.md) | Framer Motion, reduced-motion hook | ProductsServicesPage | 2 | implemented |
+| Social brand icon | [social-brand-icon](components/social-brand-icon.md) | Public platform type, CC0 paths | SocialLinks | 2 | implemented |
 
-Chunk 1 is the five-family pilot. Chunk 2 starts only after pilot approval.
-No migration offer until all required families are implemented. User separately
-requires approval before any existing screen changes.
+The five-family pilot was approved before chunk 2. All seven families are now
+implemented with matching demos and navigation entries. No pending, deferred or
+blocked family remains in this extraction. Applying the package to any existing
+screen or canvas mockup still requires separate user approval.

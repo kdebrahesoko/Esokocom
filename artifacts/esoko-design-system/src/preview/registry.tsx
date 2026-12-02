@@ -6,7 +6,7 @@ export const DESIGN_SYSTEM = {
 };
 type Entry = { id: string; name: string; description: string; Page: ComponentType };
 export type NavGroup = { name: string; entries: Entry[] };
-export const OVERVIEW_ENTRY: Entry = { id: 'overview', name: 'Overview', description: 'Source-backed foundations and five component families', Page: OverviewPage };
+export const OVERVIEW_ENTRY: Entry = { id: 'overview', name: 'Overview', description: 'Source-backed foundations and seven component families', Page: OverviewPage };
 export const NAV_GROUPS: NavGroup[] = [
   { name: 'Brand', entries: [{ id: 'brand-logo', name: 'Official logo', description: 'Existing Esoko brand mark', Page: LogoPage }] },
   { name: 'Colors', entries: [{ id: 'colors-palette', name: 'Palette and contrast', description: 'Source light roles and derived dark roles', Page: ColorsPage }] },
@@ -17,10 +17,12 @@ export const NAV_GROUPS: NavGroup[] = [
     { id: 'scroll-button', name: 'Scroll button', description: 'Reduced-motion aware scrolling and optional bounce', Page: lazy(() => import('./demos/scroll-button')) },
   ] },
   { name: 'Forms and feedback', entries: [{ id: 'form-fields', name: 'Fields and feedback', description: 'Labels, errors, pending and success states', Page: lazy(() => import('./demos/form-fields')) }] },
+  { name: 'Icons', entries: [{ id: 'social-brand-icon', name: 'Social brand icons', description: 'Five original platform marks with accessible control examples', Page: lazy(() => import('./demos/social-brand-icon')) }] },
   { name: 'Content', entries: [{ id: 'content-guidelines', name: 'Writing and imagery', description: 'Source-derived composition and language guidelines', Page: GuidelinesPage }] },
   { name: 'Motion', entries: [
     { id: 'offering-motion', name: 'Offering motion', description: 'Motion, FadeUp and RevealUp', Page: lazy(() => import('./demos/motion')) },
     { id: 'company-reveal', name: 'Company reveal', description: 'Source reveal boundary and reduced-motion behavior', Page: lazy(() => import('./demos/reveal')) },
+    { id: 'hero-dots', name: 'Hero dots', description: 'Original decorative effect with reduced-motion behavior', Page: lazy(() => import('./demos/hero-dots')) },
   ] },
 ];
 export const ALL_ENTRIES = [OVERVIEW_ENTRY, ...NAV_GROUPS.flatMap(g => g.entries)];

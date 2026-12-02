@@ -1,6 +1,6 @@
 # Web migration gate
 
-No migration is authorized. Finish the source inventory and obtain the user's
+No migration is authorized. The source inventory is complete; obtain the user's
 separate approval to apply this system before changing any existing screen.
 Pilot approval means continue extraction, not migrate the site.
 

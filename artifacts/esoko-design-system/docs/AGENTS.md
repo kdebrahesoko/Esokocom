@@ -7,12 +7,13 @@ on it and import its theme and components directly.
 
 ## What's here
 
-- This is a source-backed **pilot**, not a complete migration library. Read
+- This is the completed seven-family source extraction. Read
   `docs/references/component-inventory.md`, `docs/references/runtime.md`, and the
   relevant `docs/references/components/<family>.md` before modifying a family.
-- Five source families replace the stock shadcn library: offering motion,
-  Company reveal, Company actions, fields/feedback, and scroll button.
-  Hero dots and social brand icons remain pending until pilot approval.
+- Seven source families replace the stock shadcn library: offering motion,
+  Company reveal, Company actions, fields/feedback, scroll button, hero dots,
+  and social brand icons. Every family has a registered story and build reference.
+  Application-specific pages, business forms and navigation stay in the app.
 - `docs/references/logos/esoko-logo.png` is the original source mark; its preview
   copy lives in `public/esoko-logo.png`. No logo artwork was generated.
 - `SKILL.md` records source-derived design/composition guidance and limitations.
@@ -21,8 +22,8 @@ on it and import its theme and components directly.
 - Generator extensions carry the source's heading font and orange through
   `tokens.json`; never hardcode these in generated files.
 - Existing Esoko screens and canvas frames are not consumers of this package.
-  Do not migrate any screen until the full catalog is ready AND the user
-  separately approves applying it.
+  The user approved continued extraction, not application. Do not migrate any
+  screen or mockup until the user separately approves applying the system.
 
 - `tokens.json` — the single source of truth (DTCG format): colors (full light
   and dark sets), typography, spacing, and radius.
@@ -91,10 +92,9 @@ update its story and registry entry in the same change and note meaningful
 additions or customizations in "What's here" above. Register new component pages
 with dynamic imports; do not eagerly import stories into the registry.
 
-Native components live under `src/components/native/`. Match an existing web
-component family's public API wherever React Native supports it, and document
-platform-required differences in "What's here". Native components are not
-imported into the web-only Vite preview.
+No native components are shipped. Any separately approved native implementation
+must match the source APIs where the platform supports them and document
+platform-required differences. Never import DOM components into Expo.
 
 Keep `DESIGN_SYSTEM.title` and `DESIGN_SYSTEM.description` accurate. Update
 `NAV_GROUPS` whenever the system gains or loses a foundation, content guideline,

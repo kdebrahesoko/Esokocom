@@ -1,6 +1,6 @@
 # Expo consumption boundary
 
-This extraction is a web component pilot. No native component library is
+This extraction is a web component library. No native component library is
 implemented or promised; do not import DOM components or CSS into Expo.
 
 Only after separate approval, a native consumer may depend on this workspace

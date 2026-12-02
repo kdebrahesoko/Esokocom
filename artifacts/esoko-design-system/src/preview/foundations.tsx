@@ -8,13 +8,15 @@ import { Field, inputClass, errorProps } from '../components/ui/form-fields';
 import { DemoHandoffProvider } from '../lib/demo-handoff';
 import { buttonClass } from '../lib/button-styles';
 import { useState } from 'react';
+import { HeroDots } from '../components/ui/hero-dots';
+import { SocialBrandIcon, type SocialPlatform } from '../components/ui/social-brand-icon';
 
 export function OverviewPage() {
   const [opened, setOpened] = useState(false);
   return <div className="space-y-8">
     <div className="rounded-lg border border-border bg-muted p-5">
-      <p className="font-semibold">Source extraction · component pilot</p>
-      <p className="mt-2 text-sm text-muted-foreground">Five reusable families are ready for review. Hero dots and social brand icons follow after approval. The website and canvas are unchanged.</p>
+      <p className="font-semibold">Source extraction complete</p>
+      <p className="mt-2 text-sm text-muted-foreground">Seven reusable component families, source-backed foundations and usage guidelines are ready for review. Nothing has been applied to the website or canvas.</p>
     </div>
     <div className="grid gap-4 sm:grid-cols-3">
       {(['primary', 'secondary', 'accent'] as const).map(role => <div key={role} className="overflow-hidden rounded-lg border">
@@ -56,6 +58,19 @@ export function OverviewPage() {
         <h2 className="text-lg font-semibold">Scroll button</h2>
         <ScrollButton target="pilot-destination" className={buttonClass('min-h-11')}>Explore the section</ScrollButton>
         <p id="pilot-destination" className="scroll-mt-8 text-sm text-muted-foreground">Scroll destination · controls preserve the source APIs.</p>
+      </section>
+      <section className="space-y-4 rounded-xl border p-6">
+        <h2 className="text-lg font-semibold">Social brand icons</h2>
+        <div className="flex flex-wrap gap-5">
+          {(['Facebook','Instagram','LinkedIn','X','YouTube'] as SocialPlatform[]).map(platform =>
+            <span key={platform} role="img" aria-label={platform} className="text-primary"><SocialBrandIcon platform={platform} /></span>)}
+        </div>
+        <p className="text-sm text-muted-foreground">Original platform artwork, inheriting the surrounding text color.</p>
+      </section>
+      <section className="relative isolate overflow-hidden rounded-xl border bg-primary/10 p-6">
+        <HeroDots />
+        <h2 className="relative text-lg font-semibold">Hero dots</h2>
+        <p className="relative mt-4 text-sm">Decorative motion with source behavior preserved. Essential content stays separate from the effect.</p>
       </section>
     </div>
     <p className="text-sm text-muted-foreground">Source light is the reference theme. Dark is derived for this library preview, not an existing Next.js screen. Known source accessibility limitations are documented under Colors and component stories.</p>

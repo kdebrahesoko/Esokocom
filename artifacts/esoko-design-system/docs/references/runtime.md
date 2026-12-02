@@ -25,8 +25,12 @@ Snapshot: `508d38dc11d4735a5638c57f28ba523f7e2c1356`.
   than blindly importing CSS or deleting local styles.
 - Stock scaffold hooks, UI modules, demos and their preview imports were removed.
   The preview uses native shell controls, not unlisted exported primitives.
-- No Next Image or Link shim is required by this pilot. No source alias or
+- No Next Image or Link shim is required by these families. No source alias or
   sibling artifact import remains. Application compositions are not ported.
+- HeroDots keeps its source Tailwind emerald color and post-mount random dot
+  generation; under reduced motion the source leaves dots transparent.
+  SocialBrandIcon keeps its exact CC0 paths and a local platform union, not the
+  source application's profile links.
 
 Do not mistake source fidelity for accessibility approval: source orange,
 muted text, some small targets and some feedback motion need review before use.
