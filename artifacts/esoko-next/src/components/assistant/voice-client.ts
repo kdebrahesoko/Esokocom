@@ -1,5 +1,6 @@
-import { NEXT_BASE_PATH } from "@/lib/site-links";
-import { MAX_RECORDING_MS } from "@/lib/assistant/voice-config";
+// Relative .ts imports, not "@/": the Node test runner cannot resolve tsconfig paths.
+import { NEXT_BASE_PATH } from "../../lib/site-links.ts";
+import { MAX_RECORDING_MS } from "../../lib/assistant/voice-config.ts";
 
 export const TRANSCRIBE_ENDPOINT = `${NEXT_BASE_PATH}/assistant/transcribe/`;
 export const SPEAK_ENDPOINT = `${NEXT_BASE_PATH}/assistant/speak/`;

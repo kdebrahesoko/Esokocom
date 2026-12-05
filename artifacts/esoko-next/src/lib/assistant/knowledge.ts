@@ -3,7 +3,7 @@
  * customer records, CMS drafts or the uploaded archive into this module.
  * Review copy against the linked pages before expanding this brief.
  */
-import { siteHref } from "../site-links";
+import { siteHref } from "../site-links.ts";
 
 export const KNOWLEDGE = [
   {
@@ -24,7 +24,7 @@ export const KNOWLEDGE = [
   },
   {
     id: "ai-hub", title: "Esoko AI Hub", href: siteHref("/solutions/ai-hub/"),
-    facts: "The AI Hub presents proposed use cases labelled Exploring: voice advisory, crop-photo support, tailored alerts, field-data quality, research assistance, climate/GIS insights, feedback triage and credit insights. Live availability and pilot results for those concepts are not confirmed. The website assistant is a separate website-information feature, NOT evidence that those proposed products are live. Human review and consent on that page are proposed pilot principles, not certified guarantees.",
+    facts: "The AI Hub presents proposed use cases labelled Exploring: an agronomic advisor for farmers and extension agents, voice advisory, crop-photo support, irrigation and water-use advice, tailored alerts, survey drafting in Insyt, field-data quality, research assistance, pest and disease scouting summaries, climate/GIS insights, feedback triage and credit insights. The agronomic advisor would pass pesticide, dosage and animal-health questions to an agronomist. Live availability and pilot results for those concepts are not confirmed. The website assistant is a separate website-information feature, NOT evidence that those proposed products are live. Human review and consent on that page are proposed pilot principles, not certified guarantees.",
   },
   {
     id: "ecloud", title: "eCloud sign-in", href: "https://ecloud.esoko.com/",

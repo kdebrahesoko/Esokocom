@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
 const require = createRequire(import.meta.url);
 const ts = require("typescript");
 
@@ -16,7 +17,8 @@ async function files(directory) {
 }
 
 test("native anchors cannot hardcode existing-site root paths outside the route boundary", async () => {
-  const root = new URL("../src", import.meta.url).pathname;
+  // Forward slashes keep the paths below comparable on Windows as well as POSIX.
+  const root = fileURLToPath(new URL("../src", import.meta.url)).replaceAll("\\", "/");
   const violations = [];
   for (const path of await files(root)) {
     const source = ts.createSourceFile(path, await fs.readFile(path, "utf8"), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);

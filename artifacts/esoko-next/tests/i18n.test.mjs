@@ -115,7 +115,7 @@ test("every public route activates its language before rendering", async () => {
   for (const file of files) {
     const source = await readFile(file, "utf8");
     assert.match(source, /await initRequestLocale\(params\)/, path.relative(ROOT, file));
-    if (/generateMetadata/.test(source) && !file.endsWith("[locale]/layout.tsx")) {
+    if (/generateMetadata/.test(source) && !file.replaceAll("\\", "/").endsWith("[locale]/layout.tsx")) {
       assert.match(source, /localizeMetadata\(/, path.relative(ROOT, file));
     }
   }

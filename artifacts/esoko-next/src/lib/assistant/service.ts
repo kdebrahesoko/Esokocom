@@ -1,6 +1,6 @@
 import { createHash, randomBytes } from "node:crypto";
-import { resolveSources } from "./knowledge";
-import { isReplyLanguage, type ReplyLanguage } from "./voice-config";
+import { resolveSources } from "./knowledge.ts";
+import { isReplyLanguage, type ReplyLanguage } from "./voice-config.ts";
 
 export type ChatMessage = { role: "user" | "assistant"; content: string };
 export type Answer = { reply: string; sourceIds: string[] };
@@ -9,8 +9,10 @@ const MAX_BYTES = 24_000;
 const WINDOW = 10 * 60 * 1000;
 const UNAVAILABLE = "The assistant is unavailable right now. Please use Contact or WhatsApp to reach Esoko.";
 
+// No parameter property: Node's type stripping (used by the test runner) rejects them.
 export class InputError extends Error {
-  constructor(public status: number, message: string) { super(message); }
+  status: number;
+  constructor(status: number, message: string) { super(message); this.status = status; }
 }
 
 /** No raw IPs, transcript storage, database access or unbounded map growth. */

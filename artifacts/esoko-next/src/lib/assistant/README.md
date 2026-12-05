@@ -10,7 +10,8 @@ scripts or imported wholesale. No archive images or private source documents shi
 
 `knowledge.ts` is the reviewed public brief with fixed source IDs and links.
 Maintain it when the public site changes. It is not a live CMS search, vacancy
-feed, account tool, agronomic diagnosis service or order-support integration.
+feed, account tool, crop or animal diagnosis service or order-support integration.
+Agronomic advice is limited to the reviewed entries described below.
 The AI Hub's concepts stay **Exploring**. Unverified certification, security,
 reach, project-value and AI-availability claims from the attachment are excluded.
 
@@ -21,6 +22,27 @@ No user API key is required; usage consumes Replit credits. Configuration is
 loaded lazily: missing settings make chat unavailable, not the website.
 The stateless implementation intentionally does not install the integration's
 conversation-database templates or run any schema push.
+
+## Agronomic advisor (website)
+
+`agronomy.ts` routes each visitor's latest question before any model call.
+It runs first in `generateAnswer` (`provider.ts`).
+
+- **Escalate, fixed reply, no model call**: pesticides, chemicals, vaccines,
+  diagnosis, and doses, sprays, disease or symptoms in a crop or animal
+  question. The reply points to Contact, WhatsApp or the local extension officer.
+- **Answer, verbatim**: a crop question that matches an entry in
+  `agronomy-content.ts`. The approved answer is served as written, with its
+  reviewed `sourceId`. It is not paraphrased, so nothing is generated.
+- **Unavailable, fixed reply**: a crop question with no matching reviewed entry.
+  The assistant says it has no reviewed advice and does not guess.
+- **General**: everything else goes to the existing model path, unchanged.
+
+`APPROVED_AGRONOMY` is **empty**, so every crop question currently gets the
+unavailable reply. Entries need agronomist review, a reviewer name and date, and
+a `sourceId` from `knowledge.ts`. Matching uses whole words on the latest message
+only, and ignores earlier turns. Replies in French are not translated yet: an
+approved answer is shown in English even in voice mode.
 
 ## Safeguards and limits
 

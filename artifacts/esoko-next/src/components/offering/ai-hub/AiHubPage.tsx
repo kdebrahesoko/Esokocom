@@ -46,6 +46,20 @@ export function AiHubPage() {
       </ol>
     </section>
 
+    <section className="aih-band" aria-labelledby="aih-advisor-title">
+      <div className="aih-band-inner">
+        <figure className="aih-figure">
+          <Image src={asset('ai-hub/agronomic-advisor-farmer.webp')} width={1168} height={784} sizes="(max-width: 767px) 100vw, 40vw" alt="A farmer in a green field at sunrise, holding a tablet that shows a crop overview, with a drone in the distance." />
+          <figcaption>Illustrative image, AI-generated. It shows an invented scene, not a screenshot of an Esoko product.</figcaption>
+        </figure>
+        <div>
+          <h2 id="aih-advisor-title">An agronomic advisor that hands over to people</h2>
+          <p>Farmers and extension agents ask the same practical questions again and again: when to plant, when to apply fertiliser, what a leaf problem might be. The advisor would answer from reviewed agronomy content, in the language and channel the farmer already uses, and pass anything unclear or high-risk to an agronomist.</p>
+          <Link className="aih-inline" href="#agronomic-advisor">Read the agronomic advisor idea</Link>
+        </div>
+      </div>
+    </section>
+
     <section className="aih-section" id="ideas" aria-labelledby="aih-ideas-title">
       <div className="aih-heading">
         <h2 id="aih-ideas-title">Ideas we are exploring</h2>
@@ -79,6 +93,32 @@ export function AiHubPage() {
           </ul>
         </div>;
       })}
+    </section>
+
+    <section className="aih-band" aria-labelledby="aih-insyt-title">
+      <div className="aih-band-inner">
+        <figure className="aih-figure">
+          <Image src={asset('ai-hub/insyt-field-operations.webp')} width={1200} height={827} sizes="(max-width: 767px) 100vw, 40vw" alt="Illustration of field teams using tablets for registration and survey work, with a processing dashboard on office screens." />
+          <figcaption>Illustrative image, AI-generated. The processing times and percentages printed in it are not Esoko claims and have not been verified.</figcaption>
+        </figure>
+        <div>
+          <h2 id="aih-insyt-title">Where the data starts</h2>
+          <p>Many of these ideas begin with records that field teams already collect in Insyt: digital surveys, geolocated plots and beneficiary registrations, reviewed by supervisors. Any AI step would sit on top of that workflow and leave the final review with the people who run it.</p>
+        </div>
+      </div>
+    </section>
+
+    <section className="aih-band aih-band-flip" aria-labelledby="aih-ecosystem-title">
+      <div className="aih-band-inner">
+        <figure className="aih-figure">
+          <Image src={asset('ai-hub/connected-field-ecosystem.webp')} width={1000} height={666} sizes="(max-width: 767px) 100vw, 40vw" alt="Concept illustration of a farm landscape with drones, a solar-powered data hub, soil sensors, field robots, a greenhouse and a community water tower." />
+          <figcaption>Illustrative concept, AI-generated. It shows possible future infrastructure, not existing Esoko sites.</figcaption>
+        </figure>
+        <div>
+          <h2 id="aih-ecosystem-title">A connected field, as a long-term picture</h2>
+          <p>Sensing, mapping, training and digital advice could connect over time. This picture explores where AI might help those pieces work together. It is a concept only, not a plan with a timeline, a budget or a confirmed partner.</p>
+        </div>
+      </div>
     </section>
 
     <section className="aih-band" aria-labelledby="aih-why-title">

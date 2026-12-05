@@ -30,6 +30,15 @@ export type AiSolution = {
 
 export const AI_SOLUTIONS: AiSolution[] = [
   {
+    id: 'agronomic-advisor',
+    name: 'Agronomic advisor for farmers and extension agents',
+    audiences: ['farmers'],
+    description: 'Answers everyday crop questions, such as planting windows, fertiliser timing and common weeds, using reviewed Esoko agronomy content. With the farmer’s agreement it can also use the crop, location and season recorded in a survey.',
+    status: 'Exploring',
+    relay: { field: 'A crop question by voice, SMS or from an agent’s phone', assist: 'Draft advice from reviewed agronomy content, with the crop and season in view', person: 'Agronomist answers unclear questions and anything about pesticides or animal health' },
+    safeguards: ['Advice framed as guidance; product labels and local rules come first', 'Pesticide, dosage and animal-health questions always go to an agronomist', 'Says “I do not know” when the content does not cover the question'],
+  },
+  {
     id: 'voice-advisory',
     name: 'Local-language voice and text advisory',
     audiences: ['farmers'],
@@ -57,6 +66,15 @@ export const AI_SOLUTIONS: AiSolution[] = [
     safeguards: ['Farmer consent for use of profile data', 'Message templates reviewed before sending'],
   },
   {
+    id: 'irrigation-advice',
+    name: 'Irrigation and water-use advice',
+    audiences: ['farmers'],
+    description: 'Combines soil-moisture readings from sensors a farmer or partner already uses with local rain forecasts, to suggest when to irrigate and roughly how much water a field may need.',
+    status: 'Exploring',
+    relay: { field: 'Soil-moisture readings and a local rain forecast', assist: 'Suggested irrigation timing and amount', person: 'Extension officer checks the advice against what the farmer sees' },
+    safeguards: ['Uses sensors the farmer or partner already has; no hardware is part of this idea', 'The farmer can override any suggestion'],
+  },
+  {
     id: 'dcaas-quality',
     name: 'Field data quality flags',
     audiences: ['programmes', 'governments'],
@@ -64,6 +82,15 @@ export const AI_SOLUTIONS: AiSolution[] = [
     status: 'Exploring',
     relay: { field: 'Completed interviews from Insyt', assist: 'Flags for records worth a second look', person: 'Supervisor decides what to re-check' },
     safeguards: ['Flags prompt review; they never reject data automatically', 'Enumerators can explain flagged records'],
+  },
+  {
+    id: 'survey-drafting',
+    name: 'Survey drafting in Insyt',
+    audiences: ['programmes'],
+    description: 'Turns a plain-language brief into a draft digital survey with skip logic, consent wording and local-language versions, for a programme team to edit before any enumerator uses it.',
+    status: 'Exploring',
+    relay: { field: 'A programme brief in plain language', assist: 'Draft questionnaire, skip logic and translations', person: 'Programme lead and a test enumerator review the form before launch' },
+    safeguards: ['Consent wording approved by the programme team', 'Translations checked by fluent speakers before use', 'No form goes to the field without a test run'],
   },
   {
     id: 'research-assist',
@@ -82,6 +109,15 @@ export const AI_SOLUTIONS: AiSolution[] = [
     status: 'Exploring',
     relay: { field: 'Imagery and field-mapped plots', assist: 'Maps or risk signals', person: 'Partner agency decides when to warn' },
     safeguards: ['Model output compared with field observations', 'Warnings issued by the responsible authority'],
+  },
+  {
+    id: 'pest-scouting-summaries',
+    name: 'Pest and disease scouting summaries',
+    audiences: ['governments'],
+    description: 'Groups scouting reports and photos from field agents into area summaries that show where pest or disease problems may be rising, so plant-health teams can decide where to look.',
+    status: 'Exploring',
+    relay: { field: 'Scouting reports and photos from field agents', assist: 'Area summary and a list of rising problems', person: 'Plant-health officer decides on any response' },
+    safeguards: ['Summaries show data gaps as well as trends', 'Only the responsible authority decides on any response'],
   },
   {
     id: 'feedback-triage',
@@ -115,6 +151,7 @@ export const PRINCIPLES: ReadonlyArray<[string, string]> = [
 export const FAQS: ReadonlyArray<[string, string]> = [
   ['Is any of this available to buy today?', 'Availability and pilot results have not been confirmed for the concepts listed here. Ask us what could be scoped with your team. Esoko’s existing services, such as data collection and advisory messaging, are described on their own pages.'],
   ['What does Exploring mean?', 'A proposed use case for discussion, not a claim that a live product or pilot is available. Scope, validation, cost and timing would need to be confirmed with a partner.'],
+  ['Will the agronomic advisor replace extension officers?', 'No. It is designed to support farmers and extension agents with reviewed content, and to pass unclear or high-risk questions to an agronomist. It would only be piloted with partners who keep that human route in place.'],
   ['Would every idea work on a basic phone?', 'No. Voice, SMS and USSD could reach basic phones, subject to a pilot’s design. Photo-based tools and WhatsApp would need a compatible device, possibly used by an extension agent. Channel support would be confirmed before a pilot.'],
   ['Which languages could be covered?', 'That depends on the idea and the partner. Local-language accuracy would be tested before any field use, so we do not promise coverage in advance.'],
   ['How would data be protected?', 'Data handling would be agreed for each pilot, starting with consent and limited use. We describe these as design principles, not certified guarantees.'],
