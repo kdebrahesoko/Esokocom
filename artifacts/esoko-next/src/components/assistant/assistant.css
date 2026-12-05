@@ -196,6 +196,23 @@
 .ea-clear { margin-left: auto; color: hsl(var(--ea-fg)); text-decoration: none; }
 .ea-clear:disabled { opacity: .45; cursor: not-allowed; }
 
+/* Voice input and spoken replies */
+.ea-voice-note { margin: .375rem 0 0; font-size: 1rem; line-height: 1.5; color: hsl(var(--ea-muted-fg)); }
+.ea-note { margin: 0; font-size: 1rem; line-height: 1.5; color: hsl(var(--ea-fg)); }
+.ea-handoff {
+  padding: .75rem .875rem; border-radius: calc(var(--ea-radius) - 4px);
+  border: 1px solid hsl(var(--ea-border)); background: hsl(var(--ea-muted));
+}
+.ea-handoff p { margin: 0; font-size: 1rem; line-height: 1.5; }
+.ea-mic {
+  flex: none; display: inline-grid; place-items: center;
+  width: 44px; height: 44px; border: 1px solid hsl(var(--ea-border)); border-radius: 50%;
+  background: transparent; color: hsl(var(--ea-fg)); cursor: pointer;
+}
+.ea-mic:hover { background: hsl(var(--ea-muted)); }
+.ea-mic-on { background: hsl(var(--ea-destructive)); border-color: transparent; color: #fff; }
+.ea-mic:disabled { opacity: .45; cursor: not-allowed; }
+
 @media (prefers-reduced-motion: reduce) {
   .ea-dialog[open] { animation: none; }
   .ea-dots i { animation: none; opacity: .7; }
