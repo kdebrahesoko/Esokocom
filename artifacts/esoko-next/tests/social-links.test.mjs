@@ -23,7 +23,8 @@ test("social site config contains exactly the five approved organisation profile
 test("social destinations are declared only once in application source", async () => {
   const root = new URL("../src/", import.meta.url);
   const files = await readdir(root, { recursive: true });
-  for (const relative of files.filter(f => /\.[cm]?[jt]sx?$/.test(f) && f !== "lib/site-config.ts")) {
+  // readdir returns backslash-separated paths on Windows.
+  for (const relative of files.filter(f => /\.[cm]?[jt]sx?$/.test(f) && f.replaceAll("\\", "/") !== "lib/site-config.ts")) {
     const source = await readFile(new URL(relative, root), "utf8");
     for (const profile of SITE_SOCIAL_LINKS) assert.ok(!source.includes(profile.href), `${relative}: duplicates ${profile.name} URL`);
   }

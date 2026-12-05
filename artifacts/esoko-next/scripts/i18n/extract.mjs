@@ -10,10 +10,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
 
 const require = createRequire(import.meta.url);
 const ts = require("typescript");
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
+// fileURLToPath, not URL.pathname: on Windows pathname is "/C:/...", which resolves to "C:\C:\...".
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const SRC = path.join(ROOT, "src");
 const DESIGN_SYSTEM_SRC = path.resolve(ROOT, "../esoko-design-system/src");
 const APP = path.join(SRC, "app", "[locale]");

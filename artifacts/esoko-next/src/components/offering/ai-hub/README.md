@@ -29,6 +29,15 @@ no-face library photographs. Captions distinguish existing field tools from
 proposed AI features. Metadata uses the existing public-page helper, shared
 Esoko social image and preview noindex policy.
 
+Three illustrations in `public/site-assets/ai-hub/` were supplied by the team
+(converted to WebP, under 150 KB each). They are AI-generated: they show
+invented people, Esoko-branded clothing and concept infrastructure. Each is
+captioned as illustrative. The Insyt image prints processing-time and
+percentage figures that are **not** Esoko claims and must not be reused. These
+images include people, so they do not meet the "no-face library photograph"
+rule above. Check that policy before publishing, or swap them for approved
+library photography.
+
 Contact, demo and blog links use existing destinations. There is no live AI
 demo, new form, provider integration, model call, tracking or new dependency.
 The blog link is general: no AI category or AI-specific article feed has been

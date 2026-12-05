@@ -13,7 +13,7 @@ const css = fs.readFileSync(base + 'ai-hub.css', 'utf8');
 const route = read('src/app/[locale]/solutions/ai-hub/page.tsx');
 
 test('every concept has a unique identity and an honest Exploring status', () => {
-  assert.equal(AI_SOLUTIONS.length, 8);
+  assert.equal(AI_SOLUTIONS.length, 12);
   assert.equal(new Set(AI_SOLUTIONS.map(s => s.id)).size, AI_SOLUTIONS.length);
   const audiences = new Set(AUDIENCES.map(a => a.id));
   for (const solution of AI_SOLUTIONS) {
@@ -102,24 +102,37 @@ test('calls to action use existing internal routes, not fake demos or new submis
   assert.ok(hrefs.includes('/solutions/deployments/'));
   assert.ok(hrefs.includes('/resources/blog'));
   for (const href of hrefs) {
-    assert.ok(href === '#ideas' || href.startsWith('/'));
+    assert.ok(href.startsWith('#') || href.startsWith('/'));
     assert.doesNotMatch(href, /esoko-next/);
   }
   assert.match(page, /id="ideas"/);
   assert.match(page, /Book a demo of existing services/);
 });
 
-test('existing optimized photography is labelled as library imagery, not a working AI product', () => {
+test('photography is labelled as library imagery or illustration, never as a working AI product', () => {
   const assets = [...page.matchAll(/asset\('([^']+)'\)/g)].map(match => match[1]);
-  assert.equal(assets.length, 2);
+  assert.equal(assets.length, 5);
   for (const asset of assets) {
     assert.equal(path.extname(asset), '.webp');
     assert.ok(fs.statSync(root + 'public/site-assets/' + asset).size < 150_000);
   }
   assert.equal((page.match(/\bpriority\b/g) || []).length, 1);
-  assert.equal((page.match(/\bsizes=/g) || []).length, 2);
+  assert.equal((page.match(/\bsizes=/g) || []).length, assets.length);
   assert.match(page, /Library photo of an existing alert, not an AI feature/);
   assert.match(page, /Library photograph\. It does not show an AI tool/);
+  assert.equal((page.match(/Illustrative (image|concept), AI-generated/g) || []).length, 3);
+  assert.doesNotMatch(page, /68%|100 hrs|32 hrs/);
+});
+
+test('the agronomic advisor is an explicit Esoko concept with agronomist escalation', () => {
+  const advisor = AI_SOLUTIONS.find(s => s.id === 'agronomic-advisor');
+  assert.ok(advisor);
+  assert.equal(advisor.status, 'Exploring');
+  assert.deepEqual(advisor.audiences, ['farmers']);
+  assert.match(advisor.relay.person, /agronomist/i);
+  assert.match(advisor.safeguards.join(' '), /Pesticide/);
+  assert.ok(FAQS.some(([q, a]) => /replace extension officers/.test(q) && /^No\./.test(a)));
+  assert.match(page, /href="#agronomic-advisor"/);
 });
 
 test('responsive styles use existing tokens and preserve focus, touch and reduced-motion support', () => {

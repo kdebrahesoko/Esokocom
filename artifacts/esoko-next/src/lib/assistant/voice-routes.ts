@@ -3,8 +3,8 @@
  * Dependencies are injected so tests run without network access. Do not import
  * the provider or voice-service modules here at runtime; they are server-only.
  */
-import { checkOrigin, createGuard, InputError, json, readLimited } from "./service";
-import { MAX_AUDIO_BYTES, MAX_SPEECH_CHARS } from "./voice-config";
+import { checkOrigin, createGuard, InputError, json, readLimited } from "./service.ts";
+import { MAX_AUDIO_BYTES, MAX_SPEECH_CHARS } from "./voice-config.ts";
 import type { Transcription } from "./voice-service";
 
 const AUDIO_TYPES = new Set(["audio/webm", "audio/ogg", "audio/mp4", "audio/mpeg", "audio/wav", "audio/x-wav"]);

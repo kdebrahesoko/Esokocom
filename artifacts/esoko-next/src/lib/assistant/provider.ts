@@ -1,5 +1,6 @@
 import "server-only";
 import OpenAI from "openai";
+import { AGRONOMY_CONTACT_SOURCE_ID, routeAgronomy } from "./agronomy";
 import { KNOWLEDGE, SYSTEM_PROMPT } from "./knowledge";
 import type { Answer, ChatMessage } from "./service";
 import { LANGUAGE_RULES, type ReplyLanguage } from "./voice-config";
@@ -16,6 +17,13 @@ export function getAssistantClient(): OpenAI {
 }
 
 export async function generateAnswer(messages: ChatMessage[], signal: AbortSignal, replyLanguage?: ReplyLanguage): Promise<Answer> {
+  // Agronomy is decided before any model call. Escalations and gaps get fixed
+  // replies; approved answers are served verbatim. Only general questions reach the model.
+  const route = routeAgronomy(messages[messages.length - 1]?.content ?? "");
+  if (route.kind === "escalate" || route.kind === "unavailable") {
+    return { reply: route.reply, sourceIds: [AGRONOMY_CONTACT_SOURCE_ID] };
+  }
+  if (route.kind === "answer") return { reply: route.entry.answer, sourceIds: [route.entry.sourceId] };
   // The language rule is trusted server text; visitor messages stay untrusted.
   const languageRule = replyLanguage ? [{ role: "system" as const, content: LANGUAGE_RULES[replyLanguage] }] : [];
   const response = await getAssistantClient().chat.completions.create({

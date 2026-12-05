@@ -87,6 +87,8 @@
 .aih-band-inner img { border-radius: var(--radius); width: 100%; height: auto; }
 .aih-band-inner > div { display: grid; gap: 1rem; max-width: 38rem; }
 .aih-band-inner .aih-muted { font-size: 1rem; }
+.aih-figure { margin: 0; display: grid; gap: .75rem; align-content: start; }
+.aih-figure figcaption { color: var(--aih-muted); font-size: .95rem; line-height: 1.5; }
 
 /* Principles */
 .aih-principles { display: grid; gap: 0; }
@@ -131,6 +133,7 @@
   .aih-group { grid-template-columns: 300px 1fr; gap: 2.5rem; }
   .aih-group-head { align-self: start; position: sticky; top: 90px; }
   .aih-band-inner { grid-template-columns: 1fr 1fr; gap: 3.5rem; }
+  .aih-band-flip .aih-band-inner > div { order: -1; }
   .aih-cta { grid-template-columns: 1fr auto; align-items: end; }
 }
 @media (prefers-reduced-motion: reduce) {
