@@ -54,6 +54,34 @@ conversation-database templates or run any schema push.
 - WhatsApp opens the existing business contact separately with its standard
   greeting; no transcript is transferred and no live-agent connection is claimed.
 
+## Voice mode (website)
+
+The assistant dialog has an **Ask by voice** button and a **Read replies aloud**
+toggle. No telephone channel exists.
+
+- Speech-to-text: `POST /esoko-next/assistant/transcribe/` (multipart audio, max
+  3 MB, one minute, WebM/MP4/Ogg/WAV/MP3). Uses `whisper-1` with verbose JSON
+  to read the detected language.
+- Text-to-speech: `POST /esoko-next/assistant/speak/` (JSON `{ text }`, max 2,000
+  characters, MP3 out). Uses `tts-1`, voice `alloy`.
+- Languages: English and French get spoken and written replies. Any other
+  detected language is answered in English. Change `VOICE_LANGUAGES` in
+  `voice-config.ts` to add more, after reviewing the replies.
+- Disclosure: the dialog states the assistant is AI, and the disclosure is
+  spoken when reading aloud is switched on.
+- Human handoff: there is no live agent. A question about a person shows
+  Contact and WhatsApp options, and so does a second failed voice attempt.
+- Storage: audio is held in memory for the request and never written to disk
+  or the database. Spoken replies are held as blob URLs and revoked after
+  playback. Recordings go to the AI provider.
+- Limits: the same per-instance limiter as chat, with its own budget for each
+  route. Speech output accepts any text up to 2,000 characters, so a caller
+  within the limit could use it as text-to-speech. Tighten this before
+  broad rollout.
+- Not verified here: a real microphone in a browser, live transcription or
+  synthesis through the Replit AI integration, and whether `whisper-1` and
+  `tts-1` are enabled for the integration. The tests use injected fakes.
+
 ## Verification
 
 From the repository root, reuse the existing TypeScript test runner without

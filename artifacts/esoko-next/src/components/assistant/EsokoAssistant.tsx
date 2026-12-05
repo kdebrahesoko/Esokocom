@@ -2,10 +2,12 @@
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import type { FormEvent, KeyboardEvent } from "react";
-import { ExternalLink, MessageCircleQuestion, RotateCcw, Send, X } from "lucide-react";
+import { ExternalLink, Mic, MessageCircleQuestion, RotateCcw, Send, Square, Volume2, VolumeX, X } from "lucide-react";
 import Link from '@/i18n/Link';
 import { NEXT_BASE_PATH } from "@/lib/site-links";
 import { WHATSAPP_CHAT_URL } from "@/lib/whatsapp";
+import { AI_DISCLOSURE, HANDOFF_PATTERN, isReplyLanguage, type ReplyLanguage } from "@/lib/assistant/voice-config";
+import { createSpeechPlayer, startRecording, TRANSCRIBE_ENDPOINT, voiceInputSupported, type Recording } from "./voice-client";
 import "./assistant.css";
 
 type Role = "user" | "assistant";
@@ -61,6 +63,20 @@ export default function EsokoAssistant() {
   const [input, setInput] = useState("");
   const [pending, setPending] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [listening, setListening] = useState(false);
+  const [transcribing, setTranscribing] = useState(false);
+  const [readAloud, setReadAloud] = useState(false);
+  const [voiceSupported, setVoiceSupported] = useState(false);
+  const [handoff, setHandoff] = useState(false);
+  const [voiceNote, setVoiceNote] = useState<string | null>(null);
+  const [player] = useState(createSpeechPlayer);
+
+  const recordingRef = useRef<Recording | null>(null);
+  const transcribeAbortRef = useRef<AbortController | null>(null);
+  const readAloudRef = useRef(false);
+  const lastLanguageRef = useRef<ReplyLanguage>("en");
+  const voiceFailuresRef = useRef(0);
+  const sendRef = useRef<(text: string, replyLanguage?: ReplyLanguage) => Promise<void>>(async () => {});
 
   const dialogRef = useRef<HTMLDialogElement>(null);
   const launcherRef = useRef<HTMLButtonElement>(null);
@@ -106,14 +122,22 @@ export default function EsokoAssistant() {
     if (open) endRef.current?.scrollIntoView({ block: "end" });
   }, [entries, pending, error, open]);
 
+  useEffect(() => {
+    setVoiceSupported(voiceInputSupported());
+  }, []);
+
   const handleClose = () => {
     cancelPending(true);
+    cancelVoiceInput();
+    player.stop();
+    readAloudRef.current = false;
+    setReadAloud(false);
     dialogRef.current?.close();
     setOpen(false);
     launcherRef.current?.focus();
   };
 
-  const send = async (text: string) => {
+  const send = async (text: string, replyLanguage?: ReplyLanguage) => {
     const question = text.trim();
     if (!question || abortRef.current) return;
     if (question.length > MAX_CHARS) {
@@ -142,7 +166,7 @@ export default function EsokoAssistant() {
       const res = await fetch(ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages }),
+        body: JSON.stringify(replyLanguage ? { messages, replyLanguage } : { messages }),
         signal: controller.signal,
         credentials: "same-origin",
       });
@@ -182,6 +206,7 @@ export default function EsokoAssistant() {
       setInput((cur) => (cur.trim() ? cur : question));
       return;
     }
+    if (readAloudRef.current) speakReply(reply);
     setEntries((prev) => {
       const next = [
         ...prev,
@@ -190,6 +215,123 @@ export default function EsokoAssistant() {
       ];
       return next.slice(-MAX_VISIBLE);
     });
+  };
+
+  sendRef.current = send;
+
+  const speakReply = (text: string) => {
+    player.speak(text).catch((err: unknown) => {
+      if (err instanceof DOMException && err.name === "AbortError") return;
+      setVoiceNote("Spoken reply unavailable. The text reply is shown above.");
+    });
+  };
+
+  const cancelVoiceInput = () => {
+    recordingRef.current?.cancel();
+    recordingRef.current = null;
+    transcribeAbortRef.current?.abort();
+    transcribeAbortRef.current = null;
+    setListening(false);
+    setTranscribing(false);
+  };
+
+  // Reads only refs and setters, so the automatic stop after one minute stays current.
+  const stopListening = async () => {
+    const recording = recordingRef.current;
+    if (!recording) return;
+    recordingRef.current = null;
+    setListening(false);
+    setTranscribing(true);
+    setVoiceNote(null);
+    const controller = new AbortController();
+    transcribeAbortRef.current = controller;
+    let timedOut = false;
+    const timer = setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+    }, TIMEOUT_MS);
+
+    const voiceFailed = (message: string) => {
+      voiceFailuresRef.current += 1;
+      if (voiceFailuresRef.current >= 2) setHandoff(true);
+      setError(message);
+    };
+
+    try {
+      const { blob, filename } = await recording.stop();
+      const form = new FormData();
+      form.append("audio", blob, filename);
+      const res = await fetch(TRANSCRIBE_ENDPOINT, {
+        method: "POST",
+        body: form,
+        signal: controller.signal,
+        credentials: "same-origin",
+      });
+      const data: unknown = await res.json().catch(() => null);
+      const obj = (data && typeof data === "object" ? data : {}) as Record<string, unknown>;
+      if (!res.ok) {
+        const msg = typeof obj.error === "string" && obj.error.trim() ? obj.error.slice(0, 300) : null;
+        voiceFailed(msg ?? "I could not turn that recording into text. Try again, or type your question.");
+        return;
+      }
+      const text = typeof obj.text === "string" ? obj.text.trim() : "";
+      if (!text) {
+        voiceFailed("I could not hear a question. Try again, or type your question.");
+        return;
+      }
+      const language: ReplyLanguage = isReplyLanguage(obj.replyLanguage) ? obj.replyLanguage : "en";
+      lastLanguageRef.current = language;
+      voiceFailuresRef.current = 0;
+      if (HANDOFF_PATTERN.test(text)) setHandoff(true);
+      if (abortRef.current) {
+        setError("Wait for the current answer to finish, then ask again.");
+        return;
+      }
+      await sendRef.current(text, language);
+    } catch (err) {
+      if (controller.signal.aborted && !timedOut) return; // closed or cleared on purpose
+      voiceFailed(timedOut
+        ? "Your question took too long to process. Try again, or type it instead."
+        : "Your question could not be sent. Check your connection, or type it instead.");
+    } finally {
+      clearTimeout(timer);
+      transcribeAbortRef.current = null;
+      setTranscribing(false);
+    }
+  };
+
+  const startListening = async () => {
+    if (listening || transcribing || pending) return;
+    if (!voiceSupported) {
+      setError("Voice input is not available in this browser. Type your question instead.");
+      return;
+    }
+    setError(null);
+    setVoiceNote(null);
+    try {
+      recordingRef.current = await startRecording(() => { void stopListening(); });
+      setListening(true);
+    } catch {
+      setError("Microphone access is blocked or unavailable. You can type your question instead.");
+    }
+  };
+
+  const toggleVoice = () => {
+    if (listening) void stopListening();
+    else void startListening();
+  };
+
+  const toggleReadAloud = () => {
+    if (readAloud) {
+      readAloudRef.current = false;
+      setReadAloud(false);
+      player.stop();
+      return;
+    }
+    readAloudRef.current = true;
+    setReadAloud(true);
+    // Disclosure is spoken once when spoken replies are switched on.
+    speakReply(AI_DISCLOSURE[lastLanguageRef.current]);
   };
 
   const onSubmit = (e: FormEvent) => {
@@ -206,6 +348,11 @@ export default function EsokoAssistant() {
 
   const clearChat = () => {
     cancelPending(false);
+    cancelVoiceInput();
+    player.stop();
+    setHandoff(false);
+    setVoiceNote(null);
+    voiceFailuresRef.current = 0;
     setEntries([]);
     setError(null);
     setInput("");
@@ -263,6 +410,12 @@ export default function EsokoAssistant() {
                 important details. Your messages are sent to an AI provider. Do not share personal
                 or sensitive information.
               </p>
+              {voiceSupported && (
+                <p className="ea-voice-note">
+                  Voice: when you speak, your recording is sent to an AI provider to be turned into text.
+                  Esoko does not keep recordings. Spoken replies use an AI voice.
+                </p>
+              )}
             </div>
             <button type="button" className="ea-icon-btn" onClick={handleClose} aria-label="Close assistant">
               <X size={20} aria-hidden="true" />
@@ -326,7 +479,14 @@ export default function EsokoAssistant() {
             )}
 
             <div role="status" className="ea-status">
-              {pending ? (
+              {listening ? (
+                <span className="ea-thinking">
+                  <span className="ea-dots" aria-hidden="true"><i /><i /><i /></span>
+                  Listening. Press Stop when you finish (one minute at most).
+                </span>
+              ) : transcribing ? (
+                <span className="ea-thinking">Turning your voice into text…</span>
+              ) : pending ? (
                 <span className="ea-thinking">
                   <span className="ea-dots" aria-hidden="true"><i /><i /><i /></span>
                   Finding an answer…
@@ -338,6 +498,17 @@ export default function EsokoAssistant() {
               <div className="ea-error" role="alert">
                 <p>{error}</p>
                 <p className="ea-error-hint">Your question is still in the box below.</p>
+              </div>
+            )}
+
+            {voiceNote && <p className="ea-note">{voiceNote}</p>}
+
+            {handoff && (
+              <div className="ea-handoff" role="note">
+                <p>
+                  The assistant cannot connect you to a person. For a person from the Esoko team,
+                  use Contact us or open WhatsApp below.
+                </p>
               </div>
             )}
             <div ref={endRef} />
@@ -362,6 +533,18 @@ export default function EsokoAssistant() {
                 Enter to send, Shift+Enter for a new line.
                 {remaining < 200 && <> {remaining} characters left.</>}
               </p>
+              {voiceSupported && (
+                <button
+                  type="button"
+                  className={`ea-mic${listening ? " ea-mic-on" : ""}`}
+                  aria-pressed={listening}
+                  aria-label={listening ? "Stop recording and send" : "Ask by voice"}
+                  onClick={toggleVoice}
+                  disabled={!!pending || transcribing}
+                >
+                  {listening ? <Square size={16} aria-hidden="true" /> : <Mic size={18} aria-hidden="true" />}
+                </button>
+              )}
               <button type="submit" className="ea-send" disabled={!input.trim() || !!pending}>
                 <Send size={16} aria-hidden="true" />
                 Send
@@ -376,6 +559,15 @@ export default function EsokoAssistant() {
               <ExternalLink size={16} aria-hidden="true" />
               <span className="ea-sr"> (opens in a new tab)</span>
             </a>
+            <button
+              type="button"
+              className="ea-foot-link"
+              aria-pressed={readAloud}
+              onClick={toggleReadAloud}
+            >
+              {readAloud ? <VolumeX size={16} aria-hidden="true" /> : <Volume2 size={16} aria-hidden="true" />}
+              Read replies aloud
+            </button>
             <button
               type="button"
               className="ea-foot-link ea-clear"

@@ -1,14 +1,15 @@
 import { createHash, randomBytes } from "node:crypto";
 import { resolveSources } from "./knowledge";
+import { isReplyLanguage, type ReplyLanguage } from "./voice-config";
 
 export type ChatMessage = { role: "user" | "assistant"; content: string };
 export type Answer = { reply: string; sourceIds: string[] };
-type Generate = (messages: ChatMessage[], signal: AbortSignal) => Promise<Answer>;
+type Generate = (messages: ChatMessage[], signal: AbortSignal, replyLanguage?: ReplyLanguage) => Promise<Answer>;
 const MAX_BYTES = 24_000;
 const WINDOW = 10 * 60 * 1000;
 const UNAVAILABLE = "The assistant is unavailable right now. Please use Contact or WhatsApp to reach Esoko.";
 
-class InputError extends Error {
+export class InputError extends Error {
   constructor(public status: number, message: string) { super(message); }
 }
 
@@ -58,10 +59,11 @@ export function validateMessages(body: unknown): ChatMessage[] {
   });
 }
 
-async function readBody(request: Request, signal: AbortSignal): Promise<unknown> {
+/** Streams a request body and stops at `maxBytes`, whatever Content-Length claims. */
+export async function readLimited(request: Request, signal: AbortSignal, maxBytes: number, tooLarge: string): Promise<Uint8Array> {
   const length = request.headers.get("content-length");
-  if (length && (!/^\d+$/.test(length) || Number(length) > MAX_BYTES)) {
-    throw new InputError(413, "Your message is too large. Start a new conversation.");
+  if (length && (!/^\d+$/.test(length) || Number(length) > maxBytes)) {
+    throw new InputError(413, tooLarge);
   }
   if (!request.body) throw new InputError(400, "Send a message.");
   const reader = request.body.getReader();
@@ -75,9 +77,9 @@ async function readBody(request: Request, signal: AbortSignal): Promise<unknown>
       const { value, done } = await reader.read();
       if (done) break;
       size += value.byteLength;
-      if (size > MAX_BYTES) {
+      if (size > maxBytes) {
         await reader.cancel();
-        throw new InputError(413, "Your message is too large. Start a new conversation.");
+        throw new InputError(413, tooLarge);
       }
       chunks.push(value);
     }
@@ -85,11 +87,36 @@ async function readBody(request: Request, signal: AbortSignal): Promise<unknown>
     signal.removeEventListener("abort", cancel);
     reader.releaseLock();
   }
-  try { return JSON.parse(Buffer.concat(chunks).toString("utf8")); }
+  return Buffer.concat(chunks);
+}
+
+async function readBody(request: Request, signal: AbortSignal): Promise<unknown> {
+  const bytes = await readLimited(request, signal, MAX_BYTES, "Your message is too large. Start a new conversation.");
+  try { return JSON.parse(Buffer.from(bytes).toString("utf8")); }
   catch { throw new InputError(400, "Send valid JSON text."); }
 }
 
-function json(body: unknown, status = 200, extra: Record<string, string> = {}) {
+/** Optional voice reply language; any other value fails closed. */
+export function parseChatBody(body: unknown): { messages: ChatMessage[]; replyLanguage?: ReplyLanguage } {
+  if (!body || typeof body !== "object" || Array.isArray(body) ||
+      Object.keys(body).some(key => key !== "messages" && key !== "replyLanguage")) {
+    throw new InputError(400, "Send a valid message.");
+  }
+  const { replyLanguage } = body as { replyLanguage?: unknown };
+  if (replyLanguage !== undefined && !isReplyLanguage(replyLanguage)) {
+    throw new InputError(400, "Choose English or French for voice replies.");
+  }
+  return { messages: validateMessages({ messages: (body as { messages?: unknown }).messages }), replyLanguage };
+}
+
+/** True only for same-origin or explicitly configured browser origins. */
+export function checkOrigin(request: Request, allowedOrigins: string[] = []): boolean {
+  const origin = request.headers.get("origin");
+  const allowed = new Set([new URL(request.url).origin, ...allowedOrigins]);
+  return !!origin && allowed.has(origin) && request.headers.get("sec-fetch-site") !== "cross-site";
+}
+
+export function json(body: unknown, status = 200, extra: Record<string, string> = {}) {
   return Response.json(body, { status, headers: {
     "Cache-Control": "no-store, max-age=0",
     "X-Content-Type-Options": "nosniff",
@@ -109,9 +136,7 @@ export function createChatHandler(options: {
   const guard = options.guard || createGuard();
   return async (request: Request) => {
     if (request.method !== "POST") return json({ error: "Use POST." }, 405, { Allow: "POST" });
-    const origin = request.headers.get("origin");
-    const allowed = new Set([new URL(request.url).origin, ...(options.allowedOrigins || [])]);
-    if (!origin || !allowed.has(origin) || request.headers.get("sec-fetch-site") === "cross-site") {
+    if (!checkOrigin(request, options.allowedOrigins)) {
       return json({ error: "Open the assistant on the Esoko website." }, 403);
     }
     if (request.headers.get("content-type")?.split(";")[0].trim().toLowerCase() !== "application/json") {
@@ -128,9 +153,9 @@ export function createChatHandler(options: {
       });
       const work = async () => {
         signal.throwIfAborted();
-        const messages = validateMessages(await readBody(request, signal));
+        const { messages, replyLanguage } = parseChatBody(await readBody(request, signal));
         signal.throwIfAborted();
-        const answer = await options.generate(messages, signal);
+        const answer = await options.generate(messages, signal, replyLanguage);
         if (!answer || typeof answer.reply !== "string" || !answer.reply.trim() ||
             answer.reply.length > 6000) throw new Error("Invalid assistant answer");
         return json({ reply: answer.reply.trim(), sources: resolveSources(answer.sourceIds) });
