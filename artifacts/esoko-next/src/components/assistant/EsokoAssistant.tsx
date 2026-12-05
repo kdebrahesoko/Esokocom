@@ -76,6 +76,10 @@ export default function EsokoAssistant() {
   const readAloudRef = useRef(false);
   const lastLanguageRef = useRef<ReplyLanguage>("en");
   const voiceFailuresRef = useRef(0);
+  // Bumped whenever voice input is cancelled, so a microphone request that
+  // finishes after the dialog closed is released instead of left recording.
+  const voiceSessionRef = useRef(0);
+  const startingRef = useRef(false);
   const sendRef = useRef<(text: string, replyLanguage?: ReplyLanguage) => Promise<void>>(async () => {});
 
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -227,6 +231,7 @@ export default function EsokoAssistant() {
   };
 
   const cancelVoiceInput = () => {
+    voiceSessionRef.current += 1;
     recordingRef.current?.cancel();
     recordingRef.current = null;
     transcribeAbortRef.current?.abort();
@@ -301,18 +306,31 @@ export default function EsokoAssistant() {
   };
 
   const startListening = async () => {
-    if (listening || transcribing || pending) return;
+    // startingRef is synchronous, so a second click before the first start
+    // resolves cannot open a second microphone stream.
+    if (startingRef.current || listening || transcribing || pending) return;
     if (!voiceSupported) {
       setError("Voice input is not available in this browser. Type your question instead.");
       return;
     }
     setError(null);
     setVoiceNote(null);
+    startingRef.current = true;
+    const session = voiceSessionRef.current;
     try {
-      recordingRef.current = await startRecording(() => { void stopListening(); });
+      const recording = await startRecording(() => { void stopListening(); });
+      if (session !== voiceSessionRef.current) {
+        recording.cancel(); // dialog closed or chat cleared while the permission prompt was open
+        return;
+      }
+      recordingRef.current = recording;
       setListening(true);
     } catch {
-      setError("Microphone access is blocked or unavailable. You can type your question instead.");
+      if (session === voiceSessionRef.current) {
+        setError("Microphone access is blocked or unavailable. You can type your question instead.");
+      }
+    } finally {
+      startingRef.current = false;
     }
   };
 

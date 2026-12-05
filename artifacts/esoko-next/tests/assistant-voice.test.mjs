@@ -82,6 +82,7 @@ test("handoff requests are recognised in English and French, but ordinary questi
   assert.match("Can I speak to someone real?", HANDOFF_PATTERN);
   assert.match("je veux parler à un humain", HANDOFF_PATTERN);
   assert.doesNotMatch("What is Data Collection as a Service?", HANDOFF_PATTERN);
+  assert.doesNotMatch("Do you have a travel agent or estate agent partner?", HANDOFF_PATTERN);
   assert.doesNotMatch("Quels sont vos services de collecte de données ?", HANDOFF_PATTERN);
 });
 
@@ -292,6 +293,13 @@ test("voice controls expose their state to assistive technology", () => {
   assert.match(component, /Ask by voice/);
   assert.match(component, /Read replies aloud/);
   assert.match(component, /role="note"/);
+});
+
+test("microphone start is guarded against double clicks and late permission prompts", () => {
+  const component = read("components/assistant/EsokoAssistant.tsx");
+  assert.match(component, /startingRef\.current/);
+  assert.match(component, /voiceSessionRef\.current \+= 1/);
+  assert.match(component, /if \(session !== voiceSessionRef\.current\) \{\s*recording\.cancel\(\)/);
 });
 
 test("voice and speech routes stay outside the database and never read the delivery key", () => {

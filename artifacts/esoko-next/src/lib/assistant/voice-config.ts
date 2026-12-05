@@ -36,7 +36,7 @@ export const AI_DISCLOSURE: Record<ReplyLanguage, string> = {
 
 /** Requests that should show the human handoff options (English and French). */
 export const HANDOFF_PATTERN =
-  /\b(human|real person|a person|someone real|talk to (a |someone|somebody)|speak to (a |someone|somebody)|representative|agent|humain|vraie personne|quelqu'un de réel|parler à (un|une|quelqu'un)|un conseiller|conseiller)\b/i;
+  /\b(human|real person|a person|someone real|talk to (a |someone|somebody)|speak to (a |someone|somebody)|representative|humain|vraie personne|quelqu'un de réel|parler à (un|une|quelqu'un)|un conseiller|conseiller)\b/i;
 
 export const MAX_RECORDING_MS = 60_000;
 export const MAX_AUDIO_BYTES = 3 * 1024 * 1024;
