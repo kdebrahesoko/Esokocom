@@ -26,8 +26,7 @@
 
 .photo-hero-opening .esoko-carousel-shade {
   background:
-    linear-gradient(90deg, hsl(var(--background) / .72) 0%, hsl(var(--background) / .6) 34%, hsl(var(--background) / .38) 50%, hsl(var(--background) / .12) 70%, transparent 100%),
-    linear-gradient(0deg, hsl(var(--background) / .02), hsl(var(--background) / .02));
+    linear-gradient(90deg, hsl(var(--background) / .58) 0%, hsl(var(--background) / .46) 26%, hsl(var(--background) / .28) 43%, hsl(var(--background) / .06) 64%, transparent 78%);
 }
 
 .photo-hero-opening .esoko-carousel-inner {
@@ -257,8 +256,7 @@
 
   .photo-hero-opening .esoko-carousel-shade {
     background:
-      linear-gradient(0deg, hsl(var(--background) / .86) 0%, hsl(var(--background) / .7) 38%, hsl(var(--background) / .44) 66%, hsl(var(--background) / .12) 88%, hsl(var(--background) / .02) 100%),
-      linear-gradient(90deg, hsl(var(--background) / .03), transparent 78%);
+      linear-gradient(0deg, hsl(var(--background) / .72) 0%, hsl(var(--background) / .56) 38%, hsl(var(--background) / .32) 66%, hsl(var(--background) / .06) 88%, transparent 100%);
   }
 
   .photo-hero-opening .esoko-carousel-image-2 { object-position: 50% 32%; }
@@ -351,8 +349,7 @@
   .photo-hero-opening .esoko-carousel-copy { min-height: 32rem; }
   .photo-hero-opening .esoko-carousel-shade {
     background:
-      linear-gradient(0deg, hsl(var(--background) / .86) 0%, hsl(var(--background) / .7) 38%, hsl(var(--background) / .4) 80%, hsl(var(--background) / .06) 100%),
-      linear-gradient(90deg, hsl(var(--background) / .03), transparent 78%);
+      linear-gradient(0deg, hsl(var(--background) / .72) 0%, hsl(var(--background) / .56) 38%, hsl(var(--background) / .28) 80%, hsl(var(--background) / .02) 100%);
   }
 }
 @media (prefers-reduced-motion: reduce) { .photo-hero-opening .esoko-carousel-slide { transition: none; } }

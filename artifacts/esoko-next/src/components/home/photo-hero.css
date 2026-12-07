@@ -27,8 +27,7 @@
 }
 .photo-hero-opening .photo-hero-shade {
   background:
-    linear-gradient(90deg, hsl(var(--background) / .72) 0%, hsl(var(--background) / .6) 34%, hsl(var(--background) / .38) 50%, hsl(var(--background) / .12) 70%, transparent 100%),
-    linear-gradient(0deg, hsl(var(--background) / .02), hsl(var(--background) / .02));
+    linear-gradient(90deg, hsl(var(--background) / .58) 0%, hsl(var(--background) / .46) 26%, hsl(var(--background) / .28) 43%, hsl(var(--background) / .06) 64%, transparent 78%);
 }
 .photo-hero-opening .photo-hero-inner {
   position: relative;
@@ -129,8 +128,7 @@
   }
   .photo-hero-opening .photo-hero-shade {
     background:
-      linear-gradient(0deg, hsl(var(--background) / .86) 0%, hsl(var(--background) / .7) 44%, hsl(var(--background) / .44) 72%, hsl(var(--background) / .06) 100%),
-      linear-gradient(90deg, hsl(var(--background) / .03), hsl(var(--background) / .02));
+      linear-gradient(0deg, hsl(var(--background) / .72) 0%, hsl(var(--background) / .56) 44%, hsl(var(--background) / .32) 72%, hsl(var(--background) / .02) 100%);
   }
   .photo-hero-opening .photo-hero-inner {
     width: calc(100% - 2.5rem);
