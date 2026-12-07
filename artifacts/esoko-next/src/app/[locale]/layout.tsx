@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Omit<Props, "children">): Pro
     title: translate(locale, "Esoko | Connecting Farmers to Opportunity"),
     description: translate(locale, "Digital tools for field data, farmer advisory, market access and resilient agriculture across Africa."),
     robots: { index: false, follow: false },
-    icons: { icon: "/esoko-next/favicon.svg" },
+    icons: { icon: [{ url: "/esoko-next/favicon.png", type: "image/png", sizes: "64x64" }] },
   };
 }
 
