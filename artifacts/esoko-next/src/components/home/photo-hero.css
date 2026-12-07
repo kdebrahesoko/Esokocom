@@ -8,8 +8,8 @@
   min-height: 56rem;
   padding: calc(5.25rem + 5.25rem) 0 clamp(2rem, 4vh, 3rem);
   overflow: hidden;
-  background: hsl(var(--foreground));
-  color: hsl(var(--background));
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
   text-align: left;
 }
 .photo-hero-opening .photo-hero-image,
@@ -27,8 +27,8 @@
 }
 .photo-hero-opening .photo-hero-shade {
   background:
-    linear-gradient(0deg, hsl(var(--foreground) / .92) 0%, hsl(var(--foreground) / .84) 31%, hsl(var(--foreground) / .35) 62%, hsl(var(--foreground) / .12) 100%),
-    linear-gradient(90deg, hsl(var(--foreground) / .70) 0%, hsl(var(--foreground) / .42) 42%, hsl(var(--foreground) / .08) 78%);
+    linear-gradient(90deg, hsl(var(--background) / .97) 0%, hsl(var(--background) / .93) 34%, hsl(var(--background) / .78) 50%, hsl(var(--background) / .34) 70%, hsl(var(--background) / .12) 100%),
+    linear-gradient(0deg, hsl(var(--background) / .2), hsl(var(--background) / .2));
 }
 .photo-hero-opening .photo-hero-inner {
   position: relative;
@@ -47,7 +47,7 @@
 }
 .photo-hero-opening .photo-hero .qsr-kicker {
   margin-bottom: 1.25rem;
-  color: hsl(var(--background));
+  color: hsl(var(--foreground));
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.5;
@@ -55,7 +55,7 @@
 }
 .photo-hero-opening .photo-hero h1 {
   max-width: 15ch;
-  color: hsl(var(--background));
+  color: hsl(var(--foreground));
   font-size: clamp(2.75rem, 3.9vw, 3.5rem);
   line-height: 1.055;
   letter-spacing: -.05em;
@@ -64,7 +64,7 @@
 .photo-hero-opening .qsr-hero-copy {
   max-width: 43rem;
   margin-top: 1.25rem;
-  color: hsl(var(--background));
+  color: hsl(var(--foreground));
   font-size: clamp(1rem, 1.25vw, 1.125rem);
   line-height: 1.62;
   text-shadow: 0 1px 12px hsl(var(--foreground) / .2);
@@ -91,7 +91,7 @@
   display: inline-flex;
   align-items: center;
   padding-inline: .25rem;
-  color: hsl(var(--background));
+  color: hsl(var(--foreground));
   font-size: 1rem;
   font-weight: 600;
   text-decoration: underline;
@@ -99,7 +99,7 @@
   text-underline-offset: .3rem;
 }
 .photo-hero-opening .photo-hero :focus-visible {
-  outline-color: hsl(var(--background));
+  outline-color: hsl(var(--primary));
 }
 @keyframes photo-hero-arrive {
   from { opacity: 0; transform: translateY(12px); }
@@ -129,8 +129,8 @@
   }
   .photo-hero-opening .photo-hero-shade {
     background:
-      linear-gradient(0deg, hsl(var(--foreground) / .96) 0%, hsl(var(--foreground) / .91) 44%, hsl(var(--foreground) / .24) 72%, hsl(var(--foreground) / .10) 100%),
-      linear-gradient(90deg, hsl(var(--foreground) / .14), hsl(var(--foreground) / .06));
+      linear-gradient(0deg, hsl(var(--background) / .97) 0%, hsl(var(--background) / .94) 44%, hsl(var(--background) / .72) 72%, hsl(var(--background) / .2) 100%),
+      linear-gradient(90deg, hsl(var(--background) / .16), hsl(var(--background) / .08));
   }
   .photo-hero-opening .photo-hero-inner {
     width: calc(100% - 2.5rem);

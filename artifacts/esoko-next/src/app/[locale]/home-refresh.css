@@ -42,7 +42,7 @@
   line-height: 1.06;
   letter-spacing: -.055em;
 }
-.esoko-home.home-refined .photo-hero-opening .photo-hero .qsr-primary-action { background: hsl(var(--brand)); color: #000; }
+.esoko-home.home-refined .photo-hero-opening .photo-hero .qsr-primary-action { background: var(--hero-brand-accessible); color: hsl(var(--background)); }
 /* Full-colour, optically larger logos. Motion is limited to this partner strip. */
 .home-refined [data-testid="trusted-partners"] { padding: clamp(3.8rem, 7vw, 6rem) 0 4.15rem; }
 .home-refined [data-testid="trusted-partners"] > div[aria-hidden] { display: none; }

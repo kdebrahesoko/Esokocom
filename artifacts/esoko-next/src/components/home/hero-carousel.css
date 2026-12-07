@@ -26,8 +26,8 @@
 
 .photo-hero-opening .esoko-carousel-shade {
   background:
-    linear-gradient(90deg, hsl(var(--foreground) / .9) 0%, hsl(var(--foreground) / .82) 44%, hsl(var(--foreground) / .68) 58%, hsl(var(--foreground) / .04) 86%),
-    linear-gradient(0deg, hsl(var(--foreground) / .36) 0%, transparent 45%);
+    linear-gradient(90deg, hsl(var(--background) / .97) 0%, hsl(var(--background) / .93) 34%, hsl(var(--background) / .78) 50%, hsl(var(--background) / .34) 70%, hsl(var(--background) / .12) 100%),
+    linear-gradient(0deg, hsl(var(--background) / .2), hsl(var(--background) / .2));
 }
 
 .photo-hero-opening .esoko-carousel-inner {
@@ -54,7 +54,7 @@
   align-items: center;
   gap: .8rem;
   margin: 0 0 1.1rem;
-  color: hsl(var(--background));
+  color: hsl(var(--foreground));
   font-size: 1rem;
   line-height: 1.5;
   font-weight: 600;
@@ -72,7 +72,7 @@
 .photo-hero-opening .photo-hero h1,
 .photo-hero-opening .photo-hero h2 {
   max-width: 17ch;
-  color: hsl(var(--background));
+  color: hsl(var(--foreground));
   font-size: clamp(2.25rem, 4vw, 3.5rem);
   font-weight: 700;
   line-height: 1.1;
@@ -83,10 +83,10 @@
 .photo-hero-opening .qsr-hero-copy {
   max-width: 43rem;
   margin-top: 1.25rem;
-  color: hsl(var(--background) / .96);
+  color: hsl(var(--foreground));
   font-size: 1.125rem;
   line-height: 1.6;
-  text-shadow: 0 1px 12px hsl(var(--foreground) / .24);
+  text-shadow: none;
 }
 
 .photo-hero-opening .esoko-carousel-highlights {
@@ -114,10 +114,10 @@
 }
 
 .photo-hero-opening .esoko-carousel-highlights p {
-  color: hsl(var(--background) / .96);
+  color: hsl(var(--foreground));
   font-size: 1.125rem;
   line-height: 1.55;
-  text-shadow: 0 1px 12px hsl(var(--foreground) / .24);
+  text-shadow: none;
 }
 
 .photo-hero-opening .esoko-carousel-highlights strong { font-weight: 700; }
@@ -145,7 +145,7 @@
   display: inline-flex;
   align-items: center;
   padding: .5rem .25rem;
-  color: hsl(var(--background));
+  color: hsl(var(--foreground));
   font-size: 1rem;
   font-weight: 600;
   text-decoration: underline;
@@ -170,16 +170,16 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid hsl(var(--background) / .72);
+  border: 1px solid hsl(var(--foreground) / .24);
   border-radius: 50%;
-  background: hsl(var(--foreground) / .72);
-  color: hsl(var(--background));
+  background: hsl(var(--background) / .88);
+  color: hsl(var(--foreground));
   cursor: pointer;
   transition: background-color 160ms ease, opacity 160ms ease;
 }
 
 .photo-hero-opening :is(.esoko-carousel-step, .esoko-carousel-dot, .esoko-carousel-toggle):hover {
-  background: hsl(var(--foreground) / .82);
+  background: hsl(var(--background));
 }
 
 .photo-hero-opening .esoko-carousel-step:disabled,
@@ -199,7 +199,7 @@
   width: .5rem;
   height: .5rem;
   border-radius: 50%;
-  background: hsl(var(--background) / .68);
+  background: hsl(var(--foreground) / .42);
   transition: transform 160ms ease, background-color 160ms ease;
 }
 .photo-hero-opening .esoko-carousel-dot.is-active span {
@@ -231,7 +231,7 @@
 }
 
 .photo-hero-opening :is(.esoko-carousel-step, .esoko-carousel-dot, .esoko-carousel-toggle):focus-visible {
-  outline: 3px solid hsl(var(--background));
+  outline: 3px solid hsl(var(--primary));
   outline-offset: 3px;
 }
 
@@ -257,8 +257,8 @@
 
   .photo-hero-opening .esoko-carousel-shade {
     background:
-      linear-gradient(0deg, hsl(var(--foreground) / .96) 0%, hsl(var(--foreground) / .91) 38%, hsl(var(--foreground) / .80) 70%, hsl(var(--foreground) / .12) 92%),
-      linear-gradient(90deg, hsl(var(--foreground) / .22), transparent 78%);
+      linear-gradient(0deg, hsl(var(--background) / .97) 0%, hsl(var(--background) / .94) 38%, hsl(var(--background) / .82) 66%, hsl(var(--background) / .38) 88%, hsl(var(--background) / .12) 100%),
+      linear-gradient(90deg, hsl(var(--background) / .2), transparent 78%);
   }
 
   .photo-hero-opening .esoko-carousel-image-2 { object-position: 50% 32%; }
@@ -342,7 +342,7 @@
 .photo-hero-opening .esoko-carousel-slide.is-active { opacity: 1; pointer-events: auto; }
 .photo-hero-opening .esoko-carousel-copy { height: 100%; animation: none; }
 .photo-hero-opening .esoko-carousel-copy :is(h1,h2) { font-family: var(--app-font-heading); }
-.photo-hero-opening .hero-status { position: absolute; left: 1rem; bottom: .25rem; font-size: 1rem; color: hsl(var(--background)); background: hsl(var(--foreground)); }
+.photo-hero-opening .hero-status { position: absolute; left: 1rem; bottom: .25rem; font-size: 1rem; color: hsl(var(--foreground)); background: hsl(var(--background)); }
 .photo-hero-opening .hero-status:empty { display: none; }
 @media (max-width: 767px) { .photo-hero-opening .esoko-carousel-message { height: 38rem; } }
 @media (max-width: 767px) and (max-height: 900px) {
@@ -351,8 +351,8 @@
   .photo-hero-opening .esoko-carousel-copy { min-height: 32rem; }
   .photo-hero-opening .esoko-carousel-shade {
     background:
-      linear-gradient(0deg, hsl(var(--foreground) / .96) 0%, hsl(var(--foreground) / .91) 38%, hsl(var(--foreground) / .80) 85%, hsl(var(--foreground) / .12) 100%),
-      linear-gradient(90deg, hsl(var(--foreground) / .22), transparent 78%);
+      linear-gradient(0deg, hsl(var(--background) / .97) 0%, hsl(var(--background) / .94) 38%, hsl(var(--background) / .82) 80%, hsl(var(--background) / .18) 100%),
+      linear-gradient(90deg, hsl(var(--background) / .2), transparent 78%);
   }
 }
 @media (prefers-reduced-motion: reduce) { .photo-hero-opening .esoko-carousel-slide { transition: none; } }
