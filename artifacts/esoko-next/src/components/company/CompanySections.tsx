@@ -16,16 +16,10 @@ export function MissionSection() {
   return (
     <section id="mission" className="scroll-mt-24 relative overflow-hidden bg-primary py-20 text-primary-foreground md:py-24">
       <div className="relative z-10 container mx-auto px-4 md:px-6">
-        <Reveal hidden={UP} visible={SHOWN_Y} className="text-center mb-16">
-          <span className="mb-4 inline-block rounded-full border border-white/40 px-5 py-2 text-sm font-semibold text-white">
-            Our Mission
-          </span>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-white mb-6">
-            Empowering Farmers.<br />Restoring Earth.
+        <Reveal hidden={UP} visible={SHOWN_Y} className="mx-auto mb-16 max-w-5xl text-center">
+          <h2 className="font-heading text-3xl font-bold leading-tight text-white sm:text-4xl md:text-5xl lg:text-6xl">
+            Our mission is to drive economic empowerment for Africa’s rural folks through digital and financial inclusion.
           </h2>
-          <p className="mx-auto max-w-2xl text-lg leading-relaxed text-white">
-            Connecting last-mile communities with services through digital innovations — empowering farmers, governments, and enterprises across Africa.
-          </p>
         </Reveal>
 
         <div className="relative grid grid-cols-1 gap-0 divide-y divide-white/30 md:grid-cols-2 md:divide-x md:divide-y-0 lg:grid-cols-4">

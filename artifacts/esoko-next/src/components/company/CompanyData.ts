@@ -57,7 +57,7 @@ export const TEAM = [
     portraitPosition: 'center 10%',
     role: 'Chief Operating Officer — COO', 
     grad: 'from-purple-500 to-purple-700',
-    linkedinUrl: 'https://www.linkedin.com/in/solomon-mensah' 
+    linkedinUrl: 'https://www.linkedin.com/in/solomon-mensah-95072896/'
   },
   { 
     initials: 'PA', 

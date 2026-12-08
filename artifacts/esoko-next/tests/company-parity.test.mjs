@@ -49,6 +49,7 @@ test("Company data preserves all source facts, names, roles, biographies, links 
     if (member.initials === "SM") {
       member.portrait = "/leadership/solomon-tematey-mensah-portrait.webp";
       member.portraitPosition = "center 10%";
+      member.linkedinUrl = "https://www.linkedin.com/in/solomon-mensah-95072896/";
     }
   }
   assert.ok(next.TEAM.every(member => !/^Mr\.?\s/.test(member.name)));
@@ -89,18 +90,27 @@ test("Company's visible static JSX wording survives server/client extraction unc
     ...await Promise.all(targets.map(name => fs.readFile(new URL(name, migrated), "utf8"))),
     await fs.readFile(new URL("../src/app/[locale]/company/page.tsx", import.meta.url), "utf8"),
   ].flatMap(jsxText);
-  // The separately approved gallery redesign is covered by the explicit tests
-  // below. Every other Company section still has strict original-copy parity.
+  // The separately approved gallery redesign and the approved mission copy
+  // update are covered by explicit checks. Other sections retain strict parity.
   const removedIllustrativeHeroLabels = new Set([
     "Accra, Ghana", "Field conditions", "Illustrative service view", "Price Alert",
     "Advisory prepared", "Delivery channel selected", "Field operations",
     "Illustrative mapping view", "Programme insights",
   ]);
+  const replacedMissionCopy = new Set([
+    "Our Mission",
+    "Empowering Farmers.",
+    "Restoring Earth.",
+    "Connecting last-mile communities with services through digital innovations — empowering farmers, governments, and enterprises across Africa.",
+  ]);
   for (const name of ["CompanyPage.tsx", "CompanySections.tsx", "TeamSection.tsx", "StoryVideoSection.tsx"]) {
     const texts = jsxText(await fs.readFile(new URL(name, original), "utf8"))
-      .filter(text => !(name === "CompanyPage.tsx" && removedIllustrativeHeroLabels.has(text)));
+      .filter(text => !(name === "CompanyPage.tsx" && removedIllustrativeHeroLabels.has(text)))
+      .filter(text => !replacedMissionCopy.has(text));
     for (const text of texts) assert.ok(all.includes(text), `${name}: missing/changed text "${text}"`);
   }
+  assert.ok(all.includes("Driving economic empowerment for rural Africa."));
+  assert.ok(all.includes("Our mission is to drive economic empowerment for Africa’s rural folks through digital and financial inclusion."));
 });
 
 test("Company hero has no illustrative dashboard overlays or perpetual widget animation", async () => {

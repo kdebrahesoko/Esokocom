@@ -45,10 +45,7 @@ export function CompanyPage() {
             </Reveal>
             <Reveal as="h1" hidden={{ opacity: 0, y: 32 }} visible={{ opacity: 1, y: 0 }} delay={0.1} duration={0.7}
               className="mb-6 max-w-2xl font-heading text-4xl font-bold leading-[1.08] text-white sm:text-5xl md:text-6xl lg:max-w-xl xl:max-w-3xl xl:text-7xl">
-              Empowering Farmers.<br />
-              <span>
-                Restoring Earth.
-              </span>
+              Driving economic empowerment for rural Africa.
             </Reveal>
             <Reveal as="p" hidden={{ opacity: 0, y: 20 }} visible={{ opacity: 1, y: 0 }} delay={0.25}
               className="mb-10 max-w-2xl text-lg leading-relaxed text-white lg:max-w-xl xl:max-w-2xl">

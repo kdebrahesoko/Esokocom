@@ -4,7 +4,7 @@
 
 - English page: `/esoko-next/`
 - Hausa page: `(not routed until translated) /esoko-next/ha/`
-- Strings: 196 (0 with a Hausa text)
+- Strings: 266 (0 with a Hausa text)
 
 How to review: read each row in context on the page. Write corrections in the last column, or edit the
 Hausa text directly in `src/i18n/messages/ha.json` (the English text is the key; leave it unchanged).
@@ -12,24 +12,24 @@ Hausa text directly in `src/i18n/messages/ha.json` (the English text is the key;
 
 | # | English | Hausa | Reviewer notes |
 | --- | --- | --- | --- |
-| 1 | Esoko \| Digital Tools for African Agriculture |  | |
-| 2 | Esoko connects farmers to opportunity with field data collection, farmer messaging in local languages, marketplace access and climate intelligence across Africa. |  | |
-| 3 | Message received |  | |
-| 4 | Send another message |  | |
-| 5 | Send us a message |  | |
-| 6 | Name |  | |
-| 7 | Your name |  | |
-| 8 | Email |  | |
-| 9 | Subject |  | |
-| 10 | How can we help? |  | |
-| 11 | Message |  | |
-| 12 | Tell us about your project, team size, or any questions you have… |  | |
-| 13 | Send Message |  | |
-| 14 | Sending… |  | |
-| 15 | (required) |  | |
-| 16 | Your entries have been kept. |  | |
-| 17 | Reference number |  | |
-| 18 | This form needs JavaScript to send. Please enable JavaScript, or email info@esoko.com. |  | |
+| 1 | (required) |  | |
+| 2 | Your entries have been kept. |  | |
+| 3 | Reference number |  | |
+| 4 | This form needs JavaScript to send. Please enable JavaScript, or email info@esoko.com. |  | |
+| 5 | Esoko \| Digital Tools for African Agriculture |  | |
+| 6 | Esoko connects farmers to opportunity with field data collection, farmer messaging in local languages, marketplace access and climate intelligence across Africa. |  | |
+| 7 | Message received |  | |
+| 8 | Send another message |  | |
+| 9 | Send us a message |  | |
+| 10 | Name |  | |
+| 11 | Your name |  | |
+| 12 | Email |  | |
+| 13 | Subject |  | |
+| 14 | How can we help? |  | |
+| 15 | Message |  | |
+| 16 | Tell us about your project, team size, or any questions you have… |  | |
+| 17 | Send Message |  | |
+| 18 | Sending… |  | |
 | 19 | We could not reach the server. Check your connection and try again. |  | |
 | 20 | Dismiss Book a Demo shortcut |  | |
 | 21 | Sustainability, quality and efficiency |  | |
@@ -173,38 +173,108 @@ Hausa text directly in `src/i18n/messages/ha.json` (the English text is the key;
 | 159 | Connecting in person. |  | |
 | 160 | A group posing on the steps outside a building bearing the Esoko name. |  | |
 | 161 | The people behind the work. |  | |
-| 162 | Please check the highlighted fields. |  | |
-| 163 | The server returned an unexpected confirmation. Contact Esoko before submitting again. |  | |
-| 164 | Ghana |  | |
-| 165 | Nigeria |  | |
-| 166 | Kenya |  | |
-| 167 | Ethiopia |  | |
-| 168 | Tanzania |  | |
-| 169 | Uganda |  | |
-| 170 | Rwanda |  | |
-| 171 | Côte d'Ivoire |  | |
-| 172 | Senegal |  | |
-| 173 | Cameroon |  | |
-| 174 | Mozambique |  | |
-| 175 | Zambia |  | |
-| 176 | Zimbabwe |  | |
-| 177 | Mali |  | |
-| 178 | Burkina Faso |  | |
-| 179 | Niger |  | |
-| 180 | Sudan |  | |
-| 181 | South Sudan |  | |
-| 182 | Somalia |  | |
-| 183 | Madagascar |  | |
-| 184 | Malawi |  | |
-| 185 | Angola |  | |
-| 186 | Other |  | |
-| 187 | Farmer registration & profiling |  | |
-| 188 | Field data collection & surveys |  | |
-| 189 | Agricultural extension & advisory |  | |
-| 190 | Supply chain traceability |  | |
-| 191 | Market linkages |  | |
-| 192 | Financial inclusion (credit/insurance) |  | |
-| 193 | Government programme management |  | |
-| 194 | NGO/development project M&E |  | |
-| 195 | Sustainability & carbon tracking |  | |
-| 196 | noopener noreferrer |  | |
+| 162 | Farming area |  | |
+| 163 | Or search for a town |  | |
+| 164 | For example, Yendi |  | |
+| 165 | Search |  | |
+| 166 | Searching… |  | |
+| 167 | Type at least 2 letters of a town name. |  | |
+| 168 | No towns found. Check the spelling or try a nearby larger town. |  | |
+| 169 | Search is unavailable right now. Choose a farming area from the list instead. |  | |
+| 170 | Matching towns |  | |
+| 171 | We couldn't reach the Ghana Meteorological Agency's warning feed just now. Check |  | |
+| 172 | GMet's alerts page |  | |
+| 173 | for current warnings. |  | |
+| 174 | These warnings cover Ghana only. For |  | |
+| 175 | , check your national weather service. |  | |
+| 176 | No active warnings from GMet. |  | |
+| 177 | Checked at |  | |
+| 178 | . Warnings appear here once GMet issues them. |  | |
+| 179 | Unknown |  | |
+| 180 | Includes |  | |
+| 181 | Areas: |  | |
+| 182 | In force until |  | |
+| 183 | What to do: |  | |
+| 184 | Read the full warning on GMet |  | |
+| 185 | All current and past warnings on GMet |  | |
+| 186 | more warning |  | |
+| 187 | on the Weather page. |  | |
+| 188 | Weather for farming areas |  | |
+| 189 | Today's conditions, the next few days and official warnings from the Ghana Meteorological Agency. |  | |
+| 190 | The forecast is unavailable right now. |  | |
+| 191 | °C |  | |
+| 192 | Next three days |  | |
+| 193 | Official warnings |  | |
+| 194 | Warnings could not be loaded right now. |  | |
+| 195 | Full forecast and past week |  | |
+| 196 | Forecast: MET Norway. Warnings: Ghana Meteorological Agency. |  | |
+| 197 | Thunderstorms |  | |
+| 198 | Snow or sleet |  | |
+| 199 | Heavy rain |  | |
+| 200 | Light showers |  | |
+| 201 | Light rain |  | |
+| 202 | Rain showers |  | |
+| 203 | Rain |  | |
+| 204 | Fog |  | |
+| 205 | Cloudy |  | |
+| 206 | Partly cloudy |  | |
+| 207 | Mostly clear |  | |
+| 208 | Clear |  | |
+| 209 | Conditions unavailable |  | |
+| 210 | Today |  | |
+| 211 | UTC |  | |
+| 212 | Please check the highlighted fields. |  | |
+| 213 | The server returned an unexpected confirmation. Contact Esoko before submitting again. |  | |
+| 214 | Ghana |  | |
+| 215 | Nigeria |  | |
+| 216 | Kenya |  | |
+| 217 | Ethiopia |  | |
+| 218 | Tanzania |  | |
+| 219 | Uganda |  | |
+| 220 | Rwanda |  | |
+| 221 | Côte d'Ivoire |  | |
+| 222 | Senegal |  | |
+| 223 | Cameroon |  | |
+| 224 | Mozambique |  | |
+| 225 | Zambia |  | |
+| 226 | Zimbabwe |  | |
+| 227 | Mali |  | |
+| 228 | Burkina Faso |  | |
+| 229 | Niger |  | |
+| 230 | Sudan |  | |
+| 231 | South Sudan |  | |
+| 232 | Somalia |  | |
+| 233 | Madagascar |  | |
+| 234 | Malawi |  | |
+| 235 | Angola |  | |
+| 236 | Other |  | |
+| 237 | Farmer registration & profiling |  | |
+| 238 | Field data collection & surveys |  | |
+| 239 | Agricultural extension & advisory |  | |
+| 240 | Supply chain traceability |  | |
+| 241 | Market linkages |  | |
+| 242 | Financial inclusion (credit/insurance) |  | |
+| 243 | Government programme management |  | |
+| 244 | NGO/development project M&E |  | |
+| 245 | Sustainability & carbon tracking |  | |
+| 246 | noopener noreferrer |  | |
+| 247 | Tamale |  | |
+| 248 | Northern Region, Ghana |  | |
+| 249 | Bolgatanga |  | |
+| 250 | Upper East Region, Ghana |  | |
+| 251 | Wa |  | |
+| 252 | Upper West Region, Ghana |  | |
+| 253 | Techiman |  | |
+| 254 | Bono East Region, Ghana |  | |
+| 255 | Sunyani |  | |
+| 256 | Bono Region, Ghana |  | |
+| 257 | Kumasi |  | |
+| 258 | Ashanti Region, Ghana |  | |
+| 259 | Ho |  | |
+| 260 | Volta Region, Ghana |  | |
+| 261 | Koforidua |  | |
+| 262 | Eastern Region, Ghana |  | |
+| 263 | Cape Coast |  | |
+| 264 | Central Region, Ghana |  | |
+| 265 | Accra |  | |
+| 266 | Greater Accra Region, Ghana |  | |

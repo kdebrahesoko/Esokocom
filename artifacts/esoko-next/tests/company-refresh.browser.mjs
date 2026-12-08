@@ -41,6 +41,13 @@ try {
     for (const section of await page.locator(".company-page main section").all()) {
       await section.scrollIntoViewIfNeeded();
     }
+    if ([360, 1440].includes(width)) {
+      for (const id of ["mission", "accolades"]) {
+        const section = page.locator(`#${id}`);
+        await section.scrollIntoViewIfNeeded();
+        await section.screenshot({ path: `/tmp/company-${id}-${width}.png` });
+      }
+    }
     for (const id of ["about", "presence"]) {
       const section = page.locator(`#${id}`);
       await section.scrollIntoViewIfNeeded();
@@ -56,14 +63,26 @@ try {
     const profiles = page.locator('[data-testid^="team-member-"]');
     assert.equal(await profiles.count(), 9);
     assert.equal(await page.locator('[data-testid^="team-card-linkedin-"]').count(), 9);
+    assert.equal(await page.locator("h1").innerText(), "Driving economic empowerment for rural Africa.");
+    assert.equal(await page.locator("#mission h2").innerText(),
+      "Our mission is to drive economic empowerment for Africa’s rural folks through digital and financial inclusion.");
+    assert.equal(await page.locator("#vision").count(), 0);
     for (const link of await page.locator('[data-testid^="team-card-linkedin-"]').all()) {
       const box = await link.boundingBox();
       assert.ok(box && box.height >= 44, "LinkedIn target is at least 44px tall");
       assert.equal(await link.getAttribute("target"), "_blank");
     }
+    assert.equal(await page.locator('[data-testid="team-card-linkedin-SM"]').getAttribute("href"),
+      "https://www.linkedin.com/in/solomon-mensah-95072896/");
     assert.equal(await page.getByText(/\bMr\./).count(), 0, "No Mr. titles");
     assert.equal(await page.locator('[data-testid="accolade-list"] li').count(), 13);
-    assert.equal(await page.locator("#vision").count(), 1);
+    const awardPhotos = page.locator('[data-testid="accolade-award-gallery"] img');
+    assert.equal(await awardPhotos.count(), 2);
+    for (const photo of await awardPhotos.all()) {
+      await photo.evaluate(image => image.decode());
+      assert.ok(await photo.evaluate(image => image.naturalWidth > 0));
+      assert.ok(await photo.getAttribute("alt"));
+    }
     await profiles.first().scrollIntoViewIfNeeded();
     await profiles.first().focus();
     await profiles.first().press("Enter");
@@ -81,7 +100,7 @@ try {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
       `No body overflow at ${width}px`);
     assert.deepEqual(errors, []);
-    console.log(`PASS ${width}px: metadata, images, hero keyboard action, nine leadership profiles, LinkedIn targets, vision and 13 accolades, gallery retained, no overflow or console/hydration errors.`);
+    console.log(`PASS ${width}px: mission copy, award photos, nine leadership profiles, LinkedIn targets, 13 accolades, gallery, no overflow or console/hydration errors.`);
     await context.close();
   }
 } finally {
