@@ -42,7 +42,7 @@ try {
       await section.scrollIntoViewIfNeeded();
     }
     if ([360, 1440].includes(width)) {
-      for (const id of ["mission", "accolades"]) {
+      for (const id of ["mission", "vision", "values", "accolades"]) {
         const section = page.locator(`#${id}`);
         await section.scrollIntoViewIfNeeded();
         await section.screenshot({ path: `/tmp/company-${id}-${width}.png` });
@@ -66,7 +66,14 @@ try {
     assert.equal(await page.locator("h1").innerText(), "Driving economic empowerment for rural Africa.");
     assert.equal(await page.locator("#mission h2").innerText(),
       "Our mission is to drive economic empowerment for Africa’s rural folks through digital and financial inclusion.");
-    assert.equal(await page.locator("#vision").count(), 0);
+    assert.equal(await page.locator("#vision h2").innerText(),
+      "To be the LEAD Driver of Digital Empowerment among the rural African population");
+    const values = page.locator('[data-testid^="core-value-"]');
+    assert.equal(await values.count(), 5);
+    assert.deepEqual(
+      await values.locator("h3").allInnerTexts(),
+      ["Teamwork", "Integrity", "Proactiveness", "Innovation", "Customer Experience"],
+    );
     for (const link of await page.locator('[data-testid^="team-card-linkedin-"]').all()) {
       const box = await link.boundingBox();
       assert.ok(box && box.height >= 44, "LinkedIn target is at least 44px tall");

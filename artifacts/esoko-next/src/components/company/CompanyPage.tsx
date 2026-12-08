@@ -9,7 +9,7 @@ import { Reveal } from '@workspace/esoko-design-system/components/ui/reveal';
 import { ScrollToButton, WorkWithEsokoButton } from '@workspace/esoko-design-system/components/ui/company-actions';
 import { ASSET_BASE } from './CompanyData';
 import {
-  MissionSection, OverviewSection, ImpactSection, JourneySection,
+  MissionSection, VisionSection, OverviewSection, ImpactSection, JourneySection,
   PresenceSection, MarketOpportunitySection, WhyEsokoSection,
   ProductEcosystemSection, FinalStorySection, ValuesSection
 } from './CompanySections';
@@ -104,6 +104,8 @@ export function CompanyPage() {
 
         <StoryVideoSection />
         <MissionSection />
+        <VisionSection />
+        <ValuesSection />
         <OverviewSection />
         <JourneySection />
         <ImpactSection />
@@ -115,7 +117,6 @@ export function CompanyPage() {
         <MarketOpportunitySection />
         <WhyEsokoSection />
         <ProductEcosystemSection />
-        <ValuesSection />
         <FinalStorySection />
 
         <section className="bg-primary px-4 py-20 text-center text-primary-foreground md:py-24">

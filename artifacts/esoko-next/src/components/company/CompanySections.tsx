@@ -42,6 +42,24 @@ export function MissionSection() {
   );
 }
 
+export function VisionSection() {
+  return (
+    <section id="vision" className="scroll-mt-24 border-b border-border bg-muted py-20 md:py-24">
+      <div className="container mx-auto px-4 md:px-6">
+        <Reveal hidden={UP} visible={SHOWN_Y} className="mx-auto max-w-4xl text-center">
+          <span className="mb-5 inline-block rounded-full border border-border bg-background px-5 py-2 text-sm font-semibold text-primary">
+            Our Vision
+          </span>
+          <h2 className="font-heading text-3xl font-bold leading-tight text-foreground sm:text-4xl md:text-5xl">
+            To be the LEAD Driver of Digital Empowerment among the rural African population
+          </h2>
+          <div className="mx-auto mt-8 h-1 w-16 rounded-full bg-brand" aria-hidden="true" />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 export function OverviewSection() {
   return (
     <section id="overview" className="scroll-mt-24 relative overflow-hidden bg-muted py-20 md:py-24">
@@ -361,32 +379,53 @@ export function FinalStorySection() {
 
 export function ValuesSection() {
   return (
-    <section className="overflow-hidden bg-muted py-20 md:py-24">
+    <section id="values" className="scroll-mt-24 border-b border-border bg-background py-20 md:py-24">
       <div className="container mx-auto px-4 md:px-6">
-        <Reveal hidden={UP} visible={SHOWN_Y} className="text-center mb-16">
+        <Reveal hidden={UP} visible={SHOWN_Y} className="mx-auto mb-14 max-w-2xl text-center">
+          <span className="mb-4 inline-block rounded-full border border-border bg-muted px-5 py-2 text-sm font-semibold text-primary">
+            Core Values
+          </span>
           <h2 className="mb-4 font-heading text-3xl font-bold text-foreground md:text-4xl">
-            Our Values
+            What Guides How We Work
           </h2>
-          <p className="mx-auto max-w-xl text-lg text-muted-foreground">
-            The principles that define how we work, build, and partner.
+          <p className="text-lg leading-relaxed text-muted-foreground">
+            Shared with our teams and customers alike, and embedded in Esoko’s organisational culture.
           </p>
         </Reveal>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+        <ol className="mx-auto grid max-w-6xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-6">
           {VALUES.map((v, i) => {
             const Icon = v.icon;
+            const desktopSpan =
+              i === 3
+                ? 'lg:col-span-2 lg:col-start-2'
+                : i === 4
+                  ? 'lg:col-span-2 lg:col-start-4'
+                  : 'lg:col-span-2';
             return (
-              <Reveal key={v.title} hidden={UP} visible={SHOWN_Y} delay={i * 0.1}
-                className="group border-t border-border bg-transparent py-8 transition-colors hover:bg-background/60">
-                <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-full bg-background text-primary">
-                  <Icon className="h-6 w-6" />
-                </div>
-                <h3 className="mb-3 font-heading text-xl font-bold text-foreground">{v.title}</h3>
-                <p className="text-base leading-relaxed text-muted-foreground">{v.desc}</p>
-              </Reveal>
+              <li key={v.title} className={desktopSpan}>
+                <Reveal
+                  hidden={UP}
+                  visible={SHOWN_Y}
+                  delay={i * 0.08}
+                  data-testid={`core-value-${i}`}
+                  className="flex h-full flex-col rounded-xl border border-border bg-muted/50 p-6 md:p-7"
+                >
+                  <div className="mb-5 flex items-center justify-between">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-background text-primary shadow-2xs">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </div>
+                    <span className="font-heading text-sm font-bold text-muted-foreground">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                  </div>
+                  <h3 className="mb-2 font-heading text-xl font-bold text-foreground">{v.title}</h3>
+                  <p className="text-base font-medium leading-relaxed text-primary">{v.phrase}</p>
+                </Reveal>
+              </li>
             );
           })}
-        </div>
+        </ol>
       </div>
     </section>
   );
