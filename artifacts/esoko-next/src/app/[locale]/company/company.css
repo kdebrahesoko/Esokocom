@@ -12,12 +12,7 @@
 .company-page .team-linkedin-button:hover { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
 .company-page .team-linkedin-button:focus-visible { outline: 3px solid hsl(var(--secondary)); outline-offset: 2px; }
 
-/* Vision and Mission cards */
-.company-page .vision-card { border: 1px solid hsl(var(--border)); border-radius: 1rem; background: hsl(var(--muted)); padding: 1.5rem; }
-.company-page .vision-card h4 { margin-top: 1rem; font-family: var(--app-font-heading); font-size: 1.25rem; font-weight: 700; color: hsl(var(--foreground)); }
-.company-page .vision-card p { margin-top: .5rem; font-size: 1rem; line-height: 1.6; color: hsl(var(--muted-foreground)); }
-.company-page .vision-card .vision-lead { font-weight: 600; color: hsl(var(--foreground)); }
-.company-page .vision-icon, .company-page .accolade-icon {
+.company-page .accolade-icon {
   display: inline-flex; height: 2.5rem; width: 2.5rem; align-items: center; justify-content: center;
   border-radius: 9999px; background: hsl(var(--primary)); color: hsl(var(--primary-foreground));
 }

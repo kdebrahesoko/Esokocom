@@ -16,7 +16,6 @@ import {
 import { GallerySection } from './GallerySection';
 import { TeamSection } from './TeamSection';
 import { AccoladesSection } from './AccoladesSection';
-import { VisionMission } from './VisionMission';
 import { StoryVideoSection } from './StoryVideoSection';
 
 /** Server entry for /company. Root layout supplies the shared Navbar/Footer. */
@@ -103,7 +102,6 @@ export function CompanyPage() {
                 </p>
               </Reveal>
             </div>
-            <VisionMission />
           </div>
         </section>
 
