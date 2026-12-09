@@ -131,16 +131,32 @@ const EXPLORE_LINKS = [
 ];
 
 const LEARN_LINKS: NavLink[] = [
-  { label: 'Guides',           icon: BookMarked, desc: 'Practical how-to guides',            href: '/resources/guides' },
-  { label: 'Reports',          icon: FileBarChart, desc: 'Data-driven analysis & publications', href: '/resources/reports' },
-  { label: 'Research',         icon: FileSearch, desc: 'Academic & applied research',         href: '/resources/research' },
-  { label: 'Documentation',    icon: LifeBuoy,   desc: 'Report an issue',                     href: ISSUE_REPORTING_URL, external: true },
-  { label: 'Developer Hub',    icon: Blocks,     desc: 'APIs, SDKs and sandbox',              href: undefined as string | undefined },
+  { label: 'Learn',            icon: GraduationCap, desc: 'Free agricultural learning hub',     href: '/resources/learn' },
+  { label: 'Guides',           icon: BookMarked,    desc: 'Practical how-to guides',            href: '/resources/guides' },
+  { label: 'Reports',          icon: FileBarChart,  desc: 'Data-driven analysis & publications', href: '/resources/reports' },
+  { label: 'Research',         icon: FileSearch,    desc: 'Academic & applied research',         href: '/resources/research' },
+  {
+    label: 'Documentation',
+    icon: LifeBuoy,
+    desc: 'Help guides & issue reporting',
+    href: ISSUE_REPORTING_URL,
+    external: true,
+    subLinks: [
+      { label: 'Support Ticket', desc: 'Submit or track an issue', href: ISSUE_REPORTING_URL, external: true },
+    ],
+  },
 ];
 
 /* ------------------------------------------------------------------ */
 /* Types                                                                */
 /* ------------------------------------------------------------------ */
+
+interface NavSubLink {
+  label: string;
+  desc?: string;
+  href: string;
+  external?: boolean;
+}
 
 interface NavLink {
   label: string;
@@ -148,6 +164,7 @@ interface NavLink {
   desc: string;
   href?: string;
   external?: boolean; // opens in new tab, renders <a> instead of <Link>
+  subLinks?: NavSubLink[];
 }
 
 interface NavColumn {
@@ -647,7 +664,7 @@ function ResourcesMegaMenu({
       </div>
     );
 
-    return link.external && link.href ? (
+    const mainEl = link.external && link.href ? (
       <a
         href={link.href}
         target="_blank"
@@ -675,6 +692,32 @@ function ResourcesMegaMenu({
       >
         {inner}
         <p className="text-[10px] text-muted-foreground px-2 pb-1 -mt-1 ml-11">Coming soon</p>
+      </div>
+    );
+
+    if (!link.subLinks?.length) return mainEl;
+
+    return (
+      <div>
+        {mainEl}
+        <ul className="ml-11 mt-0.5 space-y-0.5 border-l border-border pl-3" role="list">
+          {link.subLinks.map(sub => (
+            <li key={sub.label}>
+              <a
+                href={sub.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${sub.label}${sub.desc ? `: ${sub.desc}` : ''} (opens in a new tab)`}
+                className="flex min-h-9 items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-xs font-medium text-foreground/85 transition-colors hover:bg-brand/5 hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                onClick={onClose}
+                data-testid={`menu-resources-sub-${sub.label.toLowerCase().replace(/\s+/g, '-')}`}
+              >
+                <span>{sub.label}</span>
+                <ExternalLink className="h-3 w-3 shrink-0 text-muted-foreground" aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     );
   }
@@ -1025,9 +1068,8 @@ function ResourcesMobileSection({ onClose }: { onClose: () => void }) {
                           )}
                         </div>
                       );
-                      return link.external && link.href ? (
+                      const mainEl = link.external && link.href ? (
                         <a
-                          key={link.label}
                           href={link.href}
                           target="_blank"
                           rel="noopener noreferrer"
@@ -1040,7 +1082,6 @@ function ResourcesMobileSection({ onClose }: { onClose: () => void }) {
                         </a>
                       ) : link.href ? (
                         <Link
-                          key={link.label}
                           href={link.href}
                           className="block"
                           onClick={onClose}
@@ -1049,8 +1090,28 @@ function ResourcesMobileSection({ onClose }: { onClose: () => void }) {
                           {inner}
                         </Link>
                       ) : (
-                        <div key={link.label} className="opacity-60 cursor-default">
+                        <div className="opacity-60 cursor-default">
                           {inner}
+                        </div>
+                      );
+                      return (
+                        <div key={link.label}>
+                          {mainEl}
+                          {link.subLinks?.map(sub => (
+                            <a
+                              key={sub.label}
+                              href={sub.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`${sub.label}${sub.desc ? `: ${sub.desc}` : ''} (opens in a new tab)`}
+                              className="ml-11 flex min-h-11 items-center justify-between gap-2 rounded-lg border-l border-border pl-3 pr-2 py-2 text-xs font-medium text-foreground/80 transition-colors hover:bg-brand/5 hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                              onClick={onClose}
+                              data-testid={`mobile-menu-resources-sub-${sub.label.toLowerCase().replace(/\s+/g, '-')}`}
+                            >
+                              <span>{sub.label}</span>
+                              <ExternalLink className="h-3 w-3 shrink-0 text-muted-foreground" aria-hidden="true" />
+                            </a>
+                          ))}
                         </div>
                       );
                     })}

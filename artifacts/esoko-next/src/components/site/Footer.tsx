@@ -2,6 +2,7 @@
 
 import { SiteLink as Link } from '@/components/site/SiteLink';
 import { SocialLinks } from '@/components/site/SocialLinks';
+import { ISSUE_REPORTING_URL } from '@/lib/site-config';
 import './footer-refresh.css';
 
 /*
@@ -11,7 +12,13 @@ import './footer-refresh.css';
  * profiles in the shared site config. Only real route links are kept:
  * migrated routes resolve through siteHref, others stay on the existing site.
  */
-const FOOTER_LINKS: Record<string, { label: string; href: string }[]> = {
+interface FooterLink {
+  label: string;
+  href: string;
+  external?: boolean;
+}
+
+const FOOTER_LINKS: Record<string, FooterLink[]> = {
   Products: [
     { label: 'Insyt', href: '/solutions/insyt' },
     { label: 'Survey', href: '/solutions/survey' },
@@ -31,6 +38,7 @@ const FOOTER_LINKS: Record<string, { label: string; href: string }[]> = {
     { label: 'Staff Login', href: '/admin/login' },
   ],
   Resources: [
+    { label: 'Learn', href: '/resources/learn' },
     { label: 'Blog', href: '/resources/blog' },
     { label: 'Customer Stories', href: '/resources/customer-stories' },
     { label: 'Reports', href: '/resources/reports' },
@@ -45,6 +53,7 @@ const FOOTER_LINKS: Record<string, { label: string; href: string }[]> = {
   ],
   Support: [
     { label: 'Contact', href: '/#contact' },
+    { label: 'Support Ticket', href: ISSUE_REPORTING_URL, external: true },
   ],
 };
 
@@ -80,12 +89,24 @@ export function Footer() {
               <ul>
                 {links.map(link => (
                   <li key={link.label}>
-                    <Link
-                      href={link.href}
-                      className="esoko-footer-link"
-                    >
-                      {link.label}
-                    </Link>
+                    {link.external ? (
+                      <a
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${link.label} (opens in a new tab)`}
+                        className="esoko-footer-link"
+                      >
+                        {link.label}
+                      </a>
+                    ) : (
+                      <Link
+                        href={link.href}
+                        className="esoko-footer-link"
+                      >
+                        {link.label}
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>
