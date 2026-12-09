@@ -1,0 +1,18 @@
+# Docker build context for the Jenkins (JSL) images. The context is the repo root, so each app's
+# Dockerfile can use the pnpm workspace (lockfile, lib/*). Keep it small and free of local state.
+.git
+**/node_modules
+**/dist
+**/.expo
+**/.expo-shared
+artifacts/esoko-mobile/static-build
+screenshots
+.agents
+.cache
+.local
+.recovery-tmp
+generated-artifacts
+**/*.tsbuildinfo
+**/Jenkinsfile
+**/Dockerfile*
+.dockerignore
