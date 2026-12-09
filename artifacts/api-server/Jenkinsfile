@@ -1,3 +1,0 @@
-@Library('jenkins-shared-library@v1.3.5') _
-
-servicePipeline(service: 'esokocom-api', devBranch: 'development', dockerfile: 'artifacts/api-server/Dockerfile', prodDockerfile: 'artifacts/api-server/Dockerfile', scanGate: 'enforce')
