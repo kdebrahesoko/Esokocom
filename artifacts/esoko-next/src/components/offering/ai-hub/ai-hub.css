@@ -30,7 +30,7 @@
 .aih-lede { font-size: 1.125rem; max-width: 38rem; }
 .aih-status-line { display: inline-flex; align-items: center; gap: .5rem; font-weight: 600; }
 .aih-dot { width: .625rem; height: .625rem; border-radius: 999px; border: 2px solid var(--aih-signal); flex: none; }
-.aih-hero-photo { justify-self: center; max-width: 240px; display: grid; gap: .75rem; }
+.aih-hero-photo { justify-self: center; width: 100%; max-width: 560px; display: grid; gap: .75rem; }
 .aih-hero-photo img { border-radius: var(--radius); width: 100%; height: auto; }
 .aih-hero-photo figcaption { font-size: 1rem; color: var(--aih-muted); }
 
@@ -128,8 +128,7 @@
   .aih-principles { grid-template-columns: 1fr 1fr; column-gap: 2.5rem; }
 }
 @media (min-width: 1024px) {
-  .aih-hero { grid-template-columns: 1fr 280px; align-items: center; padding-top: 4.5rem; }
-  .aih-hero-photo { max-width: 280px; }
+  .aih-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 44%); align-items: center; padding-top: 4.5rem; }
   .aih-group { grid-template-columns: 300px 1fr; gap: 2.5rem; }
   .aih-group-head { align-self: start; position: sticky; top: 90px; }
   .aih-band-inner { grid-template-columns: 1fr 1fr; gap: 3.5rem; }

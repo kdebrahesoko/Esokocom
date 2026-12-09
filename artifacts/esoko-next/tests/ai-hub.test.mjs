@@ -109,7 +109,7 @@ test('calls to action use existing internal routes, not fake demos or new submis
   assert.match(page, /Book a demo of existing services/);
 });
 
-test('photography is labelled as library imagery or illustration, never as a working AI product', () => {
+test('visual assets are optimized and distinguish proposals from live products', () => {
   const assets = [...page.matchAll(/asset\('([^']+)'\)/g)].map(match => match[1]);
   assert.equal(assets.length, 5);
   for (const asset of assets) {
@@ -118,7 +118,9 @@ test('photography is labelled as library imagery or illustration, never as a wor
   }
   assert.equal((page.match(/\bpriority\b/g) || []).length, 1);
   assert.equal((page.match(/\bsizes=/g) || []).length, assets.length);
-  assert.match(page, /Library photo of an existing alert, not an AI feature/);
+  assert.ok(assets.includes('ai-hub/esoko-ai-hub-field-banner.webp'));
+  assert.doesNotMatch(page, /feature-phone-weather-alert-example\.webp|The channel we design for: a basic phone/);
+  assert.match(page, /proposed use cases are not confirmed live products/i);
   assert.match(page, /Library photograph\. It does not show an AI tool/);
   assert.equal((page.match(/Illustrative (image|concept), AI-generated/g) || []).length, 3);
   assert.doesNotMatch(page, /68%|100 hrs|32 hrs/);
