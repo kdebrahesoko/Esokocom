@@ -18,6 +18,8 @@
 @source "./weather";
 @source "../../components/careers/parity";
 @source "../../components/resources/ResourcesParity.tsx";
+@source "../../components/resources/learn";
+@source "./resources/learn";
 @source "./demo";
 @source "../../data";
 @source "./products-services";

@@ -24,9 +24,10 @@ destination, not a claimed AI demo.
 
 ## Implementation boundaries
 
-This is a Server Component using native FAQ disclosures and existing approved
-no-face library photographs. Captions distinguish existing field tools from
-proposed AI features. Metadata uses the existing public-page helper, shared
+This is a Server Component using native FAQ disclosures and supplied field
+imagery. The AI Hub hero uses the user-provided Esoko AI Hub banner instead of
+the basic-phone alert photo. The banner describes proposed use cases, not
+confirmed live products. Metadata uses the existing public-page helper, shared
 Esoko social image and preview noindex policy.
 
 Three illustrations in `public/site-assets/ai-hub/` were supplied by the team

@@ -39,6 +39,9 @@ export function ResourcesHero() {
           Explore Esoko&apos;s latest insights, research, events, webinars, podcasts, guides, and stories shaping the future of digital agriculture across Africa.
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <Link href="/resources/learn/" className="inline-flex items-center gap-2 bg-brand hover:bg-brand/90 text-white font-semibold px-7 py-3.5 rounded-full transition-colors shadow-lg">
+            Esoko Learning Hub <ArrowRight className="w-4 h-4" />
+          </Link>
           <a href="#featured-insights" className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-7 py-3.5 rounded-full transition-colors shadow-lg hover:shadow-emerald-900/40">
             Explore Latest Insights <ArrowRight className="w-4 h-4" />
           </a>

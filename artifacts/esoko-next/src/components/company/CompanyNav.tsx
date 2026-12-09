@@ -5,6 +5,8 @@ import { useState, useEffect, useRef } from 'react';
 const SECTIONS = [
   { id: 'about', label: 'About' },
   { id: 'mission', label: 'Mission' },
+  { id: 'vision', label: 'Vision' },
+  { id: 'values', label: 'Values' },
   { id: 'overview', label: 'Overview' },
   { id: 'journey', label: 'Journey' },
   { id: 'impact', label: 'Impact' },

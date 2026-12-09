@@ -32,8 +32,14 @@ export function AiHubPage() {
         </div>
       </div>
       <figure className="aih-hero-photo">
-        <Image src={asset('company-gallery/feature-phone-weather-alert-example.webp')} width={590} height={1286} priority sizes="(max-width: 767px) 60vw, 280px" alt="Example of a weather alert on a basic mobile phone." />
-        <figcaption>The channel we design for: a basic phone. Library photo of an existing alert, not an AI feature.</figcaption>
+        <Image
+          src={asset('ai-hub/esoko-ai-hub-field-banner.webp')}
+          width={1360}
+          height={765}
+          priority
+          sizes="(max-width: 767px) 100vw, (max-width: 1199px) 44vw, 540px"
+          alt="Esoko AI Hub concept showing farmers at work, a farmer speaking on a phone, and a support team in a call centre. The proposed use cases are not confirmed live products."
+        />
       </figure>
     </section>
 

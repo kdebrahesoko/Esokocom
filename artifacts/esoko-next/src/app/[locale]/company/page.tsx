@@ -10,7 +10,7 @@ import './company.css';
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
   const locale = await initRequestLocale(params);
   return localizeMetadata(pageMetadata(
-    'About Esoko — Empowering Farmers. Restoring Earth.',
+    'About Esoko — Driving economic empowerment for rural Africa.',
     'Since 2008, Esoko has been building digital solutions that connect people, data and services to create meaningful impact across Africa.',
     '/company',
     '/esoko-next/site-assets/about-hero.jpg',

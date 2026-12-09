@@ -4,7 +4,7 @@
 
 - English page: `/esoko-next/`
 - French page: `/esoko-next/fr/`
-- Strings: 196 (148 with a French text)
+- Strings: 266 (151 with a French text)
 
 How to review: read each row in context on the page. Write corrections in the last column, or edit the
 French text directly in `src/i18n/messages/fr.json` (the English text is the key; leave it unchanged).
@@ -12,24 +12,24 @@ French text directly in `src/i18n/messages/fr.json` (the English text is the key
 
 | # | English | French | Reviewer notes |
 | --- | --- | --- | --- |
-| 1 | Esoko \| Digital Tools for African Agriculture | Esoko \| Outils numériques pour l’agriculture africaine | |
-| 2 | Esoko connects farmers to opportunity with field data collection, farmer messaging in local languages, marketplace access and climate intelligence across Africa. | Esoko met les agriculteurs en relation avec des opportunités grâce à la collecte de données sur le terrain, à la messagerie destinée aux agriculteurs dans les langues locales, à l’accès au marché et à l’intelligence climatique à travers l’Afrique. | |
-| 3 | Message received | Message reçu | |
-| 4 | Send another message | Envoyer un autre message | |
-| 5 | Send us a message | Envoyez-nous un message | |
-| 6 | Name | Nom | |
-| 7 | Your name | Votre nom | |
-| 8 | Email | E-mail | |
-| 9 | Subject | Objet | |
-| 10 | How can we help? | Comment pouvons-nous vous aider ? | |
-| 11 | Message | (same as English) | |
-| 12 | Tell us about your project, team size, or any questions you have… | Parlez-nous de votre projet, de la taille de votre équipe ou de toute question que vous avez… | |
-| 13 | Send Message | Envoyer le message | |
-| 14 | Sending… | Envoi en cours… | |
-| 15 | (required) | (obligatoire) | |
-| 16 | Your entries have been kept. | Vos saisies ont été conservées. | |
-| 17 | Reference number | Numéro de référence | |
-| 18 | This form needs JavaScript to send. Please enable JavaScript, or email info@esoko.com. | Ce formulaire nécessite JavaScript pour être envoyé. Veuillez activer JavaScript ou envoyer un e-mail à info@esoko.com. | |
+| 1 | (required) | (obligatoire) | |
+| 2 | Your entries have been kept. | Vos saisies ont été conservées. | |
+| 3 | Reference number | Numéro de référence | |
+| 4 | This form needs JavaScript to send. Please enable JavaScript, or email info@esoko.com. | Ce formulaire nécessite JavaScript pour être envoyé. Veuillez activer JavaScript ou envoyer un e-mail à info@esoko.com. | |
+| 5 | Esoko \| Digital Tools for African Agriculture | Esoko \| Outils numériques pour l’agriculture africaine | |
+| 6 | Esoko connects farmers to opportunity with field data collection, farmer messaging in local languages, marketplace access and climate intelligence across Africa. | Esoko met les agriculteurs en relation avec des opportunités grâce à la collecte de données sur le terrain, à la messagerie destinée aux agriculteurs dans les langues locales, à l’accès au marché et à l’intelligence climatique à travers l’Afrique. | |
+| 7 | Message received | Message reçu | |
+| 8 | Send another message | Envoyer un autre message | |
+| 9 | Send us a message | Envoyez-nous un message | |
+| 10 | Name | Nom | |
+| 11 | Your name | Votre nom | |
+| 12 | Email | E-mail | |
+| 13 | Subject | Objet | |
+| 14 | How can we help? | Comment pouvons-nous vous aider ? | |
+| 15 | Message | (same as English) | |
+| 16 | Tell us about your project, team size, or any questions you have… | Parlez-nous de votre projet, de la taille de votre équipe ou de toute question que vous avez… | |
+| 17 | Send Message | Envoyer le message | |
+| 18 | Sending… | Envoi en cours… | |
 | 19 | We could not reach the server. Check your connection and try again. | Nous n’avons pas pu joindre le serveur. Vérifiez votre connexion et réessayez. | |
 | 20 | Dismiss Book a Demo shortcut | Fermer le raccourci Réserver une démonstration | |
 | 21 | Sustainability, quality and efficiency | Durabilité, qualité et efficacité | |
@@ -173,38 +173,108 @@ French text directly in `src/i18n/messages/fr.json` (the English text is the key
 | 159 | Connecting in person. | Créer des liens en personne. | |
 | 160 | A group posing on the steps outside a building bearing the Esoko name. | Un groupe pose sur les marches devant un bâtiment portant le nom Esoko. | |
 | 161 | The people behind the work. | Les personnes derrière ce travail. | |
-| 162 | Please check the highlighted fields. | Veuillez vérifier les champs en surbrillance. | |
-| 163 | The server returned an unexpected confirmation. Contact Esoko before submitting again. | Le serveur a renvoyé une confirmation inattendue. Contactez Esoko avant de soumettre à nouveau. | |
-| 164 | Ghana | (same as English) | |
-| 165 | Nigeria | (same as English) | |
-| 166 | Kenya | (same as English) | |
-| 167 | Ethiopia | (same as English) | |
-| 168 | Tanzania | (same as English) | |
-| 169 | Uganda | (same as English) | |
-| 170 | Rwanda | (same as English) | |
-| 171 | Côte d'Ivoire | (same as English) | |
-| 172 | Senegal | (same as English) | |
-| 173 | Cameroon | (same as English) | |
-| 174 | Mozambique | (same as English) | |
-| 175 | Zambia | (same as English) | |
-| 176 | Zimbabwe | (same as English) | |
-| 177 | Mali | (same as English) | |
-| 178 | Burkina Faso | (same as English) | |
-| 179 | Niger | (same as English) | |
-| 180 | Sudan | (same as English) | |
-| 181 | South Sudan | (same as English) | |
-| 182 | Somalia | (same as English) | |
-| 183 | Madagascar | (same as English) | |
-| 184 | Malawi | (same as English) | |
-| 185 | Angola | (same as English) | |
-| 186 | Other | Autre | |
-| 187 | Farmer registration & profiling | Enregistrement et profilage des agriculteurs | |
-| 188 | Field data collection & surveys | Collecte de données sur le terrain et enquêtes | |
-| 189 | Agricultural extension & advisory | Conseil et vulgarisation agricoles | |
-| 190 | Supply chain traceability | Traçabilité de la chaîne d'approvisionnement | |
-| 191 | Market linkages | Mise en relation avec les marchés | |
-| 192 | Financial inclusion (credit/insurance) | Inclusion financière (crédit/assurance) | |
-| 193 | Government programme management | Gestion des programmes gouvernementaux | |
-| 194 | NGO/development project M&E | Suivi et évaluation des projets d'ONG/de développement | |
-| 195 | Sustainability & carbon tracking | Suivi de la durabilité et du carbone | |
-| 196 | noopener noreferrer | (same as English) | |
+| 162 | Farming area |  | |
+| 163 | Or search for a town |  | |
+| 164 | For example, Yendi |  | |
+| 165 | Search | Rechercher | |
+| 166 | Searching… |  | |
+| 167 | Type at least 2 letters of a town name. |  | |
+| 168 | No towns found. Check the spelling or try a nearby larger town. |  | |
+| 169 | Search is unavailable right now. Choose a farming area from the list instead. |  | |
+| 170 | Matching towns |  | |
+| 171 | We couldn't reach the Ghana Meteorological Agency's warning feed just now. Check |  | |
+| 172 | GMet's alerts page |  | |
+| 173 | for current warnings. |  | |
+| 174 | These warnings cover Ghana only. For |  | |
+| 175 | , check your national weather service. |  | |
+| 176 | No active warnings from GMet. |  | |
+| 177 | Checked at |  | |
+| 178 | . Warnings appear here once GMet issues them. |  | |
+| 179 | Unknown |  | |
+| 180 | Includes |  | |
+| 181 | Areas: |  | |
+| 182 | In force until |  | |
+| 183 | What to do: |  | |
+| 184 | Read the full warning on GMet |  | |
+| 185 | All current and past warnings on GMet |  | |
+| 186 | more warning |  | |
+| 187 | on the Weather page. |  | |
+| 188 | Weather for farming areas |  | |
+| 189 | Today's conditions, the next few days and official warnings from the Ghana Meteorological Agency. |  | |
+| 190 | The forecast is unavailable right now. |  | |
+| 191 | °C |  | |
+| 192 | Next three days |  | |
+| 193 | Official warnings |  | |
+| 194 | Warnings could not be loaded right now. |  | |
+| 195 | Full forecast and past week |  | |
+| 196 | Forecast: MET Norway. Warnings: Ghana Meteorological Agency. |  | |
+| 197 | Thunderstorms |  | |
+| 198 | Snow or sleet |  | |
+| 199 | Heavy rain |  | |
+| 200 | Light showers |  | |
+| 201 | Light rain |  | |
+| 202 | Rain showers |  | |
+| 203 | Rain |  | |
+| 204 | Fog |  | |
+| 205 | Cloudy |  | |
+| 206 | Partly cloudy |  | |
+| 207 | Mostly clear |  | |
+| 208 | Clear | Effacer | |
+| 209 | Conditions unavailable |  | |
+| 210 | Today | Aujourd’hui | |
+| 211 | UTC |  | |
+| 212 | Please check the highlighted fields. | Veuillez vérifier les champs en surbrillance. | |
+| 213 | The server returned an unexpected confirmation. Contact Esoko before submitting again. | Le serveur a renvoyé une confirmation inattendue. Contactez Esoko avant de soumettre à nouveau. | |
+| 214 | Ghana | (same as English) | |
+| 215 | Nigeria | (same as English) | |
+| 216 | Kenya | (same as English) | |
+| 217 | Ethiopia | (same as English) | |
+| 218 | Tanzania | (same as English) | |
+| 219 | Uganda | (same as English) | |
+| 220 | Rwanda | (same as English) | |
+| 221 | Côte d'Ivoire | (same as English) | |
+| 222 | Senegal | (same as English) | |
+| 223 | Cameroon | (same as English) | |
+| 224 | Mozambique | (same as English) | |
+| 225 | Zambia | (same as English) | |
+| 226 | Zimbabwe | (same as English) | |
+| 227 | Mali | (same as English) | |
+| 228 | Burkina Faso | (same as English) | |
+| 229 | Niger | (same as English) | |
+| 230 | Sudan | (same as English) | |
+| 231 | South Sudan | (same as English) | |
+| 232 | Somalia | (same as English) | |
+| 233 | Madagascar | (same as English) | |
+| 234 | Malawi | (same as English) | |
+| 235 | Angola | (same as English) | |
+| 236 | Other | Autre | |
+| 237 | Farmer registration & profiling | Enregistrement et profilage des agriculteurs | |
+| 238 | Field data collection & surveys | Collecte de données sur le terrain et enquêtes | |
+| 239 | Agricultural extension & advisory | Conseil et vulgarisation agricoles | |
+| 240 | Supply chain traceability | Traçabilité de la chaîne d'approvisionnement | |
+| 241 | Market linkages | Mise en relation avec les marchés | |
+| 242 | Financial inclusion (credit/insurance) | Inclusion financière (crédit/assurance) | |
+| 243 | Government programme management | Gestion des programmes gouvernementaux | |
+| 244 | NGO/development project M&E | Suivi et évaluation des projets d'ONG/de développement | |
+| 245 | Sustainability & carbon tracking | Suivi de la durabilité et du carbone | |
+| 246 | noopener noreferrer | (same as English) | |
+| 247 | Tamale |  | |
+| 248 | Northern Region, Ghana | (same as English) | |
+| 249 | Bolgatanga |  | |
+| 250 | Upper East Region, Ghana |  | |
+| 251 | Wa |  | |
+| 252 | Upper West Region, Ghana |  | |
+| 253 | Techiman |  | |
+| 254 | Bono East Region, Ghana |  | |
+| 255 | Sunyani |  | |
+| 256 | Bono Region, Ghana |  | |
+| 257 | Kumasi |  | |
+| 258 | Ashanti Region, Ghana |  | |
+| 259 | Ho |  | |
+| 260 | Volta Region, Ghana |  | |
+| 261 | Koforidua |  | |
+| 262 | Eastern Region, Ghana |  | |
+| 263 | Cape Coast |  | |
+| 264 | Central Region, Ghana |  | |
+| 265 | Accra |  | |
+| 266 | Greater Accra Region, Ghana |  | |

@@ -49,6 +49,7 @@ test("Company data preserves all source facts, names, roles, biographies, links 
     if (member.initials === "SM") {
       member.portrait = "/leadership/solomon-tematey-mensah-portrait.webp";
       member.portraitPosition = "center 10%";
+      member.linkedinUrl = "https://www.linkedin.com/in/solomon-mensah-95072896/";
     }
   }
   assert.ok(next.TEAM.every(member => !/^Mr\.?\s/.test(member.name)));
@@ -61,6 +62,17 @@ test("Company data preserves all source facts, names, roles, biographies, links 
   assert.equal(next.ACCOLADES.length, 13);
   assert.deepEqual(next.ACCOLADES.map(a => a.year), [2024, 2023, 2023, 2023, 2021, 2018, 2018, 2018, 2016, 2016, 2015, 2011, 2009]);
   source.ACCOLADES = next.ACCOLADES;
+  assert.deepEqual(
+    next.VALUES.map(v => ({ title: v.title, phrase: v.phrase })),
+    [
+      { title: "Teamwork", phrase: "Team Esoko First" },
+      { title: "Integrity", phrase: "Do the Right Thing" },
+      { title: "Proactiveness", phrase: "Think Ahead" },
+      { title: "Innovation", phrase: "Find Opportunity in Every Challenge" },
+      { title: "Customer Experience", phrase: "Give Everyone a Remarkable Experience" },
+    ],
+  );
+  source.VALUES = next.VALUES;
   assert.deepEqual(next, source);
 });
 
@@ -89,18 +101,33 @@ test("Company's visible static JSX wording survives server/client extraction unc
     ...await Promise.all(targets.map(name => fs.readFile(new URL(name, migrated), "utf8"))),
     await fs.readFile(new URL("../src/app/[locale]/company/page.tsx", import.meta.url), "utf8"),
   ].flatMap(jsxText);
-  // The separately approved gallery redesign is covered by the explicit tests
-  // below. Every other Company section still has strict original-copy parity.
+  // The separately approved gallery redesign and the approved mission copy
+  // update are covered by explicit checks. Other sections retain strict parity.
   const removedIllustrativeHeroLabels = new Set([
     "Accra, Ghana", "Field conditions", "Illustrative service view", "Price Alert",
     "Advisory prepared", "Delivery channel selected", "Field operations",
     "Illustrative mapping view", "Programme insights",
   ]);
+  const replacedMissionCopy = new Set([
+    "Our Mission",
+    "Empowering Farmers.",
+    "Restoring Earth.",
+    "Connecting last-mile communities with services through digital innovations — empowering farmers, governments, and enterprises across Africa.",
+    "Our Values",
+    "The principles that define how we work, build, and partner.",
+  ]);
   for (const name of ["CompanyPage.tsx", "CompanySections.tsx", "TeamSection.tsx", "StoryVideoSection.tsx"]) {
     const texts = jsxText(await fs.readFile(new URL(name, original), "utf8"))
-      .filter(text => !(name === "CompanyPage.tsx" && removedIllustrativeHeroLabels.has(text)));
+      .filter(text => !(name === "CompanyPage.tsx" && removedIllustrativeHeroLabels.has(text)))
+      .filter(text => !replacedMissionCopy.has(text));
     for (const text of texts) assert.ok(all.includes(text), `${name}: missing/changed text "${text}"`);
   }
+  assert.ok(all.includes("Driving economic empowerment for rural Africa."));
+  assert.ok(all.includes("Our mission is to drive economic empowerment for Africa’s rural folks through digital and financial inclusion."));
+  assert.ok(all.includes("Our Vision"));
+  assert.ok(all.includes("To be the LEAD Driver of Digital Empowerment among the rural African population"));
+  assert.ok(all.includes("Core Values"));
+  assert.ok(all.includes("What Guides How We Work"));
 });
 
 test("Company hero has no illustrative dashboard overlays or perpetual widget animation", async () => {
@@ -109,16 +136,19 @@ test("Company hero has no illustrative dashboard overlays or perpetual widget an
   assert.doesNotMatch(hero, /repeat:\s*Infinity|backdrop-blur/);
 });
 
-test("Company section composition and section ordering match the original", async () => {
+test("Company section composition and section ordering match the approved layout", async () => {
   const source = await fs.readFile(new URL("CompanyPage.tsx", original), "utf8");
   const next = await fs.readFile(new URL("CompanyPage.tsx", migrated), "utf8");
   const names = [
-    "TrustSection", "StoryVideoSection", "MissionSection", "OverviewSection", "JourneySection",
-    "ImpactSection", "PresenceSection", "TeamSection", "GallerySection", "MarketOpportunitySection",
-    "WhyEsokoSection", "ProductEcosystemSection", "ValuesSection", "FinalStorySection",
+    "TrustSection", "StoryVideoSection", "MissionSection", "VisionSection", "ValuesSection",
+    "OverviewSection", "JourneySection", "ImpactSection", "PresenceSection", "TeamSection",
+    "GallerySection", "MarketOpportunitySection", "WhyEsokoSection", "ProductEcosystemSection",
+    "FinalStorySection",
   ];
   const composition = text => [...text.matchAll(/<([A-Z]\w+)\b/g)].map(m => m[1]).filter(n => names.includes(n));
-  assert.deepEqual(composition(next), composition(source));
+  const expected = composition(source).filter(n => n !== "ValuesSection");
+  expected.splice(expected.indexOf("MissionSection") + 1, 0, "VisionSection", "ValuesSection");
+  assert.deepEqual(composition(next), expected);
 });
 
 test("optimized Company images reserve priority for one above-fold hero, not portraits", async () => {

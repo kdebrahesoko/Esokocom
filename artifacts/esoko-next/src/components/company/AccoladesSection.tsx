@@ -3,6 +3,19 @@ import { Award } from 'lucide-react';
 import { ACCOLADES, ASSET_BASE } from './CompanyData';
 import { Reveal } from '@workspace/esoko-design-system/components/ui/reveal';
 
+const AWARD_PHOTOS = [
+  {
+    src: `${ASSET_BASE}/company/esoko-team-awards-2023.webp`,
+    alt: 'Esoko team members with award plaques at the Ghana Most Respected CEOs Awards 2023.',
+    caption: 'Esoko team members at the Ghana Most Respected CEOs Awards 2023.',
+  },
+  {
+    src: `${ASSET_BASE}/company/dan-asare-kyei-awards-2023.webp`,
+    alt: 'Esoko CEO Dan Asare-Kyei holding two Ghana Industry and Entrepreneurship Awards.',
+    caption: 'Esoko CEO Dan Asare-Kyei with his 2023 awards.',
+  },
+] as const;
+
 /** Count of accolades per year, oldest first, for the year chart. */
 function accoladesByYear() {
   const counts = new Map<number, number>();
@@ -43,6 +56,23 @@ export function AccoladesSection() {
             </div>
             <figcaption className="mt-2 text-sm text-muted-foreground">Esoko receiving an award at a business awards ceremony.</figcaption>
           </figure>
+        </div>
+
+        <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2" data-testid="accolade-award-gallery">
+          {AWARD_PHOTOS.map(photo => (
+            <figure key={photo.src}>
+              <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-muted">
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  fill
+                  sizes="(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 100vw"
+                  className="object-contain"
+                />
+              </div>
+              <figcaption className="mt-2 text-sm text-muted-foreground">{photo.caption}</figcaption>
+            </figure>
+          ))}
         </div>
 
         <figure className="accolade-chart mt-14" aria-labelledby="accolade-chart-title">

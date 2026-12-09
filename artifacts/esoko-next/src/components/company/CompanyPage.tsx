@@ -9,14 +9,13 @@ import { Reveal } from '@workspace/esoko-design-system/components/ui/reveal';
 import { ScrollToButton, WorkWithEsokoButton } from '@workspace/esoko-design-system/components/ui/company-actions';
 import { ASSET_BASE } from './CompanyData';
 import {
-  MissionSection, OverviewSection, ImpactSection, JourneySection,
+  MissionSection, VisionSection, OverviewSection, ImpactSection, JourneySection,
   PresenceSection, MarketOpportunitySection, WhyEsokoSection,
   ProductEcosystemSection, FinalStorySection, ValuesSection
 } from './CompanySections';
 import { GallerySection } from './GallerySection';
 import { TeamSection } from './TeamSection';
 import { AccoladesSection } from './AccoladesSection';
-import { VisionMission } from './VisionMission';
 import { StoryVideoSection } from './StoryVideoSection';
 
 /** Server entry for /company. Root layout supplies the shared Navbar/Footer. */
@@ -46,10 +45,7 @@ export function CompanyPage() {
             </Reveal>
             <Reveal as="h1" hidden={{ opacity: 0, y: 32 }} visible={{ opacity: 1, y: 0 }} delay={0.1} duration={0.7}
               className="mb-6 max-w-2xl font-heading text-4xl font-bold leading-[1.08] text-white sm:text-5xl md:text-6xl lg:max-w-xl xl:max-w-3xl xl:text-7xl">
-              Empowering Farmers.<br />
-              <span>
-                Restoring Earth.
-              </span>
+              Driving economic empowerment for rural Africa.
             </Reveal>
             <Reveal as="p" hidden={{ opacity: 0, y: 20 }} visible={{ opacity: 1, y: 0 }} delay={0.25}
               className="mb-10 max-w-2xl text-lg leading-relaxed text-white lg:max-w-xl xl:max-w-2xl">
@@ -103,12 +99,13 @@ export function CompanyPage() {
                 </p>
               </Reveal>
             </div>
-            <VisionMission />
           </div>
         </section>
 
         <StoryVideoSection />
         <MissionSection />
+        <VisionSection />
+        <ValuesSection />
         <OverviewSection />
         <JourneySection />
         <ImpactSection />
@@ -120,7 +117,6 @@ export function CompanyPage() {
         <MarketOpportunitySection />
         <WhyEsokoSection />
         <ProductEcosystemSection />
-        <ValuesSection />
         <FinalStorySection />
 
         <section className="bg-primary px-4 py-20 text-center text-primary-foreground md:py-24">

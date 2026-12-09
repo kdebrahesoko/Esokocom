@@ -57,7 +57,7 @@ export const TEAM = [
     portraitPosition: 'center 10%',
     role: 'Chief Operating Officer — COO', 
     grad: 'from-purple-500 to-purple-700',
-    linkedinUrl: 'https://www.linkedin.com/in/solomon-mensah' 
+    linkedinUrl: 'https://www.linkedin.com/in/solomon-mensah-95072896/'
   },
   { 
     initials: 'PA', 
@@ -124,13 +124,12 @@ export const ACCOLADES = [
 ] as const;
 
 export const VALUES = [
-  { icon: Target,  title: 'Purpose',     desc: 'Every decision is measured against one question: does it meaningfully improve the lives of farmers and communities?', grad: 'from-emerald-400 to-green-600' },
-  { icon: Lightbulb, title: 'Innovation',     desc: 'We build transformative, context-aware technology that solves real problems for farming communities across Africa.', grad: 'from-amber-400 to-orange-500' },
-  { icon: Zap,        title: 'Impact',         desc: 'We focus on scalable, measurable outcomes that create lasting resilience and opportunity.', grad: 'from-blue-400 to-blue-600' },
-  { icon: Handshake,  title: 'Collaboration',  desc: 'We build long-term, trust-based partnerships with governments, NGOs, donors, and the private sector.', grad: 'from-purple-400 to-violet-600' },
-  { icon: ShieldCheck, title: 'Integrity',     desc: 'We act with transparency, honesty, and absolute accountability in every programme we deliver.', grad: 'from-rose-400 to-pink-600' },
-  { icon: Users,      title: 'Inclusion',      desc: 'We design for the last mile, ensuring our digital services are accessible regardless of literacy or location.', grad: 'from-teal-400 to-emerald-600' },
-];
+  { icon: Users, title: 'Teamwork', phrase: 'Team Esoko First' },
+  { icon: ShieldCheck, title: 'Integrity', phrase: 'Do the Right Thing' },
+  { icon: Navigation, title: 'Proactiveness', phrase: 'Think Ahead' },
+  { icon: Lightbulb, title: 'Innovation', phrase: 'Find Opportunity in Every Challenge' },
+  { icon: Handshake, title: 'Customer Experience', phrase: 'Give Everyone a Remarkable Experience' },
+] as const;
 
 export const GALLERY_IMAGES = [
   { src: `${ASSET_BASE}/about-hero.jpg`, alt: 'Esoko field agent interacting with a market trader', category: 'FIELD WORK' },

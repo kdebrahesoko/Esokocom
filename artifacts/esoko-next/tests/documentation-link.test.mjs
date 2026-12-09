@@ -5,13 +5,20 @@ import { ISSUE_REPORTING_URL } from "../src/lib/site-config.ts";
 
 const read = path => readFile(new URL(path, import.meta.url), "utf8");
 
-test("Documentation uses the single approved issue-portal destination", async () => {
+test("Resources Learn menu places Learn before Guides, links Support Ticket under Documentation, removes Developer Hub, and adds Support Ticket to Footer", async () => {
   assert.equal(ISSUE_REPORTING_URL, "https://issues.esoko.com/");
   const navbar = await read("../src/components/site/Navbar.tsx");
-  assert.match(navbar, /label: 'Documentation'[^\n]*desc: 'Report an issue'[^\n]*href: ISSUE_REPORTING_URL, external: true/);
+  const footer = await read("../src/components/site/Footer.tsx");
+  const learnIdx = navbar.indexOf("label: 'Learn'");
+  const guidesIdx = navbar.indexOf("label: 'Guides'");
+  assert.ok(learnIdx > 0 && guidesIdx > learnIdx, "Learn must appear before Guides");
+  assert.match(navbar, /label: 'Learn'[^\n]*href: '\/resources\/learn'/);
+  assert.match(navbar, /label: 'Documentation'[\s\S]*?href: ISSUE_REPORTING_URL[\s\S]*?label: 'Support Ticket'[^\n]*href: ISSUE_REPORTING_URL, external: true/);
   assert.doesNotMatch(navbar, /https:\/\/issues\.esoko\.com/);
   assert.match(navbar, /label: 'Reports'[^\n]*href: '\/resources\/reports'/);
-  assert.match(navbar, /label: 'Developer Hub'[^\n]*href: undefined/);
+  assert.doesNotMatch(navbar, /Developer Hub/);
+  assert.match(footer, /label: 'Learn', href: '\/resources\/learn'/);
+  assert.match(footer, /label: 'Support Ticket', href: ISSUE_REPORTING_URL, external: true/);
 });
 
 test("desktop and mobile Resources distinguish external links safely without changing internal navigation", async () => {
