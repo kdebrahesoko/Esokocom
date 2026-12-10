@@ -30,5 +30,8 @@ COPY --from=build /out/package.json ./
 COPY --from=build /out/node_modules ./node_modules
 COPY --from=build /app/artifacts/api-server/dist ./dist
 COPY --from=build /app/artifacts/esoko-website/dist/public ./public
+# WORKAROUND until app.ts serves STATIC_DIR itself: preloaded module that serves the website from the API's
+# HTTP server (non-/api GETs), see the file. Then drop this COPY and the --import below.
+COPY docker/serve-website.mjs ./
 EXPOSE 8080
-CMD ["node", "--enable-source-maps", "dist/index.mjs"]
+CMD ["node", "--enable-source-maps", "--import", "./serve-website.mjs", "dist/index.mjs"]
