@@ -49,7 +49,7 @@ if (staticDir) {
 
 `scanGate: 'enforce'` blocks a release when the PROD image scan finds a CRITICAL vulnerability that has a fix available. The build fails before the push. The Trivy report attached to the build lists the packages to upgrade.
 
-There is no `gitopsFile` yet, so a release tag pushes the image but deploys nothing. Add `gitopsFile: 'apps/<group>/esokocom.yaml'` to the Jenkinsfile once the app has a HelmRelease in `esoko-gitops`.
+A release tag also deploys to prod: with `gitopsFile: 'apps/esoko-website/esokocom.yaml'`, Jenkins commits the new tag to that HelmRelease in `esoko-gitops` and Flux rolls it out (namespace `esoko-website`). QA (https://qa-esokocom.esoko.com, docker3) runs `:alpha` from `development`. Deployment runbook: `prod/k8s/esokocom/README.md` in the infra repo.
 
 Release tags must be semver, `vX.Y.Z` (an optional `-suffix` is allowed). They are cut from `main`.
 
