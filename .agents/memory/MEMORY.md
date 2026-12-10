@@ -15,6 +15,7 @@
 - [Public CMS delivery](careers-delivery-scope.md) — shared website CMS for Careers and Blog; staff records stay separate and QA content is not launch-certified.
 - [Production internal routing](production-internal-routing.md) — the workspace loopback gateway is not a production listener; verify inter-service addresses against deployed topology.
 - [Verification environment](verification-environment.md) — ports, test loader limits, stale Next image cache, build env; separate tooling failures from app failures.
+- [Branch promotion workflow](branch-promotion-workflow.md) — work on development first, then merge to main through a reviewed pull request.
 - [Reduced-motion reveals](reduced-motion-reveals.md) — whileInView must not be removed under reduced motion or SSR-hidden content never appears.
 - [Website languages](website-languages.md) — French draft is preview-only; Twi/Ewe/Hausa staff-translated only; English parity pitfalls (/en prerender path, root matcher).
 - [Design system adoption](design-system-adoption.md) — Next.js adoption approved separately; extraction and pilot approval never imply permission to migrate other apps or redesign screens.
