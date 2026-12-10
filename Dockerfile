@@ -8,6 +8,13 @@
 FROM esoko/node:24-build AS build
 ENV CI=true
 COPY . .
+# STOPGAP until the 8 sector images are committed to attached_assets/ (where vite's @assets alias
+# points): fill in any that are missing from the same-named copies in the Next preview. Files that
+# are committed always win. Remove this step once attached_assets/sector-*.webp is in git.
+RUN mkdir -p attached_assets \
+ && for f in artifacts/esoko-next/public/site-assets/sector-*.webp; do \
+      [ -e "attached_assets/${f##*/}" ] || { cp "$f" attached_assets/ && echo "stopgap: using $f"; }; \
+    done
 RUN pnpm install --frozen-lockfile --ignore-scripts \
       --filter "@workspace/api-server..." --filter "@workspace/esoko-website..." \
  && NODE_ENV=production PORT=8080 BASE_PATH=/ pnpm --filter @workspace/esoko-website run build \

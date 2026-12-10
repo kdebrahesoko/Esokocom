@@ -64,7 +64,7 @@ docker build -t esokocom .
 docker run --rm -p 8080:8080 -e DATABASE_URL=... esokocom   # http://localhost:8080 and /api/healthz
 ```
 
-The build fails while the website's `@assets/*` images are missing from git: `vite.config.ts` aliases `@assets` to `attached_assets/`, which isn't committed.
+`vite.config.ts` aliases `@assets` to `attached_assets/`. Eight images the website imports from there (`sector-*.webp`) are not committed. **Stopgap:** until they are, the Dockerfile copies the same-named files from `artifacts/esoko-next/public/site-assets/` into `attached_assets/` before the website build. It only fills in files that are missing, and the build log prints `stopgap: using ...` for each one. The preview's copies may not match the Replit originals. Once the devs commit `attached_assets/sector-*.webp`, remove that `RUN` step.
 
 ## Runtime configuration
 
