@@ -1,27 +1,11 @@
 "use client";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import {
-  submitApplication,
-  submitCrmApplication,
-  validateApplication,
-  CV_TYPES,
-  CV_MAX_BYTES,
-  type ApplicationInput,
-} from "@/lib/careers";
-import { NEXT_BASE_PATH } from "@/lib/site-links";
+import { submitApplication, validateApplication, CV_TYPES, CV_MAX_BYTES, type ApplicationInput } from "@/lib/careers";
 
 const ANSWER_MAX = 2000;
 const CV_MB = Math.round(CV_MAX_BYTES / (1024 * 1024));
 
-export default function ApplicationForm({
-  jobId,
-  questions,
-  mode = "api",
-}: {
-  jobId: string;
-  questions: string[];
-  mode?: "api" | "crm-email";
-}) {
+export default function ApplicationForm({ jobId, questions }: { jobId: string; questions: string[] }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -35,11 +19,6 @@ export default function ApplicationForm({
   useEffect(() => setReady(true), []);
   const inFlight = useRef(false);
   const fileRef = useRef<HTMLInputElement>(null);
-
-  const actionUrl =
-    mode === "crm-email"
-      ? `${NEXT_BASE_PATH}/careers-apply/`
-      : `/api/jobs/${encodeURIComponent(jobId)}/apply`;
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -56,10 +35,7 @@ export default function ApplicationForm({
     inFlight.current = true;
     setSubmitting(true);
     try {
-      const message =
-        mode === "crm-email"
-          ? await submitCrmApplication(jobId, input, fetch, actionUrl)
-          : await submitApplication(jobId, input);
+      const message = await submitApplication(jobId, input);
       setName(""); setEmail(""); setPhone(""); setCoverLetter("");
       setAnswers(questions.map(() => "")); setCv(null);
       if (fileRef.current) fileRef.current.value = "";
@@ -72,9 +48,8 @@ export default function ApplicationForm({
     }
   }
 
-  return <form className="cs-form" method="post" action={actionUrl}
+  return <form className="cs-form" method="post" action={`/api/jobs/${encodeURIComponent(jobId)}/apply`}
     encType="multipart/form-data" onSubmit={onSubmit} aria-busy={submitting}>
-    {mode === "crm-email" && <input type="hidden" name="jobSlug" value={jobId} />}
     <noscript>Please enable JavaScript to submit an application and its custom answers.</noscript>
     <div className="cs-error" role="alert">{error}</div>
     <div className="cs-success" role="status" aria-live="polite">{success}</div>

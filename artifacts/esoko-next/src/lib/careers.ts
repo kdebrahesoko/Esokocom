@@ -89,24 +89,23 @@ export async function submitApplication(
   return data.message;
 }
 
-export async function submitCrmApplication(
-  slug: string,
-  input: ApplicationInput,
-  fetcher: typeof fetch = fetch,
-  endpoint = "/esoko-next/careers-apply/",
-): Promise<string> {
-  const body = applicationData(input);
-  body.set("jobSlug", slug);
-  const response = await fetcher(endpoint, { method: "POST", body });
-  const result: unknown = await response.json().catch(() => null);
-  const data = result && typeof result === "object" ? result as Record<string, unknown> : {};
-  if (!response.ok) {
-    throw new Error(typeof data.error === "string" ? data.error : `Application could not be submitted (HTTP ${response.status}).`);
-  }
-  if (response.status !== 201 || data.ok !== true || typeof data.message !== "string") {
-    throw new Error("The server returned an unexpected confirmation. Contact Esoko before submitting again.");
-  }
-  return data.message;
+export const CAREERS_HR_EMAIL = "hr@esoko.com";
+
+export function careersMailtoHref(job: Pick<PublicJob, "title" | "location">): string {
+  const title = job.title.replace(/[\r\n]+/g, " ").trim();
+  const location = job.location.replace(/[\r\n]+/g, " ").trim();
+  const subject = `Application: ${title}`;
+  const bodyLines = [
+    "Hello Esoko HR Team,",
+    "",
+    `I would like to apply for the ${title} position${location ? ` (${location})` : ""}.`,
+    "",
+    "Please find my CV attached.",
+    "",
+    "Full Name:",
+    "Phone Number:",
+  ];
+  return `mailto:${CAREERS_HR_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
 }
 
 export function deadlineDate(value: string): string | null {
