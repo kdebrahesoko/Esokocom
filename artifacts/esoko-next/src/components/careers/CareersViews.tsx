@@ -31,7 +31,7 @@ function Select({ name, label, value, options }: { name: string; label: string; 
   </label>;
 }
 
-export function CareersListing({ jobs, search }: { jobs: PublicJob[]; search: Search }) {
+export function CareersListing({ jobs, search, loadError = false }: { jobs: PublicJob[]; search: Search; loadError?: boolean }) {
   const q = one(search.q), department = one(search.department), location = one(search.location), type = one(search.type);
   const filtered = jobs.filter(j => {
     if (q && !`${j.title} ${j.department} ${j.skills.join(" ")}`.toLowerCase().includes(q.toLowerCase())) return false;
@@ -55,6 +55,11 @@ export function CareersListing({ jobs, search }: { jobs: PublicJob[]; search: Se
         Find a role where your skills create meaningful impact across African agriculture.
       </p>
     </div>
+    {loadError ? <div className="cs-empty" role="alert">
+      <h2>Open positions are temporarily unavailable</h2>
+      <p>We could not connect to the Careers CMS right now. Please try again shortly, or send your CV directly to <strong>{CAREERS_HR_EMAIL}</strong>.</p>
+      <a href={`mailto:${CAREERS_HR_EMAIL}?subject=${encodeURIComponent("Application — Esoko Careers")}`} className="cs-btn">Email {CAREERS_HR_EMAIL}</a>
+    </div> : <>
     <form className="cs-filters" method="get" action="/esoko-next/careers/#open-positions" role="search" aria-label="Filter vacancies">
       <label className="cs-field cs-field--grow">Search
         <input type="search" name="q" defaultValue={q} placeholder="Search by title, department, or skill…" />
@@ -81,6 +86,7 @@ export function CareersListing({ jobs, search }: { jobs: PublicJob[]; search: Se
         <h2 id="all-h">{featured.length ? "More open positions" : "Open positions"}</h2>
         <div className="cs-grid">{rest.map(j => <JobCard key={j.id} job={j} />)}</div>
       </section>}
+    </>}
     </>}
     </div>
   </section>;
