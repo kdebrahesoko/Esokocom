@@ -1,5 +1,5 @@
 import Link from '@/i18n/Link';
-import { jobIsExpired, type PublicJob } from "@/lib/careers";
+import { CAREERS_HR_EMAIL, careersMailtoHref, jobIsExpired, type PublicJob } from "@/lib/careers";
 import { applicationHref } from "@/lib/site-links";
 import ApplicationForm from "./ApplicationForm";
 
@@ -31,7 +31,7 @@ function Select({ name, label, value, options }: { name: string; label: string; 
   </label>;
 }
 
-export function CareersListing({ jobs, search }: { jobs: PublicJob[]; search: Search }) {
+export function CareersListing({ jobs, search, loadError = false }: { jobs: PublicJob[]; search: Search; loadError?: boolean }) {
   const q = one(search.q), department = one(search.department), location = one(search.location), type = one(search.type);
   const filtered = jobs.filter(j => {
     if (q && !`${j.title} ${j.department} ${j.skills.join(" ")}`.toLowerCase().includes(q.toLowerCase())) return false;
@@ -55,6 +55,11 @@ export function CareersListing({ jobs, search }: { jobs: PublicJob[]; search: Se
         Find a role where your skills create meaningful impact across African agriculture.
       </p>
     </div>
+    {loadError ? <div className="cs-empty" role="alert">
+      <h2>Open positions are temporarily unavailable</h2>
+      <p>We could not connect to the Careers CMS right now. Please try again shortly, or send your CV directly to <strong>{CAREERS_HR_EMAIL}</strong>.</p>
+      <a href={`mailto:${CAREERS_HR_EMAIL}?subject=${encodeURIComponent("Application — Esoko Careers")}`} className="cs-btn">Email {CAREERS_HR_EMAIL}</a>
+    </div> : <>
     <form className="cs-filters" method="get" action="/esoko-next/careers/#open-positions" role="search" aria-label="Filter vacancies">
       <label className="cs-field cs-field--grow">Search
         <input type="search" name="q" defaultValue={q} placeholder="Search by title, department, or skill…" />
@@ -82,6 +87,7 @@ export function CareersListing({ jobs, search }: { jobs: PublicJob[]; search: Se
         <div className="cs-grid">{rest.map(j => <JobCard key={j.id} job={j} />)}</div>
       </section>}
     </>}
+    </>}
     </div>
   </section>;
 }
@@ -94,8 +100,10 @@ function List({ title, items }: { title: string; items: string[] }) {
 export function CareerDetail({ job, related }: { job: PublicJob; related: PublicJob[] }) {
   const expired = jobIsExpired(job);
   const external = job.applicationMode === "external";
-  const applyHref = external ? job.applicationUrl : applicationHref(job.id);
-  const canApply = Boolean(applyHref) && !(external && expired);
+  const canApply = !(external && expired);
+  const mailtoHref = careersMailtoHref(job);
+  const externalApplyUrl = external ? job.applicationUrl : null;
+  const applyHref = external ? mailtoHref : applicationHref(job.id);
   const others = related.filter(r => r.id !== job.id).slice(0, 4);
   return <main className="cs-main">
     <nav className="cs-crumbs" aria-label="Breadcrumb"><Link href="/careers/">Careers</Link><span aria-hidden="true">/</span><span aria-current="page">{job.title}</span></nav>
@@ -110,9 +118,11 @@ export function CareerDetail({ job, related }: { job: PublicJob; related: Public
       {expired && <div className="cs-notice" role="note"><p>{external
         ? `The application deadline (${job.deadline}) has passed. Applications for this role are closed.`
         : `The displayed deadline (${job.deadline}) has passed, but this role is still listed as published. Please contact Esoko to confirm the deadline. You can still submit an application below.`}</p></div>}
-      {canApply && <div><a href={applyHref!} className="cs-btn"
-        {...(external ? { target: "_blank", rel: "noopener noreferrer", "aria-label": "Apply now (opens in a new tab)" } : {})}>Apply now</a></div>}
-      {external && !applyHref && !expired && <p className="cs-notice" role="note">The application link is not available. Please check back later.</p>}
+      {canApply && <div className="cs-actions">
+        <a href={applyHref} className="cs-btn">Apply now</a>
+        {externalApplyUrl && <a href={externalApplyUrl} className="cs-btn cs-btn--ghost"
+          target="_blank" rel="noopener noreferrer" aria-label="Apply on external portal (opens in a new tab)">External portal</a>}
+      </div>}
     </header>
     <div className="cs-layout">
       <div className="cs-body">
@@ -123,10 +133,19 @@ export function CareerDetail({ job, related }: { job: PublicJob; related: Public
         <List title="What We're Looking For" items={job.requirements} />
         <List title="Nice to Have" items={job.niceToHave} />
         <List title="What We Offer" items={job.benefits} />
-        {!external && <section id="apply" className="cs-apply" aria-labelledby="apply-h">
+        {canApply && <section id="apply" className="cs-apply" aria-labelledby="apply-h">
           <h2 id="apply-h">Apply for this Role</h2>
-          <p>Fill in the form below. CV upload is optional but recommended.</p>
-          <ApplicationForm key={job.id} jobId={job.id} questions={job.applicationQuestions} />
+          {external ? <>
+            <p>Click below to open your email app addressed to <strong>{CAREERS_HR_EMAIL}</strong> with this role pre-filled in the subject line. Attach your CV before sending.</p>
+            <div className="cs-actions">
+              <a href={mailtoHref} className="cs-btn">Apply via email ({CAREERS_HR_EMAIL})</a>
+              {externalApplyUrl && <a href={externalApplyUrl} className="cs-btn cs-btn--ghost"
+                target="_blank" rel="noopener noreferrer" aria-label="Apply on external portal (opens in a new tab)">External portal</a>}
+            </div>
+          </> : <>
+            <p>Fill in the form below. CV upload is optional but recommended.</p>
+            <ApplicationForm key={job.id} jobId={job.id} questions={job.applicationQuestions} />
+          </>}
         </section>}
       </div>
       <aside className="cs-aside">

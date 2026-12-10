@@ -89,6 +89,25 @@ export async function submitApplication(
   return data.message;
 }
 
+export const CAREERS_HR_EMAIL = "hr@esoko.com";
+
+export function careersMailtoHref(job: Pick<PublicJob, "title" | "location">): string {
+  const title = job.title.replace(/[\r\n]+/g, " ").trim();
+  const location = job.location.replace(/[\r\n]+/g, " ").trim();
+  const subject = `Application: ${title}`;
+  const bodyLines = [
+    "Hello Esoko HR Team,",
+    "",
+    `I would like to apply for the ${title} position${location ? ` (${location})` : ""}.`,
+    "",
+    "Please find my CV attached.",
+    "",
+    "Full Name:",
+    "Phone Number:",
+  ];
+  return `mailto:${CAREERS_HR_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
+}
+
 export function deadlineDate(value: string): string | null {
   const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   const text = /^([A-Za-z]+) (\d{1,2}), (\d{4})$/.exec(value);

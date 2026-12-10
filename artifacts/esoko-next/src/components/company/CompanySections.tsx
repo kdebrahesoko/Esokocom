@@ -181,7 +181,7 @@ export function JourneySection() {
       </section>
 
       <section className="relative flex min-h-[24rem] items-center justify-center overflow-hidden md:min-h-[32rem]">
-        <Image src={`${ASSET_BASE}/hero-slide-1.jpg`} alt="" fill sizes="100vw" className="object-cover object-center" />
+        <Image src={`${ASSET_BASE}/company-real-world-impact.webp`} alt="" fill sizes="100vw" className="object-cover object-center" />
         <div className="absolute inset-0 bg-primary/65" />
         <div className="relative z-10 text-center px-4">
           <h2 className="text-3xl md:text-5xl font-heading font-bold text-white max-w-4xl leading-tight">

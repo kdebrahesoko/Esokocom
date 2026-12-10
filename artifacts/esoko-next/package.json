@@ -15,8 +15,8 @@
   },
   "dependencies": {
     "@esoko/i18n-jsx": "link:./i18n-jsx",
-    "@workspace/esoko-design-system": "workspace:*",
     "@radix-ui/react-slot": "^1.5.0",
+    "@workspace/esoko-design-system": "workspace:*",
     "class-variance-authority": "catalog:",
     "clsx": "catalog:",
     "embla-carousel-react": "^8.6.0",
