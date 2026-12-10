@@ -180,28 +180,20 @@ test("optimized Company images reserve priority for one above-fold hero, not por
   assert.equal(priorities, 1);
 });
 
-test("approved gallery retains all six existing images and adds exactly the six confirmed no-face WebPs", async () => {
+test("approved gallery retains all 12 original items and adds 36 verified unique App Storage WebPs", async () => {
   const { COMPANY_GALLERY_IMAGES: images } = await data(new URL("gallery/gallery-data.ts", migrated), {
     "../CompanyData": { ASSET_BASE: "/esoko-next/site-assets" },
   });
   const { GALLERY_IMAGES: existing } = await data(new URL("CompanyData.ts", original));
-  assert.equal(images.length, 12);
-  assert.equal(new Set(images.map(image => image.id)).size, 12);
-  assert.equal(new Set(images.map(image => image.src)).size, 12);
+  assert.equal(images.length, 48);
+  assert.equal(new Set(images.map(image => image.id)).size, 48);
+  assert.equal(new Set(images.map(image => image.src)).size, 48);
   assert.deepEqual(images.filter(image => image.existing).map(image => image.src).sort(),
     existing.map(image => image.src).sort(), "No previously approved gallery image may disappear.");
-  assert.deepEqual(images.filter(image => !image.existing).map(image => image.src.split("/").at(-1)).sort(), [
-    "agricultural-input-bottles-on-shelves.webp",
-    "agricultural-products-and-input-shop-shelves.webp",
-    "feature-phone-weather-alert-example.webp",
-    "hands-holding-maize-kernels.webp",
-    "sprayers-and-inputs-in-farm-shop.webp",
-    "tablet-in-agricultural-input-shop.webp",
-  ].sort());
-  assert.deepEqual(images.map(image => image.id), [
+  assert.deepEqual(images.slice(0, 12).map(image => image.id), [
     "market", "tablet", "maize", "team", "field", "meeting",
     "registration", "helpline", "bottles", "sprayers", "products", "phone",
-  ], "Preserve the approved photographic arrangement.");
+  ], "Preserve the original 12-image photographic arrangement at the start.");
   for (const image of images) {
     assert.ok(image.alt.trim() && image.caption.trim());
     assert.ok(["Field work", "Technology", "Agriculture", "Team & communities"].includes(image.category));

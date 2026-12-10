@@ -8,20 +8,30 @@ import "./gallery.css";
 
 const CATEGORIES = ["All", "Field work", "Technology", "Agriculture", "Team & communities"] as const;
 const INITIAL_COUNT = 6;
+const LOAD_STEP = 12;
 
 export function CompanyGallery() {
   const [category, setCategory] = useState<(typeof CATEGORIES)[number]>("All");
-  const [expanded, setExpanded] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(INITIAL_COUNT);
   const [lightboxId, setLightboxId] = useState<string | null>(null);
   const [failedImages, setFailedImages] = useState<Set<string>>(() => new Set());
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const allImages = COMPANY_GALLERY_IMAGES as readonly GalleryImage[];
 
+  const categoryCounts = useMemo(() => {
+    const counts: Record<string, number> = { All: allImages.length };
+    for (const img of allImages) {
+      counts[img.category] = (counts[img.category] ?? 0) + 1;
+    }
+    return counts;
+  }, [allImages]);
+
   const filteredImages = useMemo(
     () => allImages.filter((image) => category === "All" || image.category === category),
     [allImages, category],
   );
-  const visibleImages = expanded ? filteredImages : filteredImages.slice(0, INITIAL_COUNT);
+  const visibleImages = filteredImages.slice(0, visibleCount);
+  const remainingCount = Math.max(0, filteredImages.length - visibleImages.length);
   const lightboxIndex = filteredImages.findIndex((image) => image.id === lightboxId);
   const lightboxImage = lightboxIndex >= 0 ? filteredImages[lightboxIndex] : null;
 
@@ -63,18 +73,18 @@ export function CompanyGallery() {
                 aria-pressed={category === item}
                 onClick={() => {
                   setCategory(item);
-                  setExpanded(false);
+                  setVisibleCount(INITIAL_COUNT);
                   setLightboxId(null);
                 }}
                 data-testid={`gallery-filter-${item.toLowerCase().replaceAll(/[^a-z]+/g, "-").replace(/-$/, "")}`}
               >
                 {item}
-                {item === "All" && <span className="company-gallery__filter-count">{allImages.length}</span>}
+                <span className="company-gallery__filter-count">{categoryCounts[item] ?? 0}</span>
               </button>
             ))}
           </div>
           <p className="company-gallery__count" aria-live="polite">
-            {filteredImages.length} {filteredImages.length === 1 ? "image" : "images"}
+            Showing {visibleImages.length} of {filteredImages.length} {filteredImages.length === 1 ? "image" : "images"}
           </p>
         </div>
 
@@ -99,17 +109,39 @@ export function CompanyGallery() {
           ))}
         </div>
 
-        {!expanded && filteredImages.length > INITIAL_COUNT && (
+        {(remainingCount > 0 || visibleImages.length > INITIAL_COUNT) && (
           <div className="company-gallery__more-wrap">
-            <button
-              className="company-gallery__more"
-              type="button"
-              onClick={() => setExpanded(true)}
-              data-testid="gallery-view-more"
-            >
-              View all {filteredImages.length} images
-              <span aria-hidden="true">({filteredImages.length - visibleImages.length} more)</span>
-            </button>
+            {remainingCount > LOAD_STEP && (
+              <button
+                className="company-gallery__more company-gallery__more--primary"
+                type="button"
+                onClick={() => setVisibleCount((count) => Math.min(filteredImages.length, count + LOAD_STEP))}
+                data-testid="gallery-load-more"
+              >
+                Load {Math.min(LOAD_STEP, remainingCount)} more
+              </button>
+            )}
+            {remainingCount > 0 && (
+              <button
+                className="company-gallery__more"
+                type="button"
+                onClick={() => setVisibleCount(filteredImages.length)}
+                data-testid="gallery-view-more"
+              >
+                View all {filteredImages.length} images
+                <span aria-hidden="true">({remainingCount} more)</span>
+              </button>
+            )}
+            {remainingCount === 0 && visibleImages.length > INITIAL_COUNT && (
+              <button
+                className="company-gallery__more"
+                type="button"
+                onClick={() => setVisibleCount(INITIAL_COUNT)}
+                data-testid="gallery-show-fewer"
+              >
+                Show fewer images
+              </button>
+            )}
           </div>
         )}
       </div>
