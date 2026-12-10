@@ -1,5 +1,5 @@
 import Link from '@/i18n/Link';
-import { jobIsExpired, type PublicJob } from "@/lib/careers";
+import { CAREERS_HR_EMAIL, careersMailtoHref, jobIsExpired, type PublicJob } from "@/lib/careers";
 import { applicationHref } from "@/lib/site-links";
 import ApplicationForm from "./ApplicationForm";
 
@@ -94,9 +94,10 @@ function List({ title, items }: { title: string; items: string[] }) {
 export function CareerDetail({ job, related }: { job: PublicJob; related: PublicJob[] }) {
   const expired = jobIsExpired(job);
   const external = job.applicationMode === "external";
-  const showApplyForm = !(external && expired);
+  const canApply = !(external && expired);
+  const mailtoHref = careersMailtoHref(job);
   const externalApplyUrl = external ? job.applicationUrl : null;
-  const applyHref = applicationHref(job.id);
+  const applyHref = external ? mailtoHref : applicationHref(job.id);
   const others = related.filter(r => r.id !== job.id).slice(0, 4);
   return <main className="cs-main">
     <nav className="cs-crumbs" aria-label="Breadcrumb"><Link href="/careers/">Careers</Link><span aria-hidden="true">/</span><span aria-current="page">{job.title}</span></nav>
@@ -111,7 +112,7 @@ export function CareerDetail({ job, related }: { job: PublicJob; related: Public
       {expired && <div className="cs-notice" role="note"><p>{external
         ? `The application deadline (${job.deadline}) has passed. Applications for this role are closed.`
         : `The displayed deadline (${job.deadline}) has passed, but this role is still listed as published. Please contact Esoko to confirm the deadline. You can still submit an application below.`}</p></div>}
-      {showApplyForm && <div className="cs-actions">
+      {canApply && <div className="cs-actions">
         <a href={applyHref} className="cs-btn">Apply now</a>
         {externalApplyUrl && <a href={externalApplyUrl} className="cs-btn cs-btn--ghost"
           target="_blank" rel="noopener noreferrer" aria-label="Apply on external portal (opens in a new tab)">External portal</a>}
@@ -126,12 +127,19 @@ export function CareerDetail({ job, related }: { job: PublicJob; related: Public
         <List title="What We're Looking For" items={job.requirements} />
         <List title="Nice to Have" items={job.niceToHave} />
         <List title="What We Offer" items={job.benefits} />
-        {showApplyForm && <section id="apply" className="cs-apply" aria-labelledby="apply-h">
+        {canApply && <section id="apply" className="cs-apply" aria-labelledby="apply-h">
           <h2 id="apply-h">Apply for this Role</h2>
-          <p>{external
-            ? "Fill in the form below to send your application to hr@esoko.com. CV upload is optional but recommended."
-            : "Fill in the form below. CV upload is optional but recommended."}</p>
-          <ApplicationForm key={job.id} jobId={job.id} questions={job.applicationQuestions} mode={external ? "crm-email" : "api"} />
+          {external ? <>
+            <p>Click below to open your email app addressed to <strong>{CAREERS_HR_EMAIL}</strong> with this role pre-filled in the subject line. Attach your CV before sending.</p>
+            <div className="cs-actions">
+              <a href={mailtoHref} className="cs-btn">Apply via email ({CAREERS_HR_EMAIL})</a>
+              {externalApplyUrl && <a href={externalApplyUrl} className="cs-btn cs-btn--ghost"
+                target="_blank" rel="noopener noreferrer" aria-label="Apply on external portal (opens in a new tab)">External portal</a>}
+            </div>
+          </> : <>
+            <p>Fill in the form below. CV upload is optional but recommended.</p>
+            <ApplicationForm key={job.id} jobId={job.id} questions={job.applicationQuestions} />
+          </>}
         </section>}
       </div>
       <aside className="cs-aside">
