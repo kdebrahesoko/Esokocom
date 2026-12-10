@@ -45,6 +45,6 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Pages only: skip Next internals, the assistant and weather data routes, public assets and any file with an extension.
-  matcher: ["/", "/((?!_next/|assistant/|weather-data/|api/|site-assets/|favicon|robots|sitemap|.*\\.[a-zA-Z0-9]+$).*)"],
+  // Pages only: skip Next internals, the assistant, weather data, careers apply routes, public assets and any file with an extension.
+  matcher: ["/", "/((?!_next/|assistant/|weather-data/|careers-apply/|api/|site-assets/|favicon|robots|sitemap|.*\\.[a-zA-Z0-9]+$).*)"],
 };

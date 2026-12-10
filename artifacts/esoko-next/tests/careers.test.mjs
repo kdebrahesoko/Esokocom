@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   validateApplication, applicationData, submitApplication, deadlineDate, jobIsExpired,
-  careersMailtoHref, CAREERS_HR_EMAIL, CV_MAX_BYTES, CV_TYPES,
+  CV_MAX_BYTES, CV_TYPES,
 } from "../src/lib/careers.ts";
 
 const input = (values = {}) => ({
@@ -107,12 +107,4 @@ test("known deadlines parse strictly; impossible or ambiguous dates do not", () 
 test("expired deadline detection is deterministic without changing global time", () => {
   assert.equal(jobIsExpired({ deadline: "September 30, 2026" }, Date.parse("2026-11-07")), true);
   assert.equal(jobIsExpired({ deadline: "December 31, 2026" }, Date.parse("2026-11-07")), false);
-});
-test("careersMailtoHref targets hr@esoko.com with encoded role title and clean body", () => {
-  const href = careersMailtoHref({ title: "Field Agent\r\nRole", location: "Accra, Ghana" });
-  assert.equal(CAREERS_HR_EMAIL, "hr@esoko.com");
-  assert.ok(href.startsWith("mailto:hr@esoko.com?subject="));
-  assert.ok(href.includes(encodeURIComponent("Application: Field Agent Role")));
-  assert.ok(href.includes(encodeURIComponent("Accra, Ghana")));
-  assert.doesNotMatch(href, /\+/);
 });
