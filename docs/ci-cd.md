@@ -21,6 +21,11 @@ The mobile app, `esoko-next`, the design system and the mockup sandbox are not i
 
 ## Needed in the app: serve the website from Express (dev change)
 
+**Workaround in place until then:** the image preloads `docker/serve-website.mjs` (`node --import`), which wraps the
+API's HTTP server and serves `STATIC_DIR` for every non-`/api` GET/HEAD (files, `index.html` for app routes, hashed
+`/assets/*` cached for a year, missing assets 404). `/api` goes to Express unchanged. Once the snippet below is in
+`app.ts`, remove that file, its `COPY` and the `--import` from the Dockerfile `CMD`.
+
 The image sets `STATIC_DIR=/app/public`. The API has to serve that folder, so `artifacts/api-server/src/app.ts` needs this after `app.use("/api", router);`. Without it, the image answers `/api` only and the website paths return 404.
 
 ```ts
