@@ -180,7 +180,7 @@ test("missing credentials and unsafe endpoints fail before making a request", as
   assert.equal(calls, 0);
 });
 
-test("credentials stay in the server-only boundary and UI uses explicit external application mode", () => {
+test("credentials stay in the server-only boundary and UI routes CRM applications to the email form while keeping expired roles closed", () => {
   const api = fs.readFileSync(new URL("../src/lib/careers-api.ts", import.meta.url), "utf8");
   assert.match(api, /import "server-only"/);
   assert.match(api, /websiteDeliveryOptions/);
@@ -190,8 +190,8 @@ test("credentials stay in the server-only boundary and UI uses explicit external
   assert.match(config, /process.env.ESOKO_WEBSITE_DELIVERY_KEY/);
   assert.doesNotMatch(api, /NEXT_PUBLIC_|ESOKO_INTERNAL_API_BASE_URL/);
   const view = fs.readFileSync(new URL("../src/components/careers/CareersViews.tsx", import.meta.url), "utf8");
-  assert.match(view, /external \? job.applicationUrl/);
-  assert.match(view, /\{!external && <section id="apply"/);
-  assert.match(view, /target: "_blank", rel: "noopener noreferrer"/);
+  assert.match(view, /showApplyForm = !\(external && expired\)/);
+  assert.match(view, /mode=\{external \? "crm-email" : "api"\}/);
+  assert.match(view, /target="_blank" rel="noopener noreferrer"/);
   assert.match(view, /external && expired/);
 });

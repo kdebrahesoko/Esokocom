@@ -89,6 +89,26 @@ export async function submitApplication(
   return data.message;
 }
 
+export async function submitCrmApplication(
+  slug: string,
+  input: ApplicationInput,
+  fetcher: typeof fetch = fetch,
+  endpoint = "/esoko-next/careers-apply/",
+): Promise<string> {
+  const body = applicationData(input);
+  body.set("jobSlug", slug);
+  const response = await fetcher(endpoint, { method: "POST", body });
+  const result: unknown = await response.json().catch(() => null);
+  const data = result && typeof result === "object" ? result as Record<string, unknown> : {};
+  if (!response.ok) {
+    throw new Error(typeof data.error === "string" ? data.error : `Application could not be submitted (HTTP ${response.status}).`);
+  }
+  if (response.status !== 201 || data.ok !== true || typeof data.message !== "string") {
+    throw new Error("The server returned an unexpected confirmation. Contact Esoko before submitting again.");
+  }
+  return data.message;
+}
+
 export function deadlineDate(value: string): string | null {
   const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   const text = /^([A-Za-z]+) (\d{1,2}), (\d{4})$/.exec(value);
