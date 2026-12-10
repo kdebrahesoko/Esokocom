@@ -136,6 +136,13 @@ test("Company hero has no illustrative dashboard overlays or perpetual widget an
   assert.doesNotMatch(hero, /repeat:\s*Infinity|backdrop-blur/);
 });
 
+test("real-world impact section uses the supplied, optimized field photograph", async () => {
+  const sections = await fs.readFile(new URL("CompanySections.tsx", migrated), "utf8");
+  assert.match(sections, /company-real-world-impact\.webp/);
+  const image = await fs.stat(new URL("../public/site-assets/company-real-world-impact.webp", import.meta.url));
+  assert.ok(image.size < 250 * 1024, "The hero photograph should stay below 250 KB.");
+});
+
 test("Company section composition and section ordering match the approved layout", async () => {
   const source = await fs.readFile(new URL("CompanyPage.tsx", original), "utf8");
   const next = await fs.readFile(new URL("CompanyPage.tsx", migrated), "utf8");
