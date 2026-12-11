@@ -76,6 +76,21 @@ docker build -t esokocom .
 docker run --rm -p 8080:8080 -e DATABASE_URL=... esokocom   # http://localhost:8080 and /api/healthz
 ```
 
+For a full local stack with PostgreSQL and MinIO S3, use the root `docker-compose.yml` and `.env.production.example`:
+
+```bash
+docker compose up --build
+pnpm --filter @workspace/scripts run verify-golive -- --url http://localhost:8080 --check-legacy-redirect
+```
+
+To copy existing Replit GCS objects to your target S3 bucket before cutover (read-only on GCS, never deletes originals):
+
+```bash
+S3_BUCKET=... S3_REGION=... S3_ACCESS_KEY_ID=... S3_SECRET_ACCESS_KEY=... \
+  pnpm --filter @workspace/api-server exec tsx src/scripts/migrate-gcs-to-s3.ts --dry-run
+# Add --execute once the dry-run list looks right
+```
+
 `vite.config.ts` aliases `@assets` to `attached_assets/`. All eight `attached_assets/sector-*.webp` source images are committed directly to the repository.
 
 ## Runtime configuration

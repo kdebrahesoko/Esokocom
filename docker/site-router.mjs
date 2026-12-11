@@ -159,8 +159,16 @@ function route(req, res) {
   if (pathname === "/api" || pathname.startsWith("/api/")) return false;
 
   // Root Next.js mode (NEXT_BASE_PATH=""): /admin/* and Vite /assets/* go to STATIC_DIR,
-  // everything else (public pages, /_next/*, /site-assets/*, /assistant/*, /weather-data/*) goes to Next.js.
+  // legacy /esoko-next/* paths 301-redirect to /, and everything else goes to Next.js.
   if (nextDir && !nextBase) {
+    if (pathname === "/esoko-next" || pathname.startsWith("/esoko-next/")) {
+      const urlObj = new URL(req.url, "http://localhost");
+      const targetPath = pathname.slice("/esoko-next".length) || "/";
+      const location = `${targetPath}${urlObj.search}`;
+      res.writeHead(301, { Location: location, "Cache-Control": "public, max-age=3600" });
+      res.end();
+      return true;
+    }
     if (root && (req.method === "GET" || req.method === "HEAD") && isViteStaffPath(pathname)) {
       return serveStatic(req, res, pathname);
     }

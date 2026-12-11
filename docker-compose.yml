@@ -1,0 +1,97 @@
+# Local production-like stack for testing the esokocom container with PostgreSQL + MinIO S3.
+# Usage:
+#   docker compose up --build
+# Then verify:
+#   pnpm --filter @workspace/scripts run verify-golive -- --url http://localhost:8080 --check-legacy-redirect
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-esoko}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-esoko_local_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-esoko}
+    ports:
+      - "5432:5432"
+    volumes:
+      - esoko_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${S3_ACCESS_KEY_ID:-esokominio}
+      MINIO_ROOT_PASSWORD: ${S3_SECRET_ACCESS_KEY:-esokominio123}
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - esoko_minio:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  minio-init:
+    image: minio/mc:latest
+    depends_on:
+      minio:
+        condition: service_healthy
+    entrypoint: >
+      /bin/sh -c "
+      mc alias set local http://minio:9000 ${S3_ACCESS_KEY_ID:-esokominio} ${S3_SECRET_ACCESS_KEY:-esokominio123} &&
+      mc mb --ignore-existing local/${S3_BUCKET:-esoko-media} &&
+      exit 0
+      "
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        ESOKO_PUBLIC_SITE_URL: ${ESOKO_PUBLIC_SITE_URL:-http://localhost:8080}
+        BASE_PATH: ""
+    depends_on:
+      postgres:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
+    ports:
+      - "8080:8080"
+    environment:
+      NODE_ENV: production
+      PORT: "8080"
+      DATABASE_URL: ${DATABASE_URL:-postgresql://esoko:esoko_local_dev@postgres:5432/esoko}
+      ESOKO_PUBLIC_SITE_URL: ${ESOKO_PUBLIC_SITE_URL:-http://localhost:8080}
+      ESOKO_NOINDEX: ${ESOKO_NOINDEX:-}
+      ESOKO_WEBSITE_DELIVERY_API_URL: ${ESOKO_WEBSITE_DELIVERY_API_URL:-}
+      ESOKO_WEBSITE_DELIVERY_KEY: ${ESOKO_WEBSITE_DELIVERY_KEY:-}
+      S3_BUCKET: ${S3_BUCKET:-esoko-media}
+      S3_REGION: ${S3_REGION:-us-east-1}
+      S3_ENDPOINT: ${S3_ENDPOINT:-http://minio:9000}
+      S3_FORCE_PATH_STYLE: ${S3_FORCE_PATH_STYLE:-true}
+      S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:-esokominio}
+      S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:-esokominio123}
+      S3_PUBLIC_PREFIX: ${S3_PUBLIC_PREFIX:-public}
+      S3_PRIVATE_PREFIX: ${S3_PRIVATE_PREFIX:-.private}
+      SESSION_SECRET: ${SESSION_SECRET:-local-dev-session-secret-change-in-production-32chars}
+      ADMIN_API_KEY: ${ADMIN_API_KEY:-}
+      SUPER_ADMIN_EMAIL: ${SUPER_ADMIN_EMAIL:-}
+      SUPER_ADMIN_PASSWORD: ${SUPER_ADMIN_PASSWORD:-}
+      AI_INTEGRATIONS_OPENAI_BASE_URL: ${AI_INTEGRATIONS_OPENAI_BASE_URL:-}
+      AI_INTEGRATIONS_OPENAI_API_KEY: ${AI_INTEGRATIONS_OPENAI_API_KEY:-}
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/api/healthz || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  esoko_pgdata:
+  esoko_minio:
