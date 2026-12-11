@@ -6,7 +6,7 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { usePathname } from 'next/navigation';
 import { SiteLink as Link } from '@/components/site/SiteLink';
-import { DEMO_HREF, normalizeSitePath } from '@/lib/site-links';
+import { DEMO_HREF, NEXT_BASE_PATH, normalizeSitePath } from '@/lib/site-links';
 import { ISSUE_REPORTING_URL } from '@/lib/site-config';
 
 /** Basepath-free, trailing-slash-free pathname (e.g. "/resources/blog"). */
@@ -256,7 +256,7 @@ export function Navbar() {
           {/* Logo */}
           <Link href="/" className="flex items-center z-10" data-testid="nav-logo" aria-label="Esoko home">
             <img
-              src="/esoko-next/site-assets/esoko-logo.png"
+              src={`${NEXT_BASE_PATH}/site-assets/esoko-logo.png`}
               alt="Esoko"
               style={{ height: '44px', width: 'auto', display: 'block', transition: 'filter 0.3s ease' }}
             />
@@ -580,7 +580,7 @@ function CompanyFeaturedCard({ onClose, mobile = false }: { onClose: () => void;
         data-testid={mobile ? 'mobile-company-feature' : 'menu-company-feature'}
       >
         <img
-          src="/esoko-next/site-assets/about-hero.jpg"
+          src={`${NEXT_BASE_PATH}/site-assets/about-hero.jpg`}
           alt=""
           aria-hidden="true"
           className={`absolute inset-0 w-full object-cover transition-transform duration-500 group-hover:scale-105 ${

@@ -2,9 +2,20 @@ import type { NextConfig } from "next";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+const rawBasePath = (
+  process.env.NEXT_PUBLIC_BASE_PATH ??
+  process.env.BASE_PATH ??
+  ""
+).replace(/\/+$/, "");
+const basePath = rawBasePath === "/" ? "" : rawBasePath;
+const isPreviewNoindex = basePath !== "" || process.env.ESOKO_NOINDEX === "true";
+
 const nextConfig: NextConfig = {
   transpilePackages: ["@workspace/esoko-design-system"],
-  basePath: "/esoko-next",
+  ...(basePath ? { basePath } : {}),
+  env: {
+    NEXT_PUBLIC_BASE_PATH: basePath,
+  },
   trailingSlash: true,
   poweredByHeader: false,
   // The development indicator loads Geist from /__nextjs_font/ outside this
@@ -33,6 +44,7 @@ const nextConfig: NextConfig = {
     root: path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../.."),
   },
   async headers() {
+    if (!isPreviewNoindex) return [];
     return [
       {
         source: "/:path*",

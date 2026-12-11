@@ -1,6 +1,6 @@
 import Link from '@/i18n/Link';
 import { CAREERS_HR_EMAIL, careersMailtoHref, jobIsExpired, type PublicJob } from "@/lib/careers";
-import { applicationHref } from "@/lib/site-links";
+import { applicationHref, NEXT_BASE_PATH } from "@/lib/site-links";
 import ApplicationForm from "./ApplicationForm";
 
 type Search = Record<string, string | string[] | undefined>;
@@ -60,7 +60,7 @@ export function CareersListing({ jobs, search, loadError = false }: { jobs: Publ
       <p>We could not connect to the Careers CMS right now. Please try again shortly, or send your CV directly to <strong>{CAREERS_HR_EMAIL}</strong>.</p>
       <a href={`mailto:${CAREERS_HR_EMAIL}?subject=${encodeURIComponent("Application — Esoko Careers")}`} className="cs-btn">Email {CAREERS_HR_EMAIL}</a>
     </div> : <>
-    <form className="cs-filters" method="get" action="/esoko-next/careers/#open-positions" role="search" aria-label="Filter vacancies">
+    <form className="cs-filters" method="get" action={`${NEXT_BASE_PATH}/careers/#open-positions`} role="search" aria-label="Filter vacancies">
       <label className="cs-field cs-field--grow">Search
         <input type="search" name="q" defaultValue={q} placeholder="Search by title, department, or skill…" />
       </label>

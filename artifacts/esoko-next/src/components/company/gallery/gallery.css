@@ -94,14 +94,21 @@
 
 .company-gallery__filter-count {
   display: inline-grid;
-  min-width: 1.3rem;
-  height: 1.3rem;
-  padding-inline: 0.2rem;
+  min-width: 1.45rem;
+  height: 1.35rem;
+  padding-inline: 0.3rem;
   place-items: center;
   border-radius: 999px;
-  background: hsl(var(--background) / 0.16);
+  background: hsl(var(--muted));
+  color: var(--ep-muted);
   font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
   line-height: 1;
+}
+
+.company-gallery__filter[aria-pressed="true"] .company-gallery__filter-count {
+  background: hsl(var(--background) / 0.18);
+  color: hsl(var(--background));
 }
 
 .company-gallery__count {
@@ -312,7 +319,9 @@
 
 .company-gallery__more-wrap {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
+  gap: 0.75rem;
   padding-top: 1.5rem;
 }
 
@@ -325,6 +334,15 @@
   color: var(--ep-green);
   font-size: 0.875rem;
   font-weight: 700;
+}
+
+.company-gallery__more--primary {
+  background: var(--ep-green);
+  color: hsl(var(--background));
+}
+
+.company-gallery__more--primary:hover {
+  opacity: 0.92;
 }
 
 .company-gallery__more span {
@@ -584,7 +602,7 @@
 
 @media (min-width: 768px) {
   .company-gallery__gallery:not([data-filter="All"]) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     grid-auto-rows: auto;
   }
   .company-gallery__gallery:not([data-filter="All"]) .company-gallery__photo {
@@ -596,6 +614,10 @@
     aspect-ratio: 3 / 2;
   }
   .company-gallery__gallery:not([data-filter="All"]) .company-gallery__image-wrap > img {
+    object-fit: cover;
+  }
+  .company-gallery__gallery:not([data-filter="All"]) .company-gallery__photo[data-image-id="phone"] .company-gallery__image-wrap > img,
+  .company-gallery__gallery:not([data-filter="All"]) .company-gallery__photo[data-image-id="registration"] .company-gallery__image-wrap > img {
     object-fit: contain;
   }
 }

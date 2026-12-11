@@ -38,7 +38,7 @@ async function uploadCvToGcs(buffer: Buffer, mimeType: string): Promise<string> 
     body: buffer,
     headers: { "Content-Type": mimeType },
   });
-  if (!uploadRes.ok) throw new Error(`GCS upload failed: ${uploadRes.status}`);
+  if (!uploadRes.ok) throw new Error(`Object storage upload failed: ${uploadRes.status}`);
   return objectStorageService.normalizeObjectEntityPath(uploadURL);
 }
 

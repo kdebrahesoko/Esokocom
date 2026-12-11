@@ -4,7 +4,7 @@ import {
 } from 'lucide-react';
 
 /* Verbatim copies of the original CareersPage static constants (asset paths prefixed). */
-export const ASSET_BASE = '/esoko-next/site-assets';
+export const ASSET_BASE = `${(typeof process !== 'undefined' ? (process.env.NEXT_PUBLIC_BASE_PATH ?? '') : '').replace(/\/+$/, '')}/site-assets`;
 
 export const WHY_JOIN = [
   { icon: Sprout,   title: 'Purpose Driven',          desc: 'Build technology that improves lives and strengthens rural communities across Africa.',            grad: 'from-emerald-400 to-green-600' },

@@ -8,6 +8,7 @@ import {
   formatResourceDate, formatResourceDateTime, estimateReadTime,
 } from "@/lib/resources";
 import { resourceHref, resourceImage, safePublicUrl } from "@/lib/resource-urls";
+import { NEXT_BASE_PATH } from "@/lib/site-links";
 import { ResourceShare } from "./ResourceShare";
 import { BrowseByTypeSection, FeaturedInsightsSection, ResourcesHero, type TypeCounts } from "./ResourcesParity";
 
@@ -113,7 +114,7 @@ export function ResourceBrowser({ data, categories, tags, search, type, counts }
   const webinarStatus = one(search.webinarStatus);
   const label = type ? TYPE_LABELS[type] ?? "Resources" : "Resources";
   const base = type ? `/resources/${type}/` : "/resources/";
-  const action = type ? `/esoko-next/resources/${type}/` : "/esoko-next/resources/";
+  const action = type ? `${NEXT_BASE_PATH}/resources/${type}/` : `${NEXT_BASE_PATH}/resources/`;
   const filtered = Boolean(q || category || tag || webinarStatus);
   const showFeatured = !filtered && data.page <= 1;
   const featured = showFeatured ? data.resources.filter((r) => r.featured).slice(0, 4) : [];

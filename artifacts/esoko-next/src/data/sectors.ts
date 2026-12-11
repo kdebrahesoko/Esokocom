@@ -4,14 +4,15 @@ import {
 } from 'lucide-react';
 import type { ComponentType } from 'react';
 
-const imgAgriculture = '/esoko-next/site-assets/sector-agriculture.webp';
-const imgGovernment = '/esoko-next/site-assets/sector-government.webp';
-const imgNgos = '/esoko-next/site-assets/sector-ngos.webp';
-const imgEducation = '/esoko-next/site-assets/sector-education.webp';
-const imgSustainability = '/esoko-next/site-assets/sector-sustainability.webp';
-const imgFinancialInclusion = '/esoko-next/site-assets/sector-financial-inclusion.webp';
-const imgRenewableEnergy = '/esoko-next/site-assets/sector-renewable-energy.webp';
-const imgSupplyChain = '/esoko-next/site-assets/sector-supply-chain.webp';
+const SITE_BASE = (typeof process !== 'undefined' ? (process.env.NEXT_PUBLIC_BASE_PATH ?? '') : '').replace(/\/+$/, '');
+const imgAgriculture = `${SITE_BASE}/site-assets/sector-agriculture.webp`;
+const imgGovernment = `${SITE_BASE}/site-assets/sector-government.webp`;
+const imgNgos = `${SITE_BASE}/site-assets/sector-ngos.webp`;
+const imgEducation = `${SITE_BASE}/site-assets/sector-education.webp`;
+const imgSustainability = `${SITE_BASE}/site-assets/sector-sustainability.webp`;
+const imgFinancialInclusion = `${SITE_BASE}/site-assets/sector-financial-inclusion.webp`;
+const imgRenewableEnergy = `${SITE_BASE}/site-assets/sector-renewable-energy.webp`;
+const imgSupplyChain = `${SITE_BASE}/site-assets/sector-supply-chain.webp`;
 
 export interface SectorData {
   id: string;

@@ -3,9 +3,9 @@
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check, ChevronDown, Globe2 } from 'lucide-react';
-import { LOCALE_COOKIE, getLocale, routableLocales } from '@/i18n/locales';
+import { LOCALE_COOKIE, getLocale } from '@/i18n/locales';
 import { localizePath, stripLocalePrefix } from '@/i18n/paths';
-import { useLocaleCode } from '@/i18n/I18nProvider';
+import { useAvailableLocales, useLocaleCode } from '@/i18n/I18nProvider';
 import { NEXT_BASE_PATH } from '@/lib/site-links';
 
 /** Remember an explicit language choice for a year. */
@@ -40,7 +40,7 @@ export function LanguageSwitcher({ id, className, isOpen, isScrolled, onToggle, 
 }) {
   const pathname = usePathname();
   const current = useLocaleCode();
-  const locales = routableLocales();
+  const locales = useAvailableLocales();
   if (locales.length < 2) return null;
   const currentConfig = getLocale(current);
   const menuId = `site-language-menu-${id}`;

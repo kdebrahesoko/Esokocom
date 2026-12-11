@@ -3,8 +3,9 @@
 import { useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { useReducedMotion } from '@workspace/esoko-design-system/hooks/use-reduced-motion';
+import { NEXT_BASE_PATH } from '@/lib/site-links';
 
-const ASSET_BASE = '/esoko-next/site-assets';
+const ASSET_BASE = `${NEXT_BASE_PATH}/site-assets`;
 /* ─── Partner logos ─────────────────────────────────────────────────── */
 const LOGOS = [
   { src: '/partners/partner-01.webp', alt: 'International Finance Corporation (IFC)' },

@@ -1,5 +1,6 @@
 import { API_TYPE_TO_PUBLIC } from "./resources";
 import type { ResourceListItem } from "./resources";
+import { NEXT_BASE_PATH } from "./site-links";
 
 export function isPublicType(type: string): boolean {
   return ["blog", "events", "podcasts", "webinars", "research", "customer-stories", "reports", "guides"].includes(type);
@@ -19,12 +20,13 @@ export function safePublicUrl(value: string | null | undefined): string | null {
 }
 
 export function resourceImage(value: string | null | undefined): string {
-  if (!value) return "/esoko-next/resources-fallback.jpg";
+  const fallback = `${NEXT_BASE_PATH}/resources-fallback.jpg`;
+  if (!value) return fallback;
   const safe = safePublicUrl(value);
   if (safe) return safe;
   // Object-storage keys, not arbitrary URL schemes.
   if (!value.includes(":") && !value.startsWith("//")) {
     return `/api/storage/public-objects/${value.split("/").map(encodeURIComponent).join("/")}`;
   }
-  return "/esoko-next/resources-fallback.jpg";
+  return fallback;
 }

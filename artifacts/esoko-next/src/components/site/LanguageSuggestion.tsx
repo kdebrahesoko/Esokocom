@@ -3,8 +3,8 @@
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { X } from 'lucide-react';
-import { LOCALE_COOKIE, SUGGESTION_DISMISSED_KEY, routableLocales } from '@/i18n/locales';
-import { useLocaleCode } from '@/i18n/I18nProvider';
+import { LOCALE_COOKIE, SUGGESTION_DISMISSED_KEY, type LocaleConfig } from '@/i18n/locales';
+import { useAvailableLocales, useLocaleCode } from '@/i18n/I18nProvider';
 import { localeHrefFor, switchToLocale } from './LanguageSwitcher';
 
 /** Prompt text written in the suggested language itself; never machine-translated at runtime. */
@@ -13,8 +13,8 @@ const PROMPTS: Record<string, { message: string; action: string; dismiss: string
   fr: { message: 'Cette page est disponible en français.', action: 'Voir en français', dismiss: 'Fermer' },
 };
 
-function preferredLocale(current: string): string | null {
-  const available = routableLocales().map(l => l.code).filter(code => PROMPTS[code]);
+function preferredLocale(current: string, locales: LocaleConfig[]): string | null {
+  const available = locales.map(l => l.code).filter(code => PROMPTS[code]);
   for (const tag of navigator.languages ?? [navigator.language]) {
     const base = tag.toLowerCase().split('-')[0];
     if (base === current) return null; // the visitor already reads a language they prefer
@@ -29,17 +29,18 @@ function preferredLocale(current: string): string | null {
  */
 export function LanguageSuggestion() {
   const current = useLocaleCode();
+  const locales = useAvailableLocales();
   const pathname = usePathname();
   const [suggested, setSuggested] = useState<string | null>(null);
 
   useEffect(() => {
-    if (routableLocales().length < 2) return;
+    if (locales.length < 2) return;
     try {
       if (document.cookie.split('; ').some(c => c.startsWith(`${LOCALE_COOKIE}=`))) return;
       if (localStorage.getItem(SUGGESTION_DISMISSED_KEY)) return;
     } catch { return; }
-    setSuggested(preferredLocale(current));
-  }, [current]);
+    setSuggested(preferredLocale(current, locales));
+  }, [current, locales]);
 
   if (!suggested) return null;
   const prompt = PROMPTS[suggested];

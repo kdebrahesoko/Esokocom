@@ -3,14 +3,17 @@ import type { Metadata } from "next";
 import type { PublicJob } from "./careers";
 import { deadlineDate, jobIsExpired } from "./careers";
 import { publicOrigin } from "./resource-metadata";
+import { isNoindexRuntime, NEXT_BASE_PATH } from "./site-links";
 
 export function jobMetadata(job: PublicJob): Metadata {
   const title = job.seoTitle || `${job.title} | Esoko Careers`;
   const description = (job.seoDescription || job.about).replace(/\s+/g, " ").slice(0, 200);
-  const url = new URL(`/esoko-next/careers/${encodeURIComponent(job.id)}/`, publicOrigin()).href;
-  const image = new URL("/esoko-next/resources-fallback.jpg", publicOrigin()).href;
+  const url = new URL(`${NEXT_BASE_PATH}/careers/${encodeURIComponent(job.id)}/`, publicOrigin()).href;
+  const image = new URL(`${NEXT_BASE_PATH}/resources-fallback.jpg`, publicOrigin()).href;
+  const noindex = isNoindexRuntime();
   return {
-    title, description, robots: { index: false, follow: false },
+    title, description,
+    robots: noindex ? { index: false, follow: false } : { index: true, follow: true },
     alternates: { canonical: url },
     openGraph: { title, description, url, siteName: "Esoko", type: "website", images: [{ url: image, alt: "Esoko" }] },
     twitter: { card: "summary_large_image", title, description, images: [image] },
@@ -35,6 +38,6 @@ export function jobJsonLd(job: PublicJob): string | null {
     jobLocation: { "@type": "Place", name: job.location },
     ...(types[job.type] ? { employmentType: types[job.type] } : {}),
     ...(deadlineDate(job.deadline) ? { validThrough: deadlineDate(job.deadline) } : {}),
-    url: new URL(`/esoko-next/careers/${encodeURIComponent(job.id)}/`, publicOrigin()).href,
+    url: new URL(`${NEXT_BASE_PATH}/careers/${encodeURIComponent(job.id)}/`, publicOrigin()).href,
   }).replace(/</g, "\\u003c");
 }

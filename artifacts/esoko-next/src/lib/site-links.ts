@@ -1,21 +1,30 @@
 import { LOCALE_PREFIXES } from "../i18n/locales.ts";
 
 /**
- * Link mapping between the migrated Next.js preview and the existing Esoko site.
+ * Link mapping between the Next.js public site and the legacy staff/admin site.
  *
- * Migrated public routes and homepage anchors such as
- * "/#solutions") are returned already prefixed with the Next.js basePath, so
- * they can be used as literal <a href> values. Do NOT pass the result to
- * next/link (that would double-prefix). Every other site path is left as an
- * existing-site root path, e.g. "/admin/login?role=hr".
+ * In production root deployments NEXT_PUBLIC_BASE_PATH is "" so public routes
+ * resolve at "/" (e.g. "/company/"). In Replit preview builds, BASE_PATH is
+ * "/esoko-next" and injected via next.config.ts env.
  */
+const resolvedBasePath = (
+  process.env.NEXT_PUBLIC_BASE_PATH ??
+  process.env.BASE_PATH ??
+  ""
+).replace(/\/+$/, "");
+const normalizedBasePath = resolvedBasePath === "/" ? "" : resolvedBasePath;
+
 /** Switchover controls: all legacy-site navigation must use this map. */
 export const SITE_ROUTES = {
-  previewBasePath: "/esoko-next",
+  previewBasePath: normalizedBasePath,
   existingSiteBase: "",
   migratedPrefixes: ["/", "/resources", "/careers", "/company", "/products-services", "/sectors", "/solutions", "/pricing", "/demo", "/weather"] as readonly string[],
 };
 export const NEXT_BASE_PATH = SITE_ROUTES.previewBasePath;
+export function isNoindexRuntime(): boolean {
+  return NEXT_BASE_PATH !== "" || process.env.ESOKO_NOINDEX?.trim().toLowerCase() === "true";
+}
+export const IS_PREVIEW_NOINDEX = isNoindexRuntime();
 
 /** Compatibility destinations for homepage sections intentionally removed. */
 export const HOME_SECTION_DESTINATIONS: Readonly<Record<string, string>> = {
@@ -49,14 +58,19 @@ function isMigratedPath(path: string): boolean {
 
 export function siteHref(href: string): string {
   // Bare fragment links belong to the current page and must not be rewritten.
-  const localHref = href.startsWith(NEXT_BASE_PATH + "/") ? href.slice(NEXT_BASE_PATH.length) : href;
+  const localHref =
+    NEXT_BASE_PATH && href.startsWith(NEXT_BASE_PATH + "/")
+      ? href.slice(NEXT_BASE_PATH.length)
+      : href;
   const homeSection = /^\/#([^?]+)$/.exec(localHref)?.[1];
   const destination = homeSection && HOME_SECTION_DESTINATIONS[homeSection];
   if (destination) return siteHref(destination);
   if (href === "/#contact") return CONTACT_HREF;
   // External URLs, protocol-relative URLs, mailto/tel and bare "#anchor" pass through.
   if (!href.startsWith("/") || href.startsWith("//")) return href;
-  if (href === NEXT_BASE_PATH || href.startsWith(NEXT_BASE_PATH + "/")) return href;
+  if (NEXT_BASE_PATH && (href === NEXT_BASE_PATH || href.startsWith(NEXT_BASE_PATH + "/"))) {
+    return href;
+  }
 
   const match = /^([^?#]*)(\?[^#]*)?(#.*)?$/.exec(href);
   const path = match?.[1] || "/";

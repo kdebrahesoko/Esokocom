@@ -24,12 +24,16 @@ async function data(url, imports = {}) {
       return icons;
     },
   }, { timeout: 1000 });
-  return JSON.parse(JSON.stringify(exports).replaceAll("/esoko-next/site-assets/", "/"));
+  return JSON.parse(
+    JSON.stringify(exports)
+      .replaceAll("/esoko-next/site-assets/", "/")
+      .replaceAll("/site-assets/", "/"),
+  );
 }
 
 test("Company data preserves all source facts, names, roles, biographies, links and ordering", async () => {
   const next = await data(new URL("CompanyData.ts", migrated));
-  assert.equal(next.ASSET_BASE, "/esoko-next/site-assets");
+  assert.equal(next.ASSET_BASE, "/site-assets");
   delete next.ASSET_BASE; // Infrastructure constant is not source editorial content.
   const source = await data(new URL("CompanyData.ts", original));
   // Approved service rename only: keep its destination and all other content.
@@ -46,6 +50,9 @@ test("Company data preserves all source facts, names, roles, biographies, links 
   // Evelyn Wullar added as Product Manager, and the supplied accolades list.
   for (const member of source.TEAM) {
     member.name = member.name.replace(/^Mr\. /, "");
+    if (member.initials === "HY") {
+      member.role = "Business Development and Head of Market Place";
+    }
     if (member.initials === "SM") {
       member.portrait = "/leadership/solomon-tematey-mensah-portrait.webp";
       member.portraitPosition = "center 10%";
@@ -180,28 +187,20 @@ test("optimized Company images reserve priority for one above-fold hero, not por
   assert.equal(priorities, 1);
 });
 
-test("approved gallery retains all six existing images and adds exactly the six confirmed no-face WebPs", async () => {
+test("approved gallery retains all 12 original items and adds 36 verified unique App Storage WebPs", async () => {
   const { COMPANY_GALLERY_IMAGES: images } = await data(new URL("gallery/gallery-data.ts", migrated), {
     "../CompanyData": { ASSET_BASE: "/esoko-next/site-assets" },
   });
   const { GALLERY_IMAGES: existing } = await data(new URL("CompanyData.ts", original));
-  assert.equal(images.length, 12);
-  assert.equal(new Set(images.map(image => image.id)).size, 12);
-  assert.equal(new Set(images.map(image => image.src)).size, 12);
+  assert.equal(images.length, 48);
+  assert.equal(new Set(images.map(image => image.id)).size, 48);
+  assert.equal(new Set(images.map(image => image.src)).size, 48);
   assert.deepEqual(images.filter(image => image.existing).map(image => image.src).sort(),
     existing.map(image => image.src).sort(), "No previously approved gallery image may disappear.");
-  assert.deepEqual(images.filter(image => !image.existing).map(image => image.src.split("/").at(-1)).sort(), [
-    "agricultural-input-bottles-on-shelves.webp",
-    "agricultural-products-and-input-shop-shelves.webp",
-    "feature-phone-weather-alert-example.webp",
-    "hands-holding-maize-kernels.webp",
-    "sprayers-and-inputs-in-farm-shop.webp",
-    "tablet-in-agricultural-input-shop.webp",
-  ].sort());
-  assert.deepEqual(images.map(image => image.id), [
+  assert.deepEqual(images.slice(0, 12).map(image => image.id), [
     "market", "tablet", "maize", "team", "field", "meeting",
     "registration", "helpline", "bottles", "sprayers", "products", "phone",
-  ], "Preserve the approved photographic arrangement.");
+  ], "Preserve the original 12-image photographic arrangement at the start.");
   for (const image of images) {
     assert.ok(image.alt.trim() && image.caption.trim());
     assert.ok(["Field work", "Technology", "Agriculture", "Team & communities"].includes(image.category));
