@@ -24,7 +24,8 @@ const nextPort = Number(process.env.NEXT_PORT || 3000);
 // "localhost", not 127.0.0.1: with -H 127.0.0.1 Next.js turns the app's locale rewrite into an absolute
 // http://localhost:3000/... URL, treats it as external and redirects in a loop. Both sides resolve the same name.
 const NEXT_HOST = "localhost";
-const nextBase = (process.env.NEXT_BASE_PATH ?? "/esoko-next").replace(/\/+$/, "");
+const rawNextBase = (process.env.NEXT_BASE_PATH ?? "").replace(/\/+$/, "");
+const nextBase = rawNextBase === "/" ? "" : rawNextBase;
 const rootRedirect = process.env.ROOT_REDIRECT ?? (nextDir && nextBase ? `${nextBase}/` : "");
 
 const log = (msg, extra = {}) =>
@@ -140,6 +141,14 @@ function serveStatic(req, res, pathname) {
 
 // ---------------------------------------------------------------- routing
 // Returns true when it handled the request; false hands it to Express.
+function isViteStaffPath(pathname) {
+  return (
+    pathname === "/admin" ||
+    pathname.startsWith("/admin/") ||
+    pathname.startsWith("/assets/")
+  );
+}
+
 function route(req, res) {
   let pathname;
   try {
@@ -148,6 +157,18 @@ function route(req, res) {
     return false; // malformed URL: let Express answer
   }
   if (pathname === "/api" || pathname.startsWith("/api/")) return false;
+
+  // Root Next.js mode (NEXT_BASE_PATH=""): /admin/* and Vite /assets/* go to STATIC_DIR,
+  // everything else (public pages, /_next/*, /site-assets/*, /assistant/*, /weather-data/*) goes to Next.js.
+  if (nextDir && !nextBase) {
+    if (root && (req.method === "GET" || req.method === "HEAD") && isViteStaffPath(pathname)) {
+      return serveStatic(req, res, pathname);
+    }
+    proxyToNext(req, res);
+    return true;
+  }
+
+  // Prefixed preview mode (e.g. NEXT_BASE_PATH="/esoko-next").
   if (nextDir && nextBase && (pathname === nextBase || pathname.startsWith(`${nextBase}/`))) {
     proxyToNext(req, res);
     return true;

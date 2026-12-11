@@ -8,6 +8,7 @@ import { LanguageSuggestion } from "@/components/site/LanguageSuggestion";
 import { DesignSystemProvider } from "@/components/site/DesignSystemProvider";
 import { catalogFor, initRequestLocale, translate } from "@/i18n/server";
 import { getLocale, routableLocales } from "@/i18n/locales";
+import { IS_PREVIEW_NOINDEX, NEXT_BASE_PATH } from "@/lib/site-links";
 import "./globals.css";
 
 type Props = { children: ReactNode; params: Promise<{ locale: string }> };
@@ -22,8 +23,8 @@ export async function generateMetadata({ params }: Omit<Props, "children">): Pro
   return {
     title: translate(locale, "Esoko | Connecting Farmers to Opportunity"),
     description: translate(locale, "Digital tools for field data, farmer advisory, market access and resilient agriculture across Africa."),
-    robots: { index: false, follow: false },
-    icons: { icon: [{ url: "/esoko-next/favicon.png", type: "image/png", sizes: "64x64" }] },
+    robots: IS_PREVIEW_NOINDEX ? { index: false, follow: false } : { index: true, follow: true },
+    icons: { icon: [{ url: `${NEXT_BASE_PATH}/favicon.png`, type: "image/png", sizes: "64x64" }] },
   };
 }
 

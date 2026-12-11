@@ -24,12 +24,16 @@ async function data(url, imports = {}) {
       return icons;
     },
   }, { timeout: 1000 });
-  return JSON.parse(JSON.stringify(exports).replaceAll("/esoko-next/site-assets/", "/"));
+  return JSON.parse(
+    JSON.stringify(exports)
+      .replaceAll("/esoko-next/site-assets/", "/")
+      .replaceAll("/site-assets/", "/"),
+  );
 }
 
 test("Company data preserves all source facts, names, roles, biographies, links and ordering", async () => {
   const next = await data(new URL("CompanyData.ts", migrated));
-  assert.equal(next.ASSET_BASE, "/esoko-next/site-assets");
+  assert.equal(next.ASSET_BASE, "/site-assets");
   delete next.ASSET_BASE; // Infrastructure constant is not source editorial content.
   const source = await data(new URL("CompanyData.ts", original));
   // Approved service rename only: keep its destination and all other content.

@@ -3,6 +3,7 @@
 import { SiteLink as Link } from '@/components/site/SiteLink';
 import { SocialLinks } from '@/components/site/SocialLinks';
 import { ISSUE_REPORTING_URL } from '@/lib/site-config';
+import { IS_PREVIEW_NOINDEX, NEXT_BASE_PATH } from '@/lib/site-links';
 import './footer-refresh.css';
 
 /*
@@ -66,7 +67,7 @@ export function Footer() {
           <div className="max-w-sm text-center md:text-left">
             <Link href="/" className="esoko-footer-logo" aria-label="Esoko home">
               <img
-                src="/esoko-next/site-assets/esoko-logo.png"
+                src={`${NEXT_BASE_PATH}/site-assets/esoko-logo.png`}
                 alt="Esoko"
                 width={132}
                 height={44}
@@ -114,10 +115,12 @@ export function Footer() {
           ))}
         </nav>
 
-        <p className="esoko-footer-disclosure">
-          Migration preview · noindex. Public content is available here.
-          Contact, demo requests and applications stay here. Staff login and admin open the existing website.
-        </p>
+        {IS_PREVIEW_NOINDEX && (
+          <p className="esoko-footer-disclosure">
+            Migration preview · noindex. Public content is available here.
+            Contact, demo requests and applications stay here. Staff login and admin open the existing website.
+          </p>
+        )}
         <div className="esoko-footer-bottom">
           <p>© 2025 Esoko. All rights reserved.</p>
           <p className="mt-2 sm:mt-0">Accra, Ghana</p>

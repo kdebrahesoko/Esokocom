@@ -4,8 +4,8 @@ import {
   ClipboardList, BookOpen, ShoppingCart
 } from 'lucide-react';
 
-/** Next asset base (replaces source import.meta.env.BASE_URL / root public paths). */
-export const ASSET_BASE = '/esoko-next/site-assets';
+/** Next asset base (empty at root "/", "/esoko-next" in Replit preview). */
+export const ASSET_BASE = `${(typeof process !== 'undefined' ? (process.env.NEXT_PUBLIC_BASE_PATH ?? '') : '').replace(/\/+$/, '')}/site-assets`;
 
 export const IMPACT_PATH = [
   { title: 'People', desc: 'Start with the realities, priorities and ambitions of the communities a programme serves.', icon: Users },

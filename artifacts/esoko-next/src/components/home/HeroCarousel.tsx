@@ -12,14 +12,14 @@ import {
   Users, Globe2, Database
 } from 'lucide-react';
 import { Button } from '@workspace/esoko-design-system/components/ui/button';
-import { DEMO_HREF } from '@/lib/site-links';
+import { DEMO_HREF, NEXT_BASE_PATH } from '@/lib/site-links';
 
 /* ─────────────────────────────────────────────────────────────────── */
 /*  Constants                                                          */
 /* ─────────────────────────────────────────────────────────────────── */
 
 const SLIDE_DURATION = 6000; // ms
-const ASSET_BASE = '/esoko-next/site-assets';
+const ASSET_BASE = `${NEXT_BASE_PATH}/site-assets`;
 
 /* ─────────────────────────────────────────────────────────────────── */
 /*  Slide data                                                         */

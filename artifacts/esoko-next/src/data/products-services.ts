@@ -5,12 +5,14 @@ import {
   CloudRain, Thermometer, Apple, DollarSign, Bell, MapPin, Code, Satellite,
 } from 'lucide-react';
 
+const SITE_BASE = (typeof process !== 'undefined' ? (process.env.NEXT_PUBLIC_BASE_PATH ?? '') : '').replace(/\/+$/, '');
+
 export const PRODUCTS_SERVICES_TITLE = 'Products & Services | Esoko — Agricultural Technology Platform';
 export const PRODUCTS_SERVICES_DESCRIPTION = 'Explore Esoko\'s complete product ecosystem — Insyt & Survey, Push Messaging, E Content, and Esoko Marketplace — alongside Data Collection as a Service (DCaaS), software development, and agricultural advisory.';
 export const PRODUCTS_HERO_IMAGE = 'https://images.unsplash.com/photo-1595547802775-6ac58ff5dc9e?w=1600&auto=format&fit=crop&q=80';
 // The original source URL returned 404 on 2026-11-07. Preserve it above for
 // traceability, but use an existing Esoko field photo for display/social cards.
-export const PRODUCTS_HERO_DISPLAY_IMAGE = '/esoko-next/site-assets/sector-agriculture.webp';
+export const PRODUCTS_HERO_DISPLAY_IMAGE = `${SITE_BASE}/site-assets/sector-agriculture.webp`;
 export const PRODUCTS_CTA_IMAGE = 'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1600&auto=format&fit=crop&q=80';
 
 export const PRODUCTS = [
