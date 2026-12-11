@@ -50,6 +50,9 @@ test("Company data preserves all source facts, names, roles, biographies, links 
   // Evelyn Wullar added as Product Manager, and the supplied accolades list.
   for (const member of source.TEAM) {
     member.name = member.name.replace(/^Mr\. /, "");
+    if (member.initials === "HY") {
+      member.role = "Business Development and Head of Market Place";
+    }
     if (member.initials === "SM") {
       member.portrait = "/leadership/solomon-tematey-mensah-portrait.webp";
       member.portraitPosition = "center 10%";

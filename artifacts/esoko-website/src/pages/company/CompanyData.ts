@@ -79,7 +79,7 @@ export const TEAM = [
     name: 'Mr. Henry Osei Yankson', 
     portrait: `${import.meta.env.BASE_URL}leadership/henry-osei-yankson.webp`,
     portraitPosition: 'center 10%',
-    role: 'Business Development Associate', 
+    role: 'Business Development and Head of Market Place',
     grad: 'from-rose-500 to-pink-600',
     linkedinUrl: 'https://www.linkedin.com/in/henry-yankson' 
   },
