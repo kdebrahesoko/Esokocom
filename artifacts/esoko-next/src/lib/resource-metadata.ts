@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import sanitizeHtml from "sanitize-html";
 import type { ResourceDetail } from "./resources";
 import { resourceImage } from "./resource-urls";
-import { IS_PREVIEW_NOINDEX, NEXT_BASE_PATH, siteHref } from "./site-links";
+import { isNoindexRuntime, NEXT_BASE_PATH, siteHref } from "./site-links";
 
 export function publicOrigin(): string {
   const value = process.env.ESOKO_PUBLIC_SITE_URL ??
@@ -32,9 +32,10 @@ export function resourceMetadata(resource: ResourceDetail, type: string): Metada
   const description = resourceDescription(resource);
   const image = new URL(resourceImage(resource.featuredImageUrl), publicOrigin()).href;
   const url = resourceCanonical(type, resource.slug);
+  const noindex = isNoindexRuntime();
   return {
     title, description,
-    robots: IS_PREVIEW_NOINDEX ? { index: false, follow: false } : { index: true, follow: true },
+    robots: noindex ? { index: false, follow: false } : { index: true, follow: true },
     alternates: { canonical: url },
     openGraph: {
       title, description, url, siteName: "Esoko", type: "article",

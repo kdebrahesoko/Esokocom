@@ -32,13 +32,19 @@ export const LOCALES: readonly LocaleConfig[] = [
 ];
 
 /**
- * Draft languages are visible only in the development preview. Set
- * NEXT_PUBLIC_ESOKO_SHOW_DRAFT_LOCALES=0 to hide them there too (or =1 to force them on).
+ * Draft languages are visible in development preview and on QA/staging
+ * (whenever ESOKO_NOINDEX=true or ESOKO_SHOW_DRAFT_LOCALES=true/1).
+ * Set ESOKO_SHOW_DRAFT_LOCALES=false/0 (or NEXT_PUBLIC_ESOKO_SHOW_DRAFT_LOCALES=0)
+ * to explicitly disable them, or =true/1 to explicitly enable them.
  */
 export function draftLocalesEnabled(): boolean {
-  const flag = process.env.NEXT_PUBLIC_ESOKO_SHOW_DRAFT_LOCALES;
-  if (flag === "1") return true;
-  if (flag === "0") return false;
+  const runtimeFlag = process.env.ESOKO_SHOW_DRAFT_LOCALES?.trim().toLowerCase();
+  if (runtimeFlag === "1" || runtimeFlag === "true") return true;
+  if (runtimeFlag === "0" || runtimeFlag === "false") return false;
+  const publicFlag = process.env.NEXT_PUBLIC_ESOKO_SHOW_DRAFT_LOCALES?.trim().toLowerCase();
+  if (publicFlag === "1" || publicFlag === "true") return true;
+  if (publicFlag === "0" || publicFlag === "false") return false;
+  if (process.env.ESOKO_NOINDEX?.trim().toLowerCase() === "true") return true;
   return process.env.NODE_ENV !== "production";
 }
 

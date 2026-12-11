@@ -1,16 +1,17 @@
 import "server-only";
 import type { Metadata } from "next";
 import { publicOrigin } from "./resource-metadata";
-import { IS_PREVIEW_NOINDEX, NEXT_BASE_PATH, siteHref } from "./site-links";
+import { isNoindexRuntime, NEXT_BASE_PATH, siteHref } from "./site-links";
 import { SITE_SOCIAL_LINKS } from "./site-config";
 
 export function pageMetadata(title: string, description: string, path: string, image = `${NEXT_BASE_PATH}/resources-fallback.jpg`): Metadata {
   const origin = publicOrigin();
   const url = new URL(siteHref(path), origin).href;
   const imageUrl = new URL(image, origin).href;
+  const noindex = isNoindexRuntime();
   return {
     title, description,
-    robots: IS_PREVIEW_NOINDEX ? { index: false, follow: false } : { index: true, follow: true },
+    robots: noindex ? { index: false, follow: false } : { index: true, follow: true },
     alternates: { canonical: url },
     openGraph: { title, description, url, type: "website", siteName: "Esoko", images: [{ url: imageUrl, alt: "Esoko" }] },
     twitter: { card: "summary_large_image", title, description, images: [imageUrl] },

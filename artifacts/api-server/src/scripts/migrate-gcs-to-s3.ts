@@ -18,6 +18,8 @@ import { Storage } from "@google-cloud/storage";
 import { HeadObjectCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
 
 const REPLIT_SIDECAR_ENDPOINT = "http://127.0.0.1:1106";
+const GCS_ACL_METADATA_KEY = "custom:aclPolicy";
+const S3_ACL_METADATA_KEY = "acl-policy";
 
 function parseGcsPath(rawPath: string): { bucketName: string; prefix: string } {
   const clean = rawPath.trim().replace(/^\/+/, "").replace(/\/+$/, "");
@@ -76,10 +78,16 @@ async function s3HasMatchingObject(
   bucket: string,
   key: string,
   expectedSize: number,
+  expectedAclPolicy?: string,
 ): Promise<boolean> {
   try {
     const head = await client.send(new HeadObjectCommand({ Bucket: bucket, Key: key }));
-    return Number(head.ContentLength ?? -1) === expectedSize;
+    if (Number(head.ContentLength ?? -1) !== expectedSize) return false;
+    if (expectedAclPolicy !== undefined) {
+      const existingAcl = head.Metadata?.[S3_ACL_METADATA_KEY];
+      if (existingAcl !== expectedAclPolicy) return false;
+    }
+    return true;
   } catch {
     return false;
   }
@@ -135,15 +143,18 @@ async function main() {
       const [meta] = await file.getMetadata();
       const size = Number(meta.size ?? 0);
       const contentType = meta.contentType || "application/octet-stream";
+      const rawAcl = meta.metadata?.[GCS_ACL_METADATA_KEY];
+      const aclPolicy = typeof rawAcl === "string" && rawAcl.trim() ? rawAcl : undefined;
+      const aclSummary = aclPolicy ? `acl-policy=${aclPolicy}` : "no acl-policy";
 
-      if (!overwrite && (await s3HasMatchingObject(s3, s3Bucket, targetKey, size))) {
+      if (!overwrite && (await s3HasMatchingObject(s3, s3Bucket, targetKey, size, aclPolicy))) {
         skipped++;
-        console.log(`  [SKIP] ${targetKey} (${size} bytes, already matches)`);
+        console.log(`  [SKIP] ${targetKey} (${size} bytes, ${aclSummary}, already matches)`);
         continue;
       }
 
       if (dryRun) {
-        console.log(`  [DRY-RUN] ${bucketName}/${file.name} -> s3://${s3Bucket}/${targetKey} (${size} bytes, ${contentType})`);
+        console.log(`  [DRY-RUN] ${bucketName}/${file.name} -> s3://${s3Bucket}/${targetKey} (${size} bytes, ${contentType}, ${aclSummary})`);
         copied++;
         continue;
       }
@@ -156,10 +167,11 @@ async function main() {
           Body: buffer,
           ContentType: contentType,
           ...(meta.cacheControl ? { CacheControl: meta.cacheControl } : {}),
+          ...(aclPolicy ? { Metadata: { [S3_ACL_METADATA_KEY]: aclPolicy } } : {}),
         }),
       );
       copied++;
-      console.log(`  [COPIED] ${targetKey} (${size} bytes)`);
+      console.log(`  [COPIED] ${targetKey} (${size} bytes, ${aclSummary})`);
     }
   }
 

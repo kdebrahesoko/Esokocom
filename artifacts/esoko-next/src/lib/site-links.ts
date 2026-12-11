@@ -21,8 +21,10 @@ export const SITE_ROUTES = {
   migratedPrefixes: ["/", "/resources", "/careers", "/company", "/products-services", "/sectors", "/solutions", "/pricing", "/demo", "/weather"] as readonly string[],
 };
 export const NEXT_BASE_PATH = SITE_ROUTES.previewBasePath;
-export const IS_PREVIEW_NOINDEX =
-  NEXT_BASE_PATH !== "" || process.env.ESOKO_NOINDEX === "true";
+export function isNoindexRuntime(): boolean {
+  return NEXT_BASE_PATH !== "" || process.env.ESOKO_NOINDEX?.trim().toLowerCase() === "true";
+}
+export const IS_PREVIEW_NOINDEX = isNoindexRuntime();
 
 /** Compatibility destinations for homepage sections intentionally removed. */
 export const HOME_SECTION_DESTINATIONS: Readonly<Record<string, string>> = {

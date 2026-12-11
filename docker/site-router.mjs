@@ -66,6 +66,7 @@ if (nextDir) {
 
 // ---------------------------------------------------------------- proxy to Next.js
 const HOP = new Set(["connection", "keep-alive", "proxy-connection", "transfer-encoding", "upgrade", "te", "trailer"]);
+const NOINDEX_RUNTIME = process.env.ESOKO_NOINDEX?.trim().toLowerCase() === "true";
 
 function proxyToNext(req, res, attempt = 0) {
   const headers = {};
@@ -80,6 +81,9 @@ function proxyToNext(req, res, attempt = 0) {
     (up) => {
       const out = {};
       for (const [k, v] of Object.entries(up.headers)) if (!HOP.has(k)) out[k] = v;
+      if (NOINDEX_RUNTIME) {
+        out["x-robots-tag"] = "noindex, nofollow, noarchive";
+      }
       res.writeHead(up.statusCode || 502, out);
       up.pipe(res);
     },
@@ -133,6 +137,7 @@ function serveStatic(req, res, pathname) {
     "Content-Length": st.size,
     "Cache-Control": immutable ? "public, max-age=31536000, immutable" : "no-cache",
     "X-Content-Type-Options": "nosniff",
+    ...(NOINDEX_RUNTIME ? { "X-Robots-Tag": "noindex, nofollow, noarchive" } : {}),
   });
   if (req.method === "HEAD") { res.end(); return true; }
   fs.createReadStream(file).on("error", () => res.destroy()).pipe(res);
@@ -145,7 +150,8 @@ function isViteStaffPath(pathname) {
   return (
     pathname === "/admin" ||
     pathname.startsWith("/admin/") ||
-    pathname.startsWith("/assets/")
+    pathname.startsWith("/assets/") ||
+    pathname === "/esoko-logo.png"
   );
 }
 

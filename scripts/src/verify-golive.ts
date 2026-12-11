@@ -98,18 +98,58 @@ async function main() {
     }
   }
 
-  // 4. Static site asset served at root
+  // 4. Static site & admin logo assets served at root
+  for (const logoPath of ["/site-assets/esoko-logo.png", "/esoko-logo.png"]) {
+    try {
+      const res = await fetchNoRedirect(`${baseUrl}${logoPath}`);
+      const ct = res.headers.get("content-type") ?? "";
+      const ok = res.status === 200 && ct.startsWith("image/");
+      results.push({
+        name: `GET ${logoPath}`,
+        ok,
+        detail: `HTTP ${res.status} (${ct || "no content-type"})`,
+      });
+    } catch (err) {
+      results.push({ name: `GET ${logoPath}`, ok: false, detail: String(err) });
+    }
+  }
+
+  // 4b. robots.txt and sitemap.xml
   try {
-    const res = await fetchNoRedirect(`${baseUrl}/site-assets/esoko-logo.png`);
-    const ct = res.headers.get("content-type") ?? "";
-    const ok = res.status === 200 && ct.startsWith("image/");
+    const res = await fetchNoRedirect(`${baseUrl}/robots.txt`);
+    const body = await res.text();
+    const ok = res.status === 200 && (expectNoindex ? body.includes("Disallow: /") : body.includes("Sitemap:"));
     results.push({
-      name: "GET /site-assets/esoko-logo.png",
+      name: "GET /robots.txt",
       ok,
-      detail: `HTTP ${res.status} (${ct || "no content-type"})`,
+      detail: `HTTP ${res.status} (${body.replace(/\s+/g, " ").trim().slice(0, 80)})`,
     });
   } catch (err) {
-    results.push({ name: "GET /site-assets/esoko-logo.png", ok: false, detail: String(err) });
+    results.push({ name: "GET /robots.txt", ok: false, detail: String(err) });
+  }
+
+  try {
+    const res = await fetchNoRedirect(`${baseUrl}/sitemap.xml`);
+    const body = await res.text();
+    const ok = res.status === 200 && body.includes("<urlset");
+    results.push({
+      name: "GET /sitemap.xml",
+      ok,
+      detail: `HTTP ${res.status}`,
+    });
+  } catch (err) {
+    results.push({ name: "GET /sitemap.xml", ok: false, detail: String(err) });
+  }
+
+  // 4c. On QA (expectNoindex), verify /fr/ draft locale is routable
+  if (expectNoindex) {
+    try {
+      const res = await fetchNoRedirect(`${baseUrl}/fr/`);
+      const ok = res.status === 200;
+      results.push({ name: "GET /fr/ (QA draft locale)", ok, detail: `HTTP ${res.status}` });
+    } catch (err) {
+      results.push({ name: "GET /fr/ (QA draft locale)", ok: false, detail: String(err) });
+    }
   }
 
   // 5. Vite staff admin SPA at /admin/login
