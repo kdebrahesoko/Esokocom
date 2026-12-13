@@ -3,7 +3,7 @@ import './navigation-refresh.css';
 import { usesOverlayHeader } from '@/lib/hero-landings';
 
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { usePathname } from 'next/navigation';
 import { SiteLink as Link } from '@/components/site/SiteLink';
 import { DEMO_HREF, NEXT_BASE_PATH, normalizeSitePath } from '@/lib/site-links';
@@ -14,14 +14,13 @@ function useLocation(): [string] {
   return [normalizeSitePath(usePathname())];
 }
 import {
-  Menu, X, ChevronDown, ArrowRight, Loader2, BrainCircuit,
-  ClipboardList, FileSearch, MessageSquare, BookOpen,
-  Users, ShoppingCart, Smartphone, BarChart2,
-  Wheat, Building2, Heart, Sprout, CreditCard, GraduationCap,
-  Info, Award, Briefcase, Handshake, Newspaper, Calendar, Mail, TrendingUp,
-  FileText, Headphones, Video, Code, Globe2, Star, ExternalLink,
-  Target, Images, Landmark, HeartHandshake, Leaf, Sun, Truck, Send, UsersRound,
-  Megaphone, PenLine, Mic, Quote, BookMarked, FileBarChart, LifeBuoy, Blocks, LayoutGrid, CloudSun,
+  Menu, X, ChevronDown, ChevronUp, ArrowRight, Loader2, BrainCircuit,
+  ClipboardList, FileSearch, BookOpen, ShoppingCart, Wheat, Building2,
+  Sprout, Wallet, GraduationCap, Handshake, Newspaper, Calendar, Mail,
+  TrendingUp, Video, Star, ExternalLink, Target, Images, Landmark,
+  HeartHandshake, Leaf, Sun, Truck, Send, UsersRound, Megaphone, PenLine,
+  Mic, Quote, BookMarked, FileBarChart, LifeBuoy, LayoutGrid, CloudSun,
+  ChartNoAxesCombined, BriefcaseBusiness, Code2,
 } from 'lucide-react';
 import { Button } from '@workspace/esoko-design-system/components/ui/button';
 import { LanguageSwitcher } from '@/components/site/LanguageSwitcher';
@@ -42,18 +41,18 @@ const NAV_ITEMS = [
       {
         heading: 'About Esoko',
         links: [
-          { label: 'About Esoko',       icon: Info,      desc: 'Our story since 2008',                    href: '/company' },
+          { label: 'About Esoko',       icon: Sprout,    desc: 'Our story since 2008',                    href: '/company' },
           { label: 'Our Mission',       icon: Target,    desc: 'The purpose behind our work',             href: '/company#mission' },
-          { label: 'Company Overview',  icon: Globe2,    desc: 'Who we are and what we do',                href: '/company#overview' },
-          { label: 'Our Impact',        icon: BarChart2, desc: 'The communities we serve',                 href: '/company#impact' },
+          { label: 'Company Overview',  icon: Building2, desc: 'Who we are and what we do',                href: '/company#overview' },
+          { label: 'Our Impact',        icon: ChartNoAxesCombined, desc: 'The communities we serve',        href: '/company#impact' },
           { label: 'Gallery',            icon: Images,    desc: 'Field work, people, and technology',       href: '/company#gallery' },
         ],
       },
       {
         heading: 'People & Leadership',
         links: [
-          { label: 'Our Leadership',    icon: Award,     desc: 'Executive team and board',                 href: '/company#team' },
-          { label: 'Careers',            icon: Briefcase, desc: 'Join our team',                            href: '/careers' },
+          { label: 'Our Leadership',    icon: UsersRound, desc: 'Executive team and board',                href: '/company#team' },
+          { label: 'Careers',            icon: BriefcaseBusiness, desc: 'Join our team',                    href: '/careers' },
         ],
       },
       {
@@ -83,7 +82,7 @@ const NAV_ITEMS = [
         heading: 'Private Sector',
         links: [
           { label: 'Sustainability',        icon: Leaf,      desc: 'Carbon & climate-smart farming', href: '/sectors/sustainability' },
-          { label: 'Financial Inclusion',   icon: CreditCard, desc: 'Digital credit & insurance', href: '/sectors/financial-inclusion' },
+          { label: 'Financial Inclusion',   icon: Wallet,    desc: 'Digital credit & insurance', href: '/sectors/financial-inclusion' },
           { label: 'Renewable Energy',      icon: Sun,       desc: 'Solar adoption tracking', href: '/sectors/renewable-energy' },
           { label: 'Supply Chain',          icon: Truck,     desc: 'Farm-to-market traceability', href: '/sectors/supply-chain' },
         ],
@@ -101,6 +100,7 @@ const NAV_ITEMS = [
           { label: 'Insyt & Survey',  icon: ClipboardList,  desc: 'Field Operations & AI-powered Data Collection', href: 'https://insyt-survey.esoko.com/', external: true },
           { label: 'Push Messaging',  icon: Send,           desc: 'Reach Millions Instantly',                      href: 'https://push.esoko.com/',          external: true },
           { label: 'E Content',       icon: BookOpen,       desc: 'Agricultural Advisory',                         href: 'https://content-web.esoko.com/',   external: true },
+          { label: 'Marketplace',     icon: ShoppingCart,   desc: 'Connect Farmers to Buyers',                     href: '/solutions/marketplace' },
         ],
       },
       {
@@ -108,14 +108,11 @@ const NAV_ITEMS = [
         links: [
           { label: 'DCaaS',                icon: UsersRound,    desc: 'Data Collection as a Service',        href: '/solutions/deployments' },
           { label: 'Esoko AI Hub',         icon: BrainCircuit,  desc: 'Explore AI for the last mile',        href: '/solutions/ai-hub' },
-          { label: 'Software Development', icon: Code,          desc: 'Custom AgTech Solutions',             href: '/products-services#software-dev' },
+          { label: 'Software Development', icon: Code2,         desc: 'Custom AgTech Solutions',             href: '/products-services#software-dev' },
           { label: 'Messaging Services',   icon: Megaphone,     desc: 'Managed Push Campaigns',             href: '/solutions/messaging' },
           { label: 'Content Services',     icon: PenLine,       desc: 'Editorial & Advisory Delivery',      href: '/solutions/content' },
         ],
       },
-    ],
-    standaloneLinks: [
-      { label: 'Marketplace',     icon: ShoppingCart,   desc: 'Connect Farmers to Buyers',                     href: '/solutions/marketplace' },
     ],
   },
 ];
@@ -177,7 +174,6 @@ interface NavItem {
   label: string;
   columns: NavColumn[];
   footerHref?: string; // optional "view all" URL for the dropdown footer
-  standaloneLinks?: (NavLink & { href: string; external?: false })[];
 }
 
 /* ------------------------------------------------------------------ */
@@ -185,6 +181,7 @@ interface NavItem {
 /* ------------------------------------------------------------------ */
 
 export function Navbar() {
+  const prefersReducedMotion = useReducedMotion();
   const [location] = useLocation();
   const hasHero = usesOverlayHeader(location);
   const [scrolled, setScrolled]     = useState(false);
@@ -221,6 +218,7 @@ export function Navbar() {
     const onClickOutside = (e: MouseEvent) => {
       if (navRef.current && !navRef.current.contains(e.target as Node)) {
         setActiveMenu(null);
+        setMobileOpen(false);
       }
     };
     document.addEventListener('mousedown', onClickOutside);
@@ -348,7 +346,7 @@ export function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25 }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.25 }}
             className="xl:hidden bg-white border-b border-border shadow-xl max-h-[calc(100vh-68px)] overflow-y-auto overscroll-contain"
             id="site-mobile-menu"
             data-testid="mobile-menu"
@@ -392,7 +390,7 @@ function PlatformOverviewLink({ column, onClose }: { column: NavColumn; onClose:
     className="ecosystem-overview-link group"
     data-testid="nav-ecosystem-overview"
   >
-    <span className="ecosystem-overview-icon" aria-hidden="true"><LayoutGrid className="h-4 w-4" /></span>
+    <span className="ecosystem-overview-icon" aria-hidden="true"><LayoutGrid className="h-6 w-6" /></span>
     <span className="min-w-0 flex-1">
       <span className="ecosystem-overview-title">{column.heading}</span>
       <span className="ecosystem-overview-desc" aria-hidden="true">View all platforms</span>
@@ -401,24 +399,13 @@ function PlatformOverviewLink({ column, onClose }: { column: NavColumn; onClose:
   </Link>;
 }
 
-/** Independent product entries must not become ecosystem children or services. */
-function StandaloneProductLinks({ links, onClose }: {
-  links: NonNullable<NavItem['standaloneLinks']>; onClose: () => void;
-}) {
-  return <div role="group" aria-label="Other products" className="border-t border-border px-5 py-3">
-    {links.map(link => {
-      const Icon = link.icon;
-      return <Link key={link.label} href={link.href}
-        onClick={() => handleNavLinkClick(link.href, onClose)}
-        className="group flex min-h-11 items-center gap-3 rounded-xl px-2 py-2.5 text-foreground hover:bg-brand/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground">
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand/10">
-          <Icon className="h-4 w-4 text-brand" />
-        </span>
-        <span className="min-w-0"><span className="block text-sm font-medium">{link.label}</span>
-          <span className="block text-xs text-muted-foreground">{link.desc}</span></span>
-      </Link>;
-    })}
-  </div>;
+function isNavItemActive(label: string, location: string) {
+  if (label === 'Company') return location === '/company' || location.startsWith('/company/');
+  if (label === 'Sectors') return location === '/sectors' || location.startsWith('/sectors/');
+  if (label === 'Products & Services') {
+    return ['/products-services', '/solutions'].some(path => location === path || location.startsWith(`${path}/`));
+  }
+  return false;
 }
 
 function DesktopDropdown({
@@ -428,24 +415,43 @@ function DesktopDropdown({
   onToggle: () => void; onClose: () => void;
 }) {
   const isCompany = item.label === 'Company';
+  const TriggerIcon = item.label === 'Company' ? Sprout : item.label === 'Sectors' ? Wheat : LayoutGrid;
+  const prefersReducedMotion = useReducedMotion();
+  const menuId = `site-menu-${item.label.toLowerCase().replace(/[^a-z]+/g, '-')}`;
+  const isActive = isNavItemActive(item.label, useLocation()[0]);
+  const openByArrow = (direction: 'first' | 'last') => {
+    if (!isOpen) onToggle();
+    window.requestAnimationFrame(() => {
+      const links = document.querySelectorAll<HTMLElement>(`#${menuId} a, #${menuId} button`);
+      links[direction === 'last' ? links.length - 1 : 0]?.focus();
+    });
+  };
 
   return (
     <div className="relative">
       <button
         className={`flex items-center gap-1 px-4 py-2 rounded-md font-medium text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand ${
           isScrolled
-            ? isOpen ? 'text-brand bg-brand/5' : 'text-foreground/80 hover:text-brand hover:bg-brand/5'
+            ? isOpen || isActive ? 'text-primary bg-primary/5' : 'text-foreground/80 hover:text-primary hover:bg-primary/5'
             : isOpen ? 'text-white bg-white/15' : 'text-white/90 hover:text-white hover:bg-white/10'
         }`}
         type="button"
         data-menu-trigger
         aria-expanded={isOpen}
-        aria-controls={`site-menu-${item.label.toLowerCase().replace(/[^a-z]+/g, '-')}`}
+        aria-controls={menuId}
+        aria-current={isActive ? 'page' : undefined}
         onClick={onToggle}
+        onKeyDown={event => {
+          if (event.key === 'ArrowDown') { event.preventDefault(); openByArrow('first'); }
+          if (event.key === 'ArrowUp') { event.preventDefault(); openByArrow('last'); }
+        }}
         data-testid={`nav-${item.label.toLowerCase()}`}
       >
+        <TriggerIcon aria-hidden="true" className="h-5 w-5" />
         {item.label}
-        <ChevronDown className={`w-4 h-4 opacity-70 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
+        {isOpen
+          ? <ChevronUp aria-hidden="true" className="h-5 w-5 opacity-70" />
+          : <ChevronDown aria-hidden="true" className="h-5 w-5 opacity-70" />}
       </button>
 
       <AnimatePresence>
@@ -454,13 +460,13 @@ function DesktopDropdown({
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 8 }}
-            transition={{ duration: 0.18 }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.18 }}
             className={`${
               isCompany
                 ? 'fixed top-[68px] left-4 right-4 mx-auto w-auto max-w-[980px]'
                 : `absolute top-full left-1/2 -translate-x-1/2 mt-2 ${item.label === 'Products & Services' ? 'w-[600px]' : 'w-[520px]'}`
             } bg-white rounded-2xl shadow-2xl border border-border overflow-hidden`}
-            id={`site-menu-${item.label.toLowerCase().replace(/[^a-z]+/g, '-')}`}
+            id={menuId}
           >
             <div className={`grid gap-0 divide-x divide-border ${isCompany ? 'grid-cols-3' : 'grid-cols-2'}`}>
               {item.columns.map(col => (
@@ -474,8 +480,8 @@ function DesktopDropdown({
                       const Icon = link.icon;
                       const inner = (
                         <>
-                          <div className="w-8 h-8 rounded-lg bg-brand/10 flex items-center justify-center flex-shrink-0 group-hover:bg-brand/20 transition-colors mt-0.5">
-                            <Icon className="w-4 h-4 text-brand" />
+                          <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0 group-hover:bg-primary/15 transition-colors mt-0.5">
+                            <Icon className="w-6 h-6 text-primary" />
                           </div>
                           <div className="flex-1 min-w-0">
                             <p className="text-sm font-medium text-foreground group-hover:text-brand transition-colors flex items-center gap-1.5">
@@ -526,20 +532,19 @@ function DesktopDropdown({
                 </div>
               ))}
             </div>
-            {item.standaloneLinks && <StandaloneProductLinks links={item.standaloneLinks} onClose={onClose} />}
             {isCompany && <CompanyFeaturedCard onClose={onClose} />}
             <div className="bg-brand/5 border-t border-border px-5 py-3 flex items-center justify-end">
               {item.footerHref ? (
                 <Link
                   href={item.footerHref}
-                  className="text-xs font-semibold text-brand hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded"
+                  className="inline-flex min-h-11 items-center text-xs font-semibold text-brand hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded"
                   onClick={onClose}
                 >
                   View all {item.label} →
                 </Link>
               ) : (
                 <button
-                  className="text-xs font-semibold text-brand hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded"
+                  className="inline-flex min-h-11 items-center text-xs font-semibold text-brand hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded"
                   onClick={onClose}
                 >
                   Explore all {item.label.toLowerCase()} →
@@ -562,7 +567,7 @@ function handleNavLinkClick(href: string, onClose: () => void) {
   // route one tick to render, then bring same-page anchors into view.
   window.setTimeout(() => {
     document.getElementById(decodeURIComponent(hash))?.scrollIntoView({
-      behavior: 'smooth',
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
       block: 'start',
     });
   }, 0);
@@ -614,10 +619,18 @@ function ResourcesMegaMenu({
   isOpen: boolean; isScrolled: boolean;
   onToggle: () => void; onClose: () => void;
 }) {
+  const prefersReducedMotion = useReducedMotion();
   const [location] = useLocation();
   const [featured, setFeatured]             = useState<ResourceListItem | null>(null);
   const [featuredLoading, setFeaturedLoading] = useState(false);
   const fetchedRef = useRef(false);
+  const openByArrow = (direction: 'first' | 'last') => {
+    if (!isOpen) onToggle();
+    window.requestAnimationFrame(() => {
+      const links = document.querySelectorAll<HTMLElement>('#site-menu-resources a, #site-menu-resources button');
+      links[direction === 'last' ? links.length - 1 : 0]?.focus();
+    });
+  };
 
   // Fetch once on first open
   useEffect(() => {
@@ -650,10 +663,10 @@ function ResourcesMegaMenu({
       <div className={`w-full flex items-start gap-3 px-2 py-2.5 rounded-xl transition-colors group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand ${
         isActive ? 'bg-brand/10 text-brand' : 'hover:bg-brand/5'
       }`}>
-        <div className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 transition-colors mt-0.5 ${
+        <div className={`w-12 h-12 rounded-lg flex items-center justify-center flex-shrink-0 transition-colors mt-0.5 ${
           isActive ? 'bg-brand/20' : 'bg-brand/10 group-hover:bg-brand/20'
         }`}>
-          <Icon className="w-4 h-4 text-brand" />
+          <Icon className="w-6 h-6 text-primary" />
         </div>
         <div>
           <p className={`text-sm font-medium transition-colors ${isActive ? 'text-brand' : 'text-foreground group-hover:text-brand'}`}>
@@ -708,7 +721,7 @@ function ResourcesMegaMenu({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${sub.label}${sub.desc ? `: ${sub.desc}` : ''} (opens in a new tab)`}
-                className="flex min-h-9 items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-xs font-medium text-foreground/85 transition-colors hover:bg-brand/5 hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                className="flex min-h-11 items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-xs font-medium text-foreground/85 transition-colors hover:bg-brand/5 hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 onClick={onClose}
                 data-testid={`menu-resources-sub-${sub.label.toLowerCase().replace(/\s+/g, '-')}`}
               >
@@ -738,11 +751,19 @@ function ResourcesMegaMenu({
         data-menu-trigger
         aria-expanded={isOpen}
         aria-controls="site-menu-resources"
+        aria-current={isResourcesActive ? 'page' : undefined}
         onClick={onToggle}
+        onKeyDown={event => {
+          if (event.key === 'ArrowDown') { event.preventDefault(); openByArrow('first'); }
+          if (event.key === 'ArrowUp') { event.preventDefault(); openByArrow('last'); }
+        }}
         data-testid="nav-resources"
       >
+        <BookOpen aria-hidden="true" className="h-5 w-5" />
         Resources
-        <ChevronDown className={`w-4 h-4 opacity-70 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
+        {isOpen
+          ? <ChevronUp aria-hidden="true" className="h-5 w-5 opacity-70" />
+          : <ChevronDown aria-hidden="true" className="h-5 w-5 opacity-70" />}
       </button>
 
       <AnimatePresence>
@@ -751,7 +772,7 @@ function ResourcesMegaMenu({
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 8 }}
-            transition={{ duration: 0.18 }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.18 }}
             className="absolute top-full right-0 mt-2 w-[720px] bg-white rounded-2xl shadow-2xl border border-border overflow-hidden"
             id="site-menu-resources"
             aria-label="Resources menu"
@@ -874,7 +895,7 @@ function ResourcesMegaMenu({
               <Link
                 href="/resources"
                 onClick={onClose}
-                className="flex items-center gap-1.5 text-sm font-semibold text-brand hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded"
+                className="flex min-h-11 items-center gap-1.5 text-sm font-semibold text-brand hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded"
                 data-testid="menu-resources-view-all"
               >
                 View All Resources
@@ -894,18 +915,35 @@ function ResourcesMegaMenu({
 /* ------------------------------------------------------------------ */
 
 function MobileNavSection({ item, onClose }: { item: NavItem; onClose: () => void }) {
+  const prefersReducedMotion = useReducedMotion();
   const [open, setOpen] = useState(false);
+  const [location] = useLocation();
+  const isActive = isNavItemActive(item.label, location);
+  const TriggerIcon = item.label === 'Company' ? Sprout : item.label === 'Sectors' ? Wheat : LayoutGrid;
+  const panelId = `mobile-section-${item.label.toLowerCase().replace(/[^a-z]+/g, '-')}`;
+  const openByArrow = () => {
+    if (!open) setOpen(true);
+    window.requestAnimationFrame(() => document.querySelector<HTMLElement>(`#${panelId} a, #${panelId} button`)?.focus());
+  };
 
   return (
     <div className="border-b border-gray-100 last:border-0">
       <button
-        className="flex items-center justify-between w-full py-3 font-medium text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded"
+        className={`flex min-h-11 items-center justify-between w-full py-3 font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded ${isActive ? 'text-primary' : 'text-foreground'}`}
         onClick={() => setOpen(v => !v)}
         aria-expanded={open}
+        aria-controls={panelId}
+        aria-current={isActive ? 'page' : undefined}
+        onKeyDown={event => {
+          if (event.key === 'ArrowDown') { event.preventDefault(); openByArrow(); }
+        }}
         data-testid={`mobile-nav-${item.label.toLowerCase()}`}
       >
-        {item.label}
-        <ChevronDown className={`w-4 h-4 transition-transform ${open ? 'rotate-180' : ''}`} />
+        <span className="flex items-center gap-3">
+          <TriggerIcon aria-hidden="true" className="h-5 w-5 text-primary" />
+          {item.label}
+        </span>
+        {open ? <ChevronUp aria-hidden="true" className="h-5 w-5" /> : <ChevronDown aria-hidden="true" className="h-5 w-5" />}
       </button>
 
       <AnimatePresence>
@@ -914,8 +952,9 @@ function MobileNavSection({ item, onClose }: { item: NavItem; onClose: () => voi
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.2 }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.2 }}
             className="overflow-hidden"
+            id={panelId}
           >
             <div className="pb-3 space-y-4">
               {item.columns.map(col => (
@@ -929,8 +968,8 @@ function MobileNavSection({ item, onClose }: { item: NavItem; onClose: () => voi
                       const Icon = link.icon;
                       const inner = (
                         <div className="w-full flex items-start gap-3 px-2 py-2 rounded-lg hover:bg-brand/5 text-left transition-colors group">
-                          <div className="w-8 h-8 rounded-lg bg-brand/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                            <Icon className="w-4 h-4 text-brand" />
+                          <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <Icon className="w-6 h-6 text-primary" />
                           </div>
                           <div className="min-w-0">
                             <span className="text-sm text-foreground/80 group-hover:text-brand transition-colors flex items-center gap-1">
@@ -980,14 +1019,13 @@ function MobileNavSection({ item, onClose }: { item: NavItem; onClose: () => voi
                   </div>
                 </div>
               ))}
-              {item.standaloneLinks && <StandaloneProductLinks links={item.standaloneLinks} onClose={onClose} />}
               {item.label === 'Company' && <CompanyFeaturedCard mobile onClose={onClose} />}
               {/* View all link for items with footerHref */}
               {item.footerHref && (
                 <Link
                   href={item.footerHref}
                   onClick={onClose}
-                  className="flex items-center gap-1.5 px-2 py-2 text-sm font-semibold text-brand hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded"
+                  className="flex min-h-11 items-center gap-1.5 px-2 py-2 text-sm font-semibold text-brand hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded"
                 >
                   View All {item.label} <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
@@ -1005,9 +1043,15 @@ function MobileNavSection({ item, onClose }: { item: NavItem; onClose: () => voi
 /* ------------------------------------------------------------------ */
 
 function ResourcesMobileSection({ onClose }: { onClose: () => void }) {
+  const prefersReducedMotion = useReducedMotion();
   const [open, setOpen] = useState(false);
   const [location] = useLocation();
   const isResourcesActive = location.startsWith('/resources');
+  const panelId = 'mobile-section-resources';
+  const openByArrow = () => {
+    if (!open) setOpen(true);
+    window.requestAnimationFrame(() => document.querySelector<HTMLElement>(`#${panelId} a, #${panelId} button`)?.focus());
+  };
 
   const allLinks: NavColumn[] = [
     { heading: 'Explore', links: EXPLORE_LINKS },
@@ -1017,15 +1061,23 @@ function ResourcesMobileSection({ onClose }: { onClose: () => void }) {
   return (
     <div className="border-b border-gray-100">
       <button
-        className={`flex items-center justify-between w-full py-3 font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded ${
+        className={`flex min-h-11 items-center justify-between w-full py-3 font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded ${
           isResourcesActive ? 'text-brand' : 'text-foreground'
         }`}
         onClick={() => setOpen(v => !v)}
         aria-expanded={open}
+        aria-controls={panelId}
+        aria-current={isResourcesActive ? 'page' : undefined}
+        onKeyDown={event => {
+          if (event.key === 'ArrowDown') { event.preventDefault(); openByArrow(); }
+        }}
         data-testid="mobile-nav-resources"
       >
-        Resources
-        <ChevronDown className={`w-4 h-4 transition-transform ${open ? 'rotate-180' : ''}`} />
+        <span className="flex items-center gap-3">
+          <BookOpen aria-hidden="true" className="h-5 w-5 text-primary" />
+          Resources
+        </span>
+        {open ? <ChevronUp aria-hidden="true" className="h-5 w-5" /> : <ChevronDown aria-hidden="true" className="h-5 w-5" />}
       </button>
 
       <AnimatePresence>
@@ -1034,8 +1086,9 @@ function ResourcesMobileSection({ onClose }: { onClose: () => void }) {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.2 }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.2 }}
             className="overflow-hidden"
+            id={panelId}
           >
             <div className="pb-3 space-y-4">
               {allLinks.map(section => (
@@ -1051,10 +1104,10 @@ function ResourcesMobileSection({ onClose }: { onClose: () => void }) {
                         <div className={`w-full flex items-center gap-3 px-2 py-2 rounded-lg transition-colors group ${
                           isActive ? 'bg-brand/10' : 'hover:bg-brand/5'
                         }`}>
-                          <div className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 ${
+                          <div className={`w-12 h-12 rounded-lg flex items-center justify-center flex-shrink-0 ${
                             isActive ? 'bg-brand/20' : 'bg-brand/10'
                           }`}>
-                            <Icon className="w-4 h-4 text-brand" />
+                            <Icon className="w-6 h-6 text-primary" />
                           </div>
                           <span className={`text-sm transition-colors ${
                             isActive ? 'text-brand font-medium' : 'text-foreground/80 group-hover:text-brand'
@@ -1123,7 +1176,7 @@ function ResourcesMobileSection({ onClose }: { onClose: () => void }) {
               <Link
                 href="/resources"
                 onClick={onClose}
-                className="flex items-center gap-1.5 px-2 py-2 text-sm font-semibold text-brand hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded"
+                className="flex min-h-11 items-center gap-1.5 px-2 py-2 text-sm font-semibold text-brand hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded"
                 data-testid="mobile-menu-resources-view-all"
               >
                 View All Resources <ArrowRight className="w-3.5 h-3.5" />
