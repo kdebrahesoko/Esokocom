@@ -9,9 +9,17 @@ import { LANGUAGE_RULES, type ReplyLanguage } from "./voice-config";
 // startup/build; the route fails closed with a helpful contact alternative.
 let client: OpenAI | undefined;
 export function getAssistantClient(): OpenAI {
-  const baseURL = process.env.AI_INTEGRATIONS_OPENAI_BASE_URL;
-  const apiKey = process.env.AI_INTEGRATIONS_OPENAI_API_KEY;
-  if (!baseURL || !apiKey) throw new Error("Assistant not configured");
+  const apiKey = (
+    process.env.AI_INTEGRATIONS_OPENAI_API_KEY ||
+    process.env.OPENAI_API_KEY ||
+    ""
+  ).trim();
+  const baseURL = (
+    process.env.AI_INTEGRATIONS_OPENAI_BASE_URL ||
+    process.env.OPENAI_BASE_URL ||
+    "https://api.openai.com/v1"
+  ).trim();
+  if (!apiKey) throw new Error("Assistant not configured: missing OpenAI API key");
   client ??= new OpenAI({ baseURL, apiKey, timeout: 30_000, maxRetries: 1 });
   return client;
 }
@@ -27,7 +35,7 @@ export async function generateAnswer(messages: ChatMessage[], signal: AbortSigna
   // The language rule is trusted server text; visitor messages stay untrusted.
   const languageRule = replyLanguage ? [{ role: "system" as const, content: LANGUAGE_RULES[replyLanguage] }] : [];
   const response = await getAssistantClient().chat.completions.create({
-    model: "gpt-5.4-mini",
+    model: process.env.ESOKO_ASSISTANT_MODEL?.trim() || "gpt-5.4-mini",
     max_completion_tokens: 8192,
     messages: [{ role: "system", content: SYSTEM_PROMPT }, ...languageRule, ...messages],
     response_format: { type: "json_schema", json_schema: {

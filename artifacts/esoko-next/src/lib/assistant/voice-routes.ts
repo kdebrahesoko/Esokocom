@@ -25,9 +25,13 @@ function gate(request: Request, options: Options, contentType: string): Response
   return null;
 }
 
-function failure(error: unknown, fallback: string): Response {
+function failure(error: unknown, fallback: string, route: string): Response {
   if (error instanceof InputError) return json({ error: error.message }, error.status);
-  // Never expose provider messages, stack traces or credentials.
+  // Log only sanitized metadata — never expose provider messages, stack traces or credentials.
+  const status = typeof (error as { status?: unknown })?.status === "number" ? (error as { status: number }).status : undefined;
+  const code = typeof (error as { code?: unknown })?.code === "string" ? (error as { code: string }).code : undefined;
+  const name = error instanceof Error ? error.name : "Error";
+  console.error(`[assistant/${route}] provider failure`, { name, status, code });
   return json({ error: fallback }, 503);
 }
 
@@ -69,7 +73,7 @@ export function createTranscribeHandler(options: Options & {
       }
       return json({ text, replyLanguage: result.replyLanguage });
     } catch (error) {
-      return failure(error, UNAVAILABLE);
+      return failure(error, UNAVAILABLE, "transcribe");
     } finally {
       guard.leave();
     }
@@ -111,7 +115,7 @@ export function createSpeakHandler(options: Options & {
         },
       });
     } catch (error) {
-      return failure(error, "Read-aloud is unavailable right now. The text reply is still shown.");
+      return failure(error, "Read-aloud is unavailable right now. The text reply is still shown.", "speak");
     } finally {
       guard.leave();
     }

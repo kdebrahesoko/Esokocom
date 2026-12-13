@@ -3,11 +3,11 @@ name: Website languages
 description: Rules and pitfalls for the Next.js site's multi-language support (French draft, Twi/Ewe/Hausa, English parity).
 ---
 
-- French may appear only on the development preview, labelled "Draft", until a fluent reviewer approves it; then set its status to complete.
+- French is enabled on production (`status: "complete"` in `locales.ts`) per the user's explicit request on 2026-12-13.
 - Twi, Ewe and Hausa must be translated by Esoko staff. Never machine-translate them.
 - English output on the published site must stay byte-identical to the build before languages were added.
 
-**Why:** The user approved French as a draft for preview only, and asked for local-language translations by staff. English parity was a stated requirement.
+**Why:** On 2026-12-13 the user explicitly asked to make the language selector and `/fr/` available on production. Local-language translations remain staff-translated only.
 
 **How to apply:**
 - Check English with the parity script against a production build of the previous commit, using `git archive` into `generated-artifacts/`. Set ESOKO_INTERNAL_API_BASE_URL to `http://127.0.0.1:8080/api/` or the sectors and resources pages return 500 in both builds.

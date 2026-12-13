@@ -25,7 +25,7 @@ export const DEFAULT_LOCALE = "en";
 
 export const LOCALES: readonly LocaleConfig[] = [
   { code: "en", name: "English", englishName: "English", dir: "ltr", status: "complete" },
-  { code: "fr", name: "Français", englishName: "French", dir: "ltr", status: "draft" },
+  { code: "fr", name: "Français", englishName: "French", dir: "ltr", status: "complete" },
   { code: "tw", name: "Twi", englishName: "Twi (Akan)", dir: "ltr", status: "awaiting" },
   { code: "ee", name: "Eʋegbe", englishName: "Ewe", dir: "ltr", status: "awaiting" },
   { code: "ha", name: "Hausa", englishName: "Hausa", dir: "ltr", status: "awaiting" },

@@ -57,23 +57,23 @@ test("language paths keep English URLs and prefix other languages after the base
   assert.equal(normalizeSitePath("/fr/"), "/");
 });
 
-test("single language config: English complete, French draft, Twi/Ewe/Hausa awaiting staff translation", () => {
+test("single language config: English and French complete, Twi/Ewe/Hausa awaiting staff translation", () => {
   const byCode = Object.fromEntries(LOCALES.map(l => [l.code, l]));
   assert.equal(DEFAULT_LOCALE, "en");
   assert.equal(byCode.en.status, "complete");
-  assert.equal(byCode.fr.status, "draft");
+  assert.equal(byCode.fr.status, "complete");
   for (const code of ["tw", "ee", "ha"]) assert.equal(byCode[code].status, "awaiting");
   assert.deepEqual(LOCALES.map(l => l.name), ["English", "Français", "Twi", "Eʋegbe", "Hausa"]);
-  assert.deepEqual(publishedLocales().map(l => l.code), ["en"]);
+  assert.deepEqual(publishedLocales().map(l => l.code), ["en", "fr"]);
   assert.ok(routableLocales().every(l => l.status !== "awaiting"));
 });
 
-test("draft languages are hidden on the published site", () => {
+test("English and French are routable on production and development while awaiting languages stay hidden", () => {
   const saved = { node: process.env.NODE_ENV, flag: process.env.NEXT_PUBLIC_ESOKO_SHOW_DRAFT_LOCALES };
   try {
     delete process.env.NEXT_PUBLIC_ESOKO_SHOW_DRAFT_LOCALES;
     process.env.NODE_ENV = "production";
-    assert.deepEqual(routableLocales().map(l => l.code), ["en"]);
+    assert.deepEqual(routableLocales().map(l => l.code), ["en", "fr"]);
     process.env.NODE_ENV = "development";
     assert.deepEqual(routableLocales().map(l => l.code), ["en", "fr"]);
   } finally {
