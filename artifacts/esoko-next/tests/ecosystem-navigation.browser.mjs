@@ -29,7 +29,7 @@ try {
     const links = await ecosystem.locator("a").evaluateAll(nodes => nodes.map(a => ({
       label: a.textContent.trim(), href: a.getAttribute("href"), target: a.target, rel: a.rel,
     })));
-    assert.equal(links.length, 4, "Overview plus exactly three platform children");
+    assert.equal(links.length, 5, "Overview plus exactly four platform children");
     assert.ok(links[0].label.startsWith("Esoko Platform Ecosystem"));
     assert.equal(links[0].href, path);
     for (const [index, label, href] of [
@@ -43,10 +43,11 @@ try {
       assert.match(links[index].rel, /noopener/);
       assert.match(links[index].rel, /noreferrer/);
     }
-    const marketplace = menu.getByRole("group", { name: "Other products", exact: true }).getByRole("link", { name: /Marketplace/ });
+    const marketplace = ecosystem.getByRole("link", { name: /Marketplace/ });
     assert.equal(await marketplace.getAttribute("href"), "/esoko-next/solutions/marketplace/");
     assert.equal(await marketplace.getAttribute("target"), null);
-    assert.equal(await ecosystem.getByRole("link", { name: /Marketplace/ }).count(), 0);
+    assert.ok((await marketplace.textContent()).includes("Connect Farmers to Buyers"));
+    assert.equal(await ecosystem.getByRole("link", { name: /Marketplace/ }).count(), 1);
     for (const link of await ecosystem.locator("a").all()) {
       const box = await link.boundingBox();
       assert.ok(box.width >= 44 && box.height >= 44, "44px touch targets");
@@ -63,14 +64,22 @@ try {
       await overview.focus();
       await page.screenshot({ path: `/tmp/esoko-ecosystem-menu-${width}.png` });
     }
+    await trigger.focus();
+    await page.keyboard.press("ArrowDown");
+    await page.waitForFunction(
+      () => document.activeElement?.getAttribute("data-testid") === "nav-ecosystem-overview",
+      null,
+      { timeout: 2000 },
+    );
+    assert.equal(await menu.locator("a").first().evaluate(a => a === document.activeElement), true, "ArrowDown opens the menu and focuses its first link");
     await page.keyboard.press("Escape");
     await menu.waitFor({ state: "hidden" });
-    if (!mobile) assert.equal(await trigger.evaluate(button => button === document.activeElement), true);
+    assert.equal(await (mobile ? toggle : trigger).evaluate(button => button === document.activeElement), true);
     await open();
     await Promise.all([page.waitForURL(origin + path), overview.click()]);
     await menu.waitFor({ state: "hidden" });
     assert.deepEqual(errors, []);
-    console.log(`PASS ${width}px: exact three-child group, overview route, separate Marketplace, touch targets, focus, Tab/Enter/Escape, menu closing and no console/hydration errors.`);
+    console.log(`PASS ${width}px: four Ecosystem children, overview and Marketplace routes, touch targets, focus, Tab/Enter/Escape, menu closing and no console/hydration errors.`);
     await page.close();
   }
 } finally {

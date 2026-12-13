@@ -11,7 +11,7 @@
 - [Uploaded skill discovery](uploaded-skill-discovery.md) — search existing uploads by YAML name before requesting a missing skill; the latest attachment list can omit earlier files.
 - [Browser hydration evidence](browser-hydration-evidence.md) — compare attribute diffs with clean-browser results before changing code for extension-injected hydration warnings.
 - [Browser verification scope](browser-verification-scope.md) — scope UI assertions to the feature and separate intentional HTTP failures from unexpected errors.
-- [Navigation grouping](navigation-grouping.md) — Esoko Platform Ecosystem has exactly three child links; do not infer menu membership from the four-platform overview.
+- [Navigation grouping](navigation-grouping.md) — Esoko Platform Ecosystem has four approved child links, including Marketplace.
 - [Public CMS delivery](careers-delivery-scope.md) — shared website CMS for Careers and Blog; staff records stay separate and QA content is not launch-certified.
 - [Production internal routing](production-internal-routing.md) — the workspace loopback gateway is not a production listener; verify inter-service addresses against deployed topology.
 - [Verification environment](verification-environment.md) — ports, test loader limits, stale Next image cache, build env; separate tooling failures from app failures.
