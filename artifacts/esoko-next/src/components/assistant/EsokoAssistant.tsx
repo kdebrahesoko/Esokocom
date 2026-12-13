@@ -6,7 +6,7 @@ import { ExternalLink, Mic, MessageCircleQuestion, RotateCcw, Send, Square, Volu
 import Link from '@/i18n/Link';
 import { NEXT_BASE_PATH } from "@/lib/site-links";
 import { WHATSAPP_CHAT_URL } from "@/lib/whatsapp";
-import { AI_DISCLOSURE, HANDOFF_PATTERN, isReplyLanguage, type ReplyLanguage } from "@/lib/assistant/voice-config";
+import { HANDOFF_PATTERN, isReplyLanguage, type ReplyLanguage } from "@/lib/assistant/voice-config";
 import { createSpeechPlayer, startRecording, TRANSCRIBE_ENDPOINT, voiceInputSupported, type Recording } from "./voice-client";
 import "./assistant.css";
 
@@ -93,6 +93,7 @@ export default function EsokoAssistant() {
 
   const titleId = useId();
   const descId = useId();
+  const voiceDescId = useId();
   const inputId = useId();
   const hintId = useId();
 
@@ -224,9 +225,10 @@ export default function EsokoAssistant() {
   sendRef.current = send;
 
   const speakReply = (text: string) => {
+    setVoiceNote(null);
     player.speak(text).catch((err: unknown) => {
       if (err instanceof DOMException && err.name === "AbortError") return;
-      setVoiceNote("Spoken reply unavailable. The text reply is shown above.");
+      setVoiceNote("Spoken reply unavailable. Use “Listen to this reply” to try again.");
     });
   };
 
@@ -241,13 +243,13 @@ export default function EsokoAssistant() {
   };
 
   // Reads only refs and setters, so the automatic stop after one minute stays current.
-  const stopListening = async () => {
+  const stopListening = async (autoStopped = false) => {
     const recording = recordingRef.current;
     if (!recording) return;
     recordingRef.current = null;
     setListening(false);
     setTranscribing(true);
-    setVoiceNote(null);
+    setVoiceNote(autoStopped ? "The one-minute recording limit was reached. Sending your question now." : null);
     const controller = new AbortController();
     transcribeAbortRef.current = controller;
     let timedOut = false;
@@ -318,7 +320,7 @@ export default function EsokoAssistant() {
     startingRef.current = true;
     const session = voiceSessionRef.current;
     try {
-      const recording = await startRecording(() => { void stopListening(); });
+      const recording = await startRecording(() => { void stopListening(true); });
       if (session !== voiceSessionRef.current) {
         recording.cancel(); // dialog closed or chat cleared while the permission prompt was open
         return;
@@ -348,8 +350,11 @@ export default function EsokoAssistant() {
     }
     readAloudRef.current = true;
     setReadAloud(true);
-    // Disclosure is spoken once when spoken replies are switched on.
-    speakReply(AI_DISCLOSURE[lastLanguageRef.current]);
+    // The first interaction unlocks browser audio for later replies. If an answer
+    // is already present, read it now instead of waiting for another question.
+    void player.unlock().catch(() => {});
+    const latestReply = [...entries].reverse().find(entry => entry.role === "assistant");
+    if (latestReply) speakReply(latestReply.content);
   };
 
   const onSubmit = (e: FormEvent) => {
@@ -397,7 +402,7 @@ export default function EsokoAssistant() {
         ref={dialogRef}
         className="ea-dialog"
         aria-labelledby={titleId}
-        aria-describedby={descId}
+        aria-describedby={`${descId} ${voiceDescId}`}
         onKeyDown={(event) => {
           if (event.key !== "Tab") return;
           const controls = Array.from(event.currentTarget.querySelectorAll<HTMLElement>(
@@ -428,12 +433,10 @@ export default function EsokoAssistant() {
                 important details. Your messages are sent to an AI provider. Do not share personal
                 or sensitive information.
               </p>
-              {voiceSupported && (
-                <p className="ea-voice-note">
-                  Voice: when you speak, your recording is sent to an AI provider to be turned into text.
-                  Esoko does not keep recordings. Spoken replies use an AI voice.
-                </p>
-              )}
+              <p id={voiceDescId} className="ea-voice-note">
+                Voice: when you speak, your recording is sent to an AI provider to be turned into text.
+                Esoko does not keep recordings. Spoken replies use an AI voice.
+              </p>
             </div>
             <button type="button" className="ea-icon-btn" onClick={handleClose} aria-label="Close assistant">
               <X size={20} aria-hidden="true" />
@@ -486,6 +489,21 @@ export default function EsokoAssistant() {
                       </ul>
                     </div>
                   )}
+                {m.role === "assistant" && (
+                  <button
+                    type="button"
+                    className="ea-listen"
+                    aria-label="Listen to this reply"
+                    data-testid={`button-listen-reply-${m.id}`}
+                    onClick={() => {
+                      void player.unlock().catch(() => {});
+                      speakReply(m.content);
+                    }}
+                  >
+                    <Volume2 size={16} aria-hidden="true" />
+                    Listen to this reply
+                  </button>
+                )}
                 </li>
               ))}
             </ol>
@@ -500,7 +518,7 @@ export default function EsokoAssistant() {
               {listening ? (
                 <span className="ea-thinking">
                   <span className="ea-dots" aria-hidden="true"><i /><i /><i /></span>
-                  Listening. Press Stop when you finish (one minute at most).
+                  Listening. Your recording stops and sends automatically after one minute. Press Stop to send sooner.
                 </span>
               ) : transcribing ? (
                 <span className="ea-thinking">Turning your voice into text…</span>
