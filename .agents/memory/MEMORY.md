@@ -17,5 +17,5 @@
 - [Verification environment](verification-environment.md) — ports, test loader limits, stale Next image cache, build env; separate tooling failures from app failures.
 - [Branch promotion workflow](branch-promotion-workflow.md) — work on development first, then merge to main through a reviewed pull request.
 - [Reduced-motion reveals](reduced-motion-reveals.md) — whileInView must not be removed under reduced motion or SSR-hidden content never appears.
-- [Website languages](website-languages.md) — French draft is preview-only; Twi/Ewe/Hausa staff-translated only; English parity pitfalls (/en prerender path, root matcher).
+- [Website languages](website-languages.md) — French is enabled on production; Twi/Ewe/Hausa staff-translated only; English parity pitfalls (/en prerender path, root matcher).
 - [Design system adoption](design-system-adoption.md) — Next.js adoption approved separately; extraction and pilot approval never imply permission to migrate other apps or redesign screens.

@@ -79,9 +79,23 @@ export async function startRecording(onMaxDuration: () => void): Promise<Recordi
 export function createSpeechPlayer() {
   let controller: AbortController | null = null;
   let audio: HTMLAudioElement | null = null;
+  let source: AudioBufferSourceNode | null = null;
+  let context: AudioContext | null = null;
   let url: string | null = null;
 
+  const getAudioContext = () => {
+    if (typeof window === "undefined" || typeof window.AudioContext !== "function") return null;
+    context ??= new window.AudioContext();
+    return context;
+  };
+
   const release = () => {
+    if (source) {
+      source.onended = null;
+      try { source.stop(); } catch {}
+      source.disconnect();
+      source = null;
+    }
     if (audio) {
       audio.pause();
       audio.removeAttribute("src");
@@ -93,6 +107,14 @@ export function createSpeechPlayer() {
   };
 
   return {
+    /**
+     * Call directly from a visitor gesture to allow later audio playback after
+     * the speech request has completed.
+     */
+    async unlock(): Promise<void> {
+      const audioContext = getAudioContext();
+      if (audioContext?.state === "suspended") await audioContext.resume();
+    },
     /** Speaks `text`. Throws if the service is unavailable or playback is blocked. */
     async speak(text: string): Promise<void> {
       release();
@@ -109,6 +131,29 @@ export function createSpeechPlayer() {
       if (!response.ok) throw new Error("Speech unavailable");
       const blob = await response.blob();
       if (current.signal.aborted) return;
+
+      const audioContext = getAudioContext();
+      if (audioContext) {
+        try {
+          if (audioContext.state === "suspended") await audioContext.resume();
+          const buffer = await audioContext.decodeAudioData(await blob.arrayBuffer());
+          if (current.signal.aborted) return;
+          const nextSource = audioContext.createBufferSource();
+          nextSource.buffer = buffer;
+          nextSource.connect(audioContext.destination);
+          nextSource.onended = () => {
+            if (source === nextSource) source = null;
+            nextSource.disconnect();
+          };
+          source = nextSource;
+          nextSource.start();
+          return;
+        } catch (error) {
+          if (current.signal.aborted) throw error;
+          // Older browsers can still use the HTML audio playback path below.
+        }
+      }
+
       url = URL.createObjectURL(blob);
       audio = new Audio(url);
       audio.onended = release;

@@ -165,7 +165,11 @@ export function createChatHandler(options: {
       return await Promise.race([work(), aborted]);
     } catch (error) {
       if (error instanceof InputError) return json({ error: error.message }, error.status);
-      // Never log prompts, upstream response bodies, stack traces or credentials.
+      // Log only sanitized metadata — never prompts, upstream response bodies, stack traces or credentials.
+      const status = typeof (error as { status?: unknown })?.status === "number" ? (error as { status: number }).status : undefined;
+      const code = typeof (error as { code?: unknown })?.code === "string" ? (error as { code: string }).code : undefined;
+      const name = error instanceof Error ? error.name : "Error";
+      console.error("[assistant/chat] provider failure", { name, status, code });
       return json({ error: UNAVAILABLE }, 503);
     } finally { guard.leave(); }
   };

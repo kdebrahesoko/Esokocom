@@ -141,6 +141,44 @@ test("speak fetches MP3 for the text, plays it, and sends no credentials beyond 
   assert.equal(JSON.parse(calls[0].init.body).text, "Hello");
 });
 
+test("unlock resumes browser audio before a fetched reply is played", async () => {
+  installAudio();
+  let resumes = 0;
+  let starts = 0;
+  class FakeAudioContext {
+    state = "suspended";
+    destination = {};
+    async resume() { resumes += 1; this.state = "running"; }
+    async decodeAudioData() { return {}; }
+    createBufferSource() {
+      return {
+        buffer: null,
+        onended: null,
+        connect() {},
+        disconnect() {},
+        start() { starts += 1; },
+        stop() {},
+      };
+    }
+  }
+  globalThis.window = { AudioContext: FakeAudioContext };
+  globalThis.fetch = async () => new Response(new Uint8Array([1, 2, 3]), {
+    status: 200,
+    headers: { "content-type": "audio/mpeg" },
+  });
+  try {
+    const player = createSpeechPlayer();
+    await player.unlock();
+    await player.speak("Hello");
+    assert.equal(resumes, 1);
+    assert.equal(starts, 1);
+    assert.equal(plays, 0);
+    player.stop();
+  } finally {
+    delete globalThis.window;
+  }
+});
+
 test("speak throws when the service fails, so the caller can show a fallback", async () => {
   installAudio();
   globalThis.fetch = async () => new Response("{}", { status: 503 });

@@ -22,6 +22,18 @@ export function replyLanguageFromDetected(name: unknown): ReplyLanguage {
   return WHISPER_LANGUAGE_NAMES[name.trim().toLowerCase()] ?? "en";
 }
 
+const FRENCH_SIGNAL =
+  /\b(bonjour|bonsoir|merci|comment|pourquoi|quels?|quelles?|est-ce|qu['’]est|où|avec|pour|dans|vous|nous|votre|notre|vos|nos|les|des|une|sont|faites|proposez|prix|agricoles?|agriculteurs?|parler|humain|conseiller)\b|[àâçéèêëîïôùûüœ]/i;
+
+/**
+ * Fallback language detection for transcription models (such as gpt-4o-mini-transcribe)
+ * that return plain JSON text without a detected-language field.
+ */
+export function replyLanguageFromText(text: string): ReplyLanguage {
+  const matches = text.match(new RegExp(FRENCH_SIGNAL.source, "gi"));
+  return matches && matches.length >= 2 ? "fr" : "en";
+}
+
 /** Trusted server-side instruction added to the chat request for a voice question. */
 export const LANGUAGE_RULES: Record<ReplyLanguage, string> = {
   en: "Reply in English.",

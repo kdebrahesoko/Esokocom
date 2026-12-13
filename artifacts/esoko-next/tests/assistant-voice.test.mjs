@@ -5,7 +5,7 @@ import { createChatHandler, createGuard, parseChatBody } from "../src/lib/assist
 import { createSpeakHandler, createTranscribeHandler } from "../src/lib/assistant/voice-routes.ts";
 import {
   AI_DISCLOSURE, HANDOFF_PATTERN, LANGUAGE_RULES, MAX_AUDIO_BYTES, MAX_SPEECH_CHARS,
-  isReplyLanguage, replyLanguageFromDetected,
+  isReplyLanguage, replyLanguageFromDetected, replyLanguageFromText,
 } from "../src/lib/assistant/voice-config.ts";
 
 const origin = "https://esoko.example";
@@ -318,9 +318,17 @@ test("voice and speech routes stay outside the database and never read the deliv
   assert.doesNotMatch(read("lib/assistant/voice-config.ts"), /process\.env/);
 });
 
+test("reply language falls back to text detection when the transcription model omits language", () => {
+  assert.equal(replyLanguageFromText("Bonjour, quels sont vos services ?"), "fr");
+  assert.equal(replyLanguageFromText("Où trouver les prix agricoles ?"), "fr");
+  assert.equal(replyLanguageFromText("What is Data Collection as a Service?"), "en");
+  assert.equal(replyLanguageFromText("Data Collection as a Service provides services for farmers."), "en");
+  assert.equal(replyLanguageFromText("Hello"), "en");
+});
+
 test("speech input cannot be persisted by the server: no file or storage writes", () => {
   const service = read("lib/assistant/voice-service.ts");
   assert.doesNotMatch(service, /fs\.|writeFile|createWriteStream|appendFile/);
-  assert.match(service, /whisper-1/);
-  assert.match(service, /tts-1/);
+  assert.match(service, /gpt-4o-mini-transcribe/);
+  assert.match(service, /gpt-audio-mini/);
 });
