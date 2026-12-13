@@ -82,8 +82,8 @@ try {
     assert.equal(await page.locator('[data-testid="team-card-linkedin-SM"]').getAttribute("href"),
       "https://www.linkedin.com/in/solomon-mensah-95072896/");
     const charlotte = page.getByTestId("team-card-CO");
-    assert.ok(await charlotte.getByText("Charlotte Owusu Ansah, SPHRi™").count());
-    assert.ok(await charlotte.getByText("Strategic Human Resource(HR) Lead").count());
+    assert.ok(await charlotte.getByText("Charlotte Owusu Ansah, SPHRi").count());
+    assert.ok(await charlotte.getByText("Strategic Human Resources(HR) Lead").count());
     assert.equal(await page.getByText(/\bMr\./).count(), 0, "No Mr. titles");
     assert.equal(await page.locator('[data-testid="accolade-list"] li').count(), 13);
     const awardPhotos = page.locator('[data-testid="accolade-award-gallery"] img');

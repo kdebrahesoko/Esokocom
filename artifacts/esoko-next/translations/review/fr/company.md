@@ -12,8 +12,8 @@ French text directly in `src/i18n/messages/fr.json` (the English text is the key
 
 | # | English | French | Reviewer notes |
 | --- | --- | --- | --- |
-| 1 | About Esoko — Driving economic empowerment for rural Africa. | À propos d’Esoko — Favoriser l’autonomisation économique des communautés rurales d’Afrique. | |
-| 2 | Since 2008, Esoko has been building digital solutions that connect people, data and services to create meaningful impact across Africa. | Depuis 2008, Esoko développe des solutions numériques qui relient les personnes, les données et les services afin de créer un impact concret à travers l’Afrique. | |
+| 1 | About Esoko \| Agricultural Technology in Africa | À propos d’Esoko \| Technologies agricoles en Afrique | |
+| 2 | Since 2008, Esoko has built digital solutions connecting people, data and services to support agriculture and inclusive development across Africa. | Depuis 2008, Esoko développe des solutions numériques qui relient les personnes, les données et les services afin de soutenir l’agriculture et le développement inclusif en Afrique. | |
 | 3 | Esoko team members with award plaques at the Ghana Most Respected CEOs Awards 2023. | Des membres de l’équipe Esoko posent avec des plaques de distinction lors des Ghana Most Respected CEOs Awards 2023. | |
 | 4 | Esoko team members at the Ghana Most Respected CEOs Awards 2023. | Des membres de l’équipe Esoko lors des Ghana Most Respected CEOs Awards 2023. | |
 | 5 | Esoko CEO Dan Asare-Kyei holding two Ghana Industry and Entrepreneurship Awards. | Le PDG d’Esoko, Dan Asare-Kyei, tient deux prix des Ghana Industry and Entrepreneurship Awards. | |
@@ -70,9 +70,9 @@ French text directly in `src/i18n/messages/fr.json` (the English text is the key
 | 56 | Philip Asihene | (same as English) | |
 | 57 | Director of Operations | Directeur des opérations | |
 | 58 | CO | (same as English) | |
-| 59 | Charlotte Owusu Ansah, SPHRi™ | (same as English) | |
+| 59 | Charlotte Owusu Ansah, SPHRi | (same as English) | |
 | 60 | center 20% | (same as English) | |
-| 61 | Strategic Human Resource(HR) Lead | Responsable stratégique des ressources humaines (RH) | |
+| 61 | Strategic Human Resources(HR) Lead | Responsable stratégique des ressources humaines (RH) | |
 | 62 | HY | (same as English) | |
 | 63 | Henry Osei Yankson | (same as English) | |
 | 64 | Business Development Associate | Chargé du développement commercial | |

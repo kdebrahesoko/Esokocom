@@ -16,8 +16,8 @@ French text directly in `src/i18n/messages/fr.json` (the English text is the key
 | 2 | Your entries have been kept. | Vos saisies ont été conservées. | |
 | 3 | Reference number | Numéro de référence | |
 | 4 | This form needs JavaScript to send. Please enable JavaScript, or email info@esoko.com. | Ce formulaire nécessite JavaScript pour être envoyé. Veuillez activer JavaScript ou envoyer un e-mail à info@esoko.com. | |
-| 5 | Esoko \| Digital Tools for African Agriculture | Esoko \| Outils numériques pour l’agriculture africaine | |
-| 6 | Esoko connects farmers to opportunity with field data collection, farmer messaging in local languages, marketplace access and climate intelligence across Africa. | Esoko met les agriculteurs en relation avec des opportunités grâce à la collecte de données sur le terrain, à la messagerie destinée aux agriculteurs dans les langues locales, à l’accès au marché et à l’intelligence climatique à travers l’Afrique. | |
+| 5 | Agricultural Technology for Africa \| Esoko | Technologies agricoles pour l’Afrique \| Esoko | |
+| 6 | Esoko connects farmers to opportunity through field data collection, local-language messaging, marketplace access and climate intelligence across Africa. | Esoko relie les agriculteurs aux opportunités grâce à la collecte de données sur le terrain, à la messagerie en langues locales, à l’accès aux marchés et à l’intelligence climatique en Afrique. | |
 | 7 | Message received | Message reçu | |
 | 8 | Send another message | Envoyer un autre message | |
 | 9 | Send us a message | Envoyez-nous un message | |

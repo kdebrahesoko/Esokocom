@@ -2,7 +2,7 @@ import { initRequestLocale } from "@/i18n/server";
 import { localizeMetadata } from "@/i18n/metadata";
 import type { LocaleParams } from "@/i18n/types";
 import type { Metadata } from "next";
-import { pageMetadata, organizationJsonLd } from "@/lib/page-metadata";
+import { pageMetadata, organizationJsonLd, websiteJsonLd } from "@/lib/page-metadata";
 import "./home.css";
 import "./home-refresh.css";
 import { HashScroll } from "@/components/home/HashScroll";
@@ -20,16 +20,17 @@ import { WeatherPreviewSection } from "@/components/weather/WeatherPreviewSectio
 
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
   const locale = await initRequestLocale(params);
-  return localizeMetadata(pageMetadata("Esoko | Digital Tools for African Agriculture",
-    "Esoko connects farmers to opportunity with field data collection, farmer messaging in local languages, marketplace access and climate intelligence across Africa.", "/"), locale);
+  return localizeMetadata(pageMetadata("Agricultural Technology for Africa | Esoko",
+    "Esoko connects farmers to opportunity through field data collection, local-language messaging, marketplace access and climate intelligence across Africa.", "/"), locale);
 }
 
 // Server entry: shared header/footer come from the root layout.
 export default async function HomePage({ params }: LocaleParams) {
-  await initRequestLocale(params);
+  const locale = await initRequestLocale(params);
   return (
     <div className="esoko-home home-refined min-h-screen w-full bg-background flex flex-col font-sans">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: organizationJsonLd() }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: websiteJsonLd(locale) }} />
       <HashScroll />
       <main id="main-content" className="flex-1">
         <QuietSignalOpening afterHero={

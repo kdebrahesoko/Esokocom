@@ -33,7 +33,7 @@ try {
     const response = await page.goto(base, { waitUntil: "networkidle" });
     assert.equal(response.status(), 200);
     const raw = await response.text();
-    assert.match(raw, /<title>Esoko \| Digital Tools for African Agriculture<\/title>/);
+    assert.match(raw, /<title>Agricultural Technology for Africa \| Esoko<\/title>/);
     assert.match(raw, /name="robots" content="noindex, nofollow"/);
     assert.match(raw, /property="og:title"/);
     assert.match(raw, /application\/ld\+json/);

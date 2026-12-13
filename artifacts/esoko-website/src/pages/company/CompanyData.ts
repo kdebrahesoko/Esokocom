@@ -67,10 +67,10 @@ export const TEAM = [
   },
   { 
     initials: 'CO', 
-    name: 'Charlotte Owusu Ansah, SPHRi™',
+    name: 'Charlotte Owusu Ansah, SPHRi',
     portrait: `${import.meta.env.BASE_URL}leadership/charlotte-owusu-ansah.webp`,
     portraitPosition: 'center 20%',
-    role: 'Strategic Human Resource(HR) Lead',
+    role: 'Strategic Human Resources(HR) Lead',
     grad: 'from-cyan-500 to-teal-600',
     linkedinUrl: 'https://www.linkedin.com/in/charlotte-owusu-ansah-' 
   },

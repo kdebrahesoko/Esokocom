@@ -16,7 +16,7 @@ export function jobMetadata(job: PublicJob): Metadata {
     robots: noindex ? { index: false, follow: false } : { index: true, follow: true },
     alternates: { canonical: url },
     openGraph: { title, description, url, siteName: "Esoko", type: "website", images: [{ url: image, alt: "Esoko" }] },
-    twitter: { card: "summary_large_image", title, description, images: [image] },
+    twitter: { card: "summary_large_image", title, description, images: [image], site: "@Esoko" },
   };
 }
 

@@ -14,7 +14,7 @@ export function pageMetadata(title: string, description: string, path: string, i
     robots: noindex ? { index: false, follow: false } : { index: true, follow: true },
     alternates: { canonical: url },
     openGraph: { title, description, url, type: "website", siteName: "Esoko", images: [{ url: imageUrl, alt: "Esoko" }] },
-    twitter: { card: "summary_large_image", title, description, images: [imageUrl] },
+    twitter: { card: "summary_large_image", title, description, images: [imageUrl], site: "@Esoko" },
   };
 }
 
@@ -24,9 +24,24 @@ export function organizationJsonLd(): string {
   return JSON.stringify({
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": `${new URL(siteHref("/"), origin).href}#organization`,
     name: "Esoko",
     logo: new URL(`${siteHref("/")}site-assets/esoko-logo.png`, origin).href,
     url: new URL(siteHref("/"), origin).href,
     sameAs: SITE_SOCIAL_LINKS.map(profile => profile.href),
+  }).replace(/</g, "\\u003c");
+}
+
+export function websiteJsonLd(locale: string): string {
+  const origin = publicOrigin();
+  const url = new URL(siteHref("/"), origin).href;
+  return JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${url}#website`,
+    name: "Esoko",
+    url,
+    inLanguage: locale,
+    publisher: { "@id": `${url}#organization` },
   }).replace(/</g, "\\u003c");
 }
