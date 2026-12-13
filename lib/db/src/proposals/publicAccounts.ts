@@ -5,7 +5,7 @@
  */
 import { sql } from "drizzle-orm";
 import {
-  check, foreignKey, integer, pgEnum, pgTable, primaryKey,
+  check, foreignKey, index, integer, pgEnum, pgTable, primaryKey,
   serial, text, timestamp, unique,
 } from "drizzle-orm/pg-core";
 import { userRoleEnum, usersTable } from "../schema/auth";
@@ -41,6 +41,7 @@ export const proposedAccountActionTokens = pgTable("account_action_tokens", {
 }, (table) => [
   primaryKey({ name: "account_action_tokens_pkey", columns: [table.id] }),
   unique("account_action_tokens_token_hash_unique").on(table.tokenHash),
+  index("account_action_tokens_user_purpose_idx").on(table.userId, table.purpose),
   foreignKey({
     name: "account_action_tokens_user_id_users_id_fk",
     columns: [table.userId], foreignColumns: [usersTable.id],

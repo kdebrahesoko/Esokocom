@@ -105,11 +105,12 @@ Email changes would need a separate reverification design.
 
 No farm geometry, payment, tenant, phone or mobile-synchronization fields are
 needed for this foundation. Proposed names, types, checks, primary/unique keys,
-and referential actions are reviewable in the isolated declarations and split
-SQL candidates under `lib/db/proposals/iam-migrations/`. No extra search indexes
-are proposed. The candidates are not journaled or executable approval; exact
-SQL review and separate approval are still required, and no database constraints
-have been created.
+and referential actions are reviewable in the isolated declarations and SQL
+candidate under `lib/db/proposals/iam-migrations/`. The token hash has a unique
+index for direct proof lookup; a composite user/purpose index supports revocation
+and resend. No expiry index is proposed before a cleanup query exists. The
+candidate is not journaled or executable approval; exact SQL review and separate
+approval are still required, and no database constraints have been created.
 
 ### Account-action tokens
 

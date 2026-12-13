@@ -110,17 +110,21 @@ including login/logout, and strict origin handling before adding screens.
 The candidate is under `lib/db/proposals/iam-migrations/`; it is not in
 `lib/db/migrations`, the migration journal, or the live schema exports. It is not
 executable approval. The inactive declarations remain outside the live schema.
-No generator, schema push or SQL executor was invoked.
+A scratch-only Drizzle generation was run with `DATABASE_URL` unset; its output
+was discarded after validation. No active generator run, schema push or SQL
+executor was invoked.
 
 The live Drizzle runner wraps the migration batch in one transaction. Therefore
 the candidate appends PUBLIC_USER and creates the two new tables, but does not
 use the new enum label as a default or in a row before that transaction commits.
 It preserves the current users.role default; future public-account registration
 must set PUBLIC_USER explicitly in trusted server code. Existing users, sessions,
-hashes, historical objects and migration records are not rewritten. No search
-index, grants, seed data, enum relabel/removal or application job change is
-proposed. Each new constraint still needs exact SQL approval. Tests do not certify
-the SQL against a live server.
+hashes, historical objects and migration records are not rewritten. The unique
+token-hash constraint supports direct token lookup; the composite user/purpose
+index supports revocation and resend. No expiry index, grants, seed data, enum
+relabel/removal or application job change is proposed. Each new constraint and
+index still needs exact SQL approval. Tests do not certify the SQL against a
+live server.
 
 Before execution: review current catalog/ownership and applied history under
 separate permission, reconcile new proposals with canonical declarations, generate

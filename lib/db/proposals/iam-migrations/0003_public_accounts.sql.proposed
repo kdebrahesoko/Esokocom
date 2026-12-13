@@ -43,3 +43,7 @@ CREATE TABLE public.account_action_tokens (
   CONSTRAINT account_action_tokens_consumed_check
     CHECK (consumed_at IS NULL OR consumed_at >= created_at)
 );
+--> statement-breakpoint
+
+CREATE INDEX account_action_tokens_user_purpose_idx
+  ON public.account_action_tokens (user_id, purpose);

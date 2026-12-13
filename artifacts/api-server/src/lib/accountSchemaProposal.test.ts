@@ -35,7 +35,7 @@ describe("inactive public-account declarations", () => {
   ] as const)("defines only the minimal columns for %s", (name, config, columns) => {
     expect(config.name).toBe(name);
     expect(config.columns.map((column) => column.name)).toEqual(columns);
-    expect(config.indexes).toHaveLength(0);
+    expect(config.indexes).toHaveLength(name === "account_action_tokens" ? 1 : 0);
     expect(config.policies).toHaveLength(0);
   });
 
@@ -90,7 +90,12 @@ describe("inactive public-account declarations", () => {
     expect(proposal).not.toContain("__drizzle_migrations");
     expect(proposal).not.toContain("applications");
     expect(proposal.match(/CREATE TABLE/g)).toHaveLength(2);
-    expect(proposal).not.toContain("CREATE INDEX");
+    expect(proposal).toContain("CREATE INDEX account_action_tokens_user_purpose_idx");
+  });
+
+  it("indexes token revocation lookups by user and purpose", () => {
+    expect(tokens.indexes[0].config.name).toBe("account_action_tokens_user_purpose_idx");
+    expect(proposal).toMatch(/ON public\.account_action_tokens \(user_id, purpose\)/);
   });
 
   it("does not use the newly added enum value before the runner commits", () => {
