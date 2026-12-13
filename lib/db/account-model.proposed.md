@@ -78,13 +78,13 @@ Reuse users, password hashes and database-backed hashed sessions. Preserve curre
 staff roles, row IDs, active flags, hashes, cookies, expirations and legacy
 compatibility. No user conversion, reset, backfill or role change is proposed here.
 
-PUBLIC_USER remains inactive. The review-only proposal appends it to the existing
-role enum and changes the future-insert role default to PUBLIC_USER in a separate
-transaction after the enum addition commits. Existing rows are not rewritten.
-Never let registration inherit CONTENT_AUTHOR or accept a role from the client;
-it must assign PUBLIC_USER explicitly even after the default changes. This stage
-does not apply that enum/default change. Both current staff-creation call sites
-explicitly provide their role.
+PUBLIC_USER remains inactive. The review-only candidate appends it to the existing
+role enum while preserving the current users.role default. The migration runner
+wraps its migration batch in one transaction, so the candidate does not use the
+new enum value as a default or in a row during that transaction. Future public
+registration must assign PUBLIC_USER explicitly from trusted server code, never
+from the client. Existing rows and current staff creation paths remain unchanged.
+This stage does not apply the enum addition or create the profile/token tables.
 
 ### Public profile
 
@@ -105,9 +105,11 @@ Email changes would need a separate reverification design.
 
 No farm geometry, payment, tenant, phone or mobile-synchronization fields are
 needed for this foundation. Proposed names, types, checks, primary/unique keys,
-and referential actions are now reviewable in the isolated declarations and SQL
-proposal. No extra search indexes are proposed. Their execution requires exact
-SQL review and approval; no database constraints have been created.
+and referential actions are reviewable in the isolated declarations and split
+SQL candidates under `lib/db/proposals/iam-migrations/`. No extra search indexes
+are proposed. The candidates are not journaled or executable approval; exact
+SQL review and separate approval are still required, and no database constraints
+have been created.
 
 ### Account-action tokens
 
@@ -186,6 +188,7 @@ These references identify separate review material, not files changed,
 regenerated, imported or authorized for execution by this foundation work.
 
 - `lib/db/src/proposals/publicAccounts.ts` — inactive declarations, not exported.
-- `lib/db/proposals/public-accounts.sql.proposed` — review only, not a migration.
+- `lib/db/proposals/iam-migrations/*.sql.proposed` — split, review-only SQL
+  candidates; not journaled migrations or authorization to execute.
 - `lib/db/proposals/account-access-review.md` — route audit, contract proposal,
   lifecycle requirements and next approval gates.

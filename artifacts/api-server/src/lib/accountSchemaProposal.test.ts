@@ -16,7 +16,7 @@ import { userRoleEnum, usersTable } from "../../../../lib/db/src/schema/auth";
 const profile = getTableConfig(proposedPublicProfiles);
 const tokens = getTableConfig(proposedAccountActionTokens);
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), "utf8");
-const proposal = read("../../../../lib/db/proposals/public-accounts.sql.proposed");
+const proposal = read("../../../../lib/db/proposals/iam-migrations/0003_public_accounts.sql.proposed");
 
 describe("inactive public-account declarations", () => {
   it("preserves all current staff enum labels and appends only public access", () => {
@@ -76,10 +76,13 @@ describe("inactive public-account declarations", () => {
     const barrel = read("../../../../lib/db/src/schema/index.ts");
     const runtime = read("../../../../lib/db/src/index.ts");
     const config = read("../../../../lib/db/drizzle.config.ts");
+    const journal = JSON.parse(read("../../../../lib/db/migrations/meta/_journal.json"));
     expect(barrel).not.toMatch(/proposals|publicAccounts/);
     expect(runtime).not.toMatch(/proposals|publicAccounts/);
     expect(config).toContain('./src/schema/index.ts');
     expect(config).not.toMatch(/proposals|publicAccounts/);
+    expect(journal.entries.map((entry: { tag: string }) => entry.tag))
+      .not.toContain("0003_public_accounts");
   });
 
   it("does not create or alter historical migration files or journal entries", () => {
@@ -90,9 +93,9 @@ describe("inactive public-account declarations", () => {
     expect(proposal).not.toContain("CREATE INDEX");
   });
 
-  it("commits the enum addition separately before proposing use of its new value", () => {
-    expect(proposal).toMatch(
-      /ALTER TYPE public\.user_role ADD VALUE 'PUBLIC_USER';\s*COMMIT;[\s\S]*BEGIN;\s*ALTER TABLE public\.users ALTER COLUMN role SET DEFAULT 'PUBLIC_USER';/,
-    );
+  it("does not use the newly added enum value before the runner commits", () => {
+    expect(proposal).toContain("ALTER TYPE public.user_role ADD VALUE 'PUBLIC_USER';");
+    expect(proposal).not.toMatch(/SET DEFAULT ['"]PUBLIC_USER['"]|VALUES\s*\([^)]*PUBLIC_USER/i);
+    expect(proposal).toContain("Preserve the current users.role default");
   });
 });

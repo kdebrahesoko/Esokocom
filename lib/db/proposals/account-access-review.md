@@ -105,39 +105,43 @@ including login/logout, and strict origin handling before adding screens.
 - A real mail service and confirmed sender/application origin are prerequisites.
   Do not invent a sender, published URL, email delivery or successful registration.
 
-## Exact SQL proposal and preservation
+## Migration candidate and preservation
 
-The adjacent `.sql.proposed` file is NOT in the migration directory or journal.
-The inactive declarations are NOT exported from the live schema. No generator,
-schema push or SQL executor was invoked.
+The candidate is under `lib/db/proposals/iam-migrations/`; it is not in
+`lib/db/migrations`, the migration journal, or the live schema exports. It is not
+executable approval. The inactive declarations remain outside the live schema.
+No generator, schema push or SQL executor was invoked.
 
-Phase A appends PUBLIC_USER to the existing enum and commits. PostgreSQL cannot
-use a newly added enum value in a default before that transaction commits.
-Phase B changes only the future-insert users.role default and creates the two
-new tables, their sequence, primary/unique keys and checks/FKs. Existing users,
-sessions, hashes, historical objects and migration records are not rewritten.
-No search index, grants, seed data, enum relabel/removal or application job change
-is proposed. The role default change and each new constraint still need exact
-SQL approval. Test constraints cannot certify the SQL against a live server.
+The live Drizzle runner wraps the migration batch in one transaction. Therefore
+the candidate appends PUBLIC_USER and creates the two new tables, but does not
+use the new enum label as a default or in a row before that transaction commits.
+It preserves the current users.role default; future public-account registration
+must set PUBLIC_USER explicitly in trusted server code. Existing users, sessions,
+hashes, historical objects and migration records are not rewritten. No search
+index, grants, seed data, enum relabel/removal or application job change is
+proposed. Each new constraint still needs exact SQL approval. Tests do not certify
+the SQL against a live server.
 
 Before execution: review current catalog/ownership and applied history under
 separate permission, reconcile new proposals with canonical declarations, generate
-and review version-controlled migrations without altering historical snapshots,
-and agree lock impact and a confirmed recovery strategy. Do not feed this file
-to the existing runner: its single-transaction behavior is unsuitable for the
-two-phase enum/default sequence. No runner changes are authorized here.
+and review the version-controlled migration without altering historical snapshots,
+and agree lock impact and a confirmed recovery strategy. The candidate remains
+outside the active journal so the API's read-only startup readiness does
+not require tables that have not been applied. Promotion into journaled migration
+files requires coordinated schema/source updates, snapshot review, and explicit
+approval; do not execute the candidate before that review.
 
 Rollback before activation: discard only these uncommitted proposal edits;
-runtime/database behavior is unchanged. After hypothetical execution, prefer
-forward repair: enum additions are not safely reversible, and Phase A can remain
-committed if Phase B fails. Do not remove enum values, drop tables or delete
-new records automatically. Stop and review partial state; database recovery
-operations require explicit target-bound approval.
+runtime/database behavior is unchanged. If the eventual migration fails inside
+the runner's transaction, it should roll back as one unit. After a successful
+commit, prefer forward repair and do not remove enum values, drop tables or
+delete new records automatically. Stop and review partial state; database
+recovery operations require explicit target-bound approval.
 
 ## Next approval
 
 Review this audit, the HTTP contract mappings, invitation/delivery lifecycle and
-the exact SQL proposal. Separately authorize any live schema/export/route
+the SQL candidate. Separately authorize any live schema/export/route
 integration, email configuration, SQL execution, service restart or mutating
 tests. First production publish additionally requires the isolated restore test.
 None of the public account journey is claimed functional at this stage.
