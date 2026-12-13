@@ -62,8 +62,8 @@ French text directly in `src/i18n/messages/fr.json` (the English text is the key
 | 48 | Donors, researchers, telcos, NGOs and government teams: tell us the people you serve and the problem you want to test. We will be honest about what is realistic. | Bailleurs de fonds, chercheurs, opérateurs télécoms, ONG et équipes gouvernementales : parlez-nous des personnes que vous servez et du problème que vous souhaitez tester. Nous vous dirons honnêtement ce qui est réaliste. | |
 | 49 | Contact Esoko | Contacter Esoko | |
 | 50 | Book a demo of existing services | Demander une démonstration des services existants | |
-| 51 | AI Hub: field-grounded AI ideas we are exploring \| Esoko | AI Hub : idées d’IA ancrées dans le terrain que nous explorons \| Esoko | |
-| 52 | Esoko is exploring how AI could support farmers, programmes and governments on basic phones and in local languages, with people reviewing every important decision. These are concepts, not live products. | Esoko explore comment l’IA pourrait soutenir les agriculteurs, les programmes et les gouvernements sur des téléphones de base et dans les langues locales, avec des personnes qui examinent chaque décision importante. Il s’agit de concepts, et non de produits déjà disponibles. | |
+| 51 | AI for Agriculture Concepts \| Esoko AI Hub | Concepts d’IA pour l’agriculture \| Esoko AI Hub | |
+| 52 | Explore proposed AI ideas for agriculture, farmer support and public programmes. Esoko concepts are not live products; people review every important decision. | Découvrez des idées d’IA proposées pour l’agriculture, l’accompagnement des agriculteurs et les programmes publics. Les concepts d’Esoko ne sont pas des produits disponibles ; chaque décision importante est examinée par une personne. | |
 | 53 | Farmers and extension teams | Agriculteurs et équipes de vulgarisation | |
 | 54 | Advice that arrives on the phone a farmer already has, in a language they speak. | Des conseils qui arrivent sur le téléphone que l’agriculteur possède déjà, dans une langue qu’il parle. | |
 | 55 | Programmes and researchers | Programmes et chercheurs | |

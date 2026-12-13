@@ -18,8 +18,8 @@ French text directly in `src/i18n/messages/fr.json` (the English text is the key
 | 4 | Resource not found | Ressource introuvable | |
 | 5 | This resource is not available in the public library. | Cette ressource n’est pas disponible dans la bibliothèque publique. | |
 | 6 | Back to Resources | Retour aux ressources | |
-| 7 | Resources \| Esoko | Ressources \| Esoko | |
-| 8 | Explore Esoko insights, events, podcasts, webinars, research and customer stories. | Découvrez les analyses d’Esoko, les événements, les podcasts, les webinaires, les recherches et les témoignages de clients. | |
+| 7 | Agriculture Resources and Insights \| Esoko | Ressources et analyses agricoles \| Esoko | |
+| 8 | Explore agricultural research, events, podcasts, webinars, reports and stories from Esoko's work in Africa. | Découvrez des recherches agricoles, des événements, des podcasts, des webinaires, des rapports et des récits issus du travail d’Esoko en Afrique. | |
 | 9 | Link copied | Lien copié | |
 | 10 | Copy link | Copier le lien | |
 | 11 | Copied to clipboard | Copié dans le presse-papiers | |
@@ -144,3 +144,17 @@ French text directly in `src/i18n/messages/fr.json` (the English text is the key
 | 130 | October | Octobre | |
 | 131 | November | Novembre | |
 | 132 | December | Décembre | |
+| 133 | Agriculture Blog \| Esoko | Blog agricole \| Esoko | |
+| 134 | Read Esoko articles on digital agriculture, farmer services, field data and market access across Africa. | Lisez les articles d’Esoko sur l’agriculture numérique, les services aux agriculteurs, les données de terrain et l’accès aux marchés en Afrique. | |
+| 135 | Agriculture Events \| Esoko | Événements agricoles \| Esoko | |
+| 136 | Find Esoko events about agriculture, digital services, field programmes and market access. | Découvrez les événements d’Esoko sur l’agriculture, les services numériques, les programmes de terrain et l’accès aux marchés. | |
+| 137 | Agriculture Podcasts \| Esoko | Podcasts agricoles \| Esoko | |
+| 138 | Listen to Esoko conversations about agriculture, farmer services, digital tools and rural development. | Écoutez les échanges d’Esoko sur l’agriculture, les services aux agriculteurs, les outils numériques et le développement rural. | |
+| 139 | Agriculture Webinars \| Esoko | Webinaires agricoles \| Esoko | |
+| 140 | Watch Esoko webinars about agricultural data, farmer advisory, market access and digital programmes. | Regardez les webinaires d’Esoko sur les données agricoles, le conseil aux agriculteurs, l’accès aux marchés et les programmes numériques. | |
+| 141 | Agriculture Research and Reports \| Esoko | Recherche et rapports agricoles \| Esoko | |
+| 142 | Explore Esoko research and reports about agriculture, digital services and field programmes. | Découvrez les recherches et rapports d’Esoko sur l’agriculture, les services numériques et les programmes de terrain. | |
+| 143 | Agriculture Customer Stories \| Esoko | Témoignages clients agricoles \| Esoko | |
+| 144 | Read stories about organisations using Esoko's digital tools for agriculture and field programmes. | Lisez les témoignages d’organisations utilisant les outils numériques d’Esoko pour l’agriculture et les programmes de terrain. | |
+| 145 | Agricultural Guides \| Esoko Resources | Guides agricoles \| Ressources Esoko | |
+| 146 | Browse Esoko guides about agriculture, farming practices and digital services. | Parcourez les guides d’Esoko sur l’agriculture, les pratiques agricoles et les services numériques. | |

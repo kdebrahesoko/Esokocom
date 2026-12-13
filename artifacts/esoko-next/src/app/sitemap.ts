@@ -1,75 +1,36 @@
 import type { MetadataRoute } from "next";
 import { SECTORS_DATA } from "@/data/sectors";
 import { SOLUTIONS_DATA } from "@/data/solutions";
+import { API_TYPE_TO_PUBLIC } from "@/lib/resources";
+import { getResources } from "@/lib/resource-api";
+import { getJobs } from "@/lib/careers-api";
+import { jobIsExpired } from "@/lib/careers";
 import { publicOrigin } from "@/lib/resource-metadata";
 import { isNoindexRuntime, NEXT_BASE_PATH } from "@/lib/site-links";
+import { buildSitemapEntries, collectSitemapResources } from "@/lib/sitemap-data";
 
 export const dynamic = "force-dynamic";
-
-const STATIC_PATHS = [
-  "/",
-  "/company/",
-  "/products-services/",
-  "/sectors/",
-  "/solutions/ai-hub/",
-  "/pricing/",
-  "/careers/",
-  "/resources/",
-  "/resources/learn/",
-  "/demo/",
-  "/weather/",
-];
-
-const LEARNING_GUIDE_SLUGS = [
-  "complete-broiler-poultry-farming-plan-ghana",
-  "complete-pig-farming-learning-programme-ghana",
-  "full-layer-poultry-farm-setup-plan",
-  "complete-catfish-aquaculture-farming-guide-ghana",
-  "complete-tilapia-fish-farming-guide-ghana",
-  "complete-tomato-farming-guide-ghana",
-];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (isNoindexRuntime()) {
     return [];
   }
 
-  let origin = "https://www.esoko.com";
-  try {
-    origin = publicOrigin();
-  } catch {
-    // Fallback to production origin if ESOKO_PUBLIC_SITE_URL is unset.
-  }
-
-  const makeUrl = (p: string) => `${origin}${NEXT_BASE_PATH}${p}`;
-  const now = new Date();
-
-  const entries: MetadataRoute.Sitemap = [
-    ...STATIC_PATHS.map((p) => ({
-      url: makeUrl(p),
-      lastModified: now,
-      changeFrequency: (p === "/" ? "weekly" : "monthly") as "weekly" | "monthly",
-      priority: p === "/" ? 1.0 : 0.8,
-    })),
-    ...SECTORS_DATA.map((s) => ({
-      url: makeUrl(`/sectors/${s.slug}/`),
-      lastModified: now,
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
-    })),
-    ...Object.keys(SOLUTIONS_DATA).map((slug) => ({
-      url: makeUrl(`/solutions/${slug}/`),
-      lastModified: now,
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
-    })),
-    ...LEARNING_GUIDE_SLUGS.map((slug) => ({
-      url: makeUrl(`/resources/learn/${slug}/`),
-      lastModified: now,
-      changeFrequency: "monthly" as const,
-      priority: 0.6,
-    })),
-  ];
-
-  return entries;
+  const [resources, jobs] = await Promise.all([
+    Promise.all(Object.values(API_TYPE_TO_PUBLIC).map(type =>
+      collectSitemapResources(type, page => getResources({ page: String(page) }, type), API_TYPE_TO_PUBLIC),
+    )).then(groups => groups.flat()),
+    getJobs(),
+  ]);
+  const activeJobs = jobs
+    .filter(job => job.status === "Published" && !jobIsExpired(job))
+    .map(job => ({ id: job.id, updatedAt: job.updatedAt }));
+  const origin = publicOrigin();
+  return buildSitemapEntries(
+    `${origin}${NEXT_BASE_PATH}`,
+    SECTORS_DATA.map(sector => sector.slug),
+    Object.keys(SOLUTIONS_DATA),
+    resources,
+    activeJobs,
+  );
 }

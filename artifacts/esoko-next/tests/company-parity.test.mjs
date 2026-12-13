@@ -51,8 +51,8 @@ test("Company data preserves all source facts, names, roles, biographies, links 
   for (const member of source.TEAM) {
     member.name = member.name.replace(/^Mr\. /, "");
     if (member.initials === "CO") {
-      member.name = "Charlotte Owusu Ansah, SPHRi™";
-      member.role = "Strategic Human Resource(HR) Lead";
+      member.name = "Charlotte Owusu Ansah, SPHRi";
+      member.role = "Strategic Human Resources(HR) Lead";
     }
     if (member.initials === "HY") {
       member.role = "Business Development and Head of Market Place";

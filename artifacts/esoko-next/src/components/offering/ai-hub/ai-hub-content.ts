@@ -3,9 +3,9 @@
  * No status is Live or Pilot: there is no verified evidence for either.
  * Add an idea by appending to AI_SOLUTIONS; the page renders from this file.
  */
-export const AI_HUB_TITLE = 'AI Hub: field-grounded AI ideas we are exploring | Esoko';
+export const AI_HUB_TITLE = 'AI for Agriculture Concepts | Esoko AI Hub';
 export const AI_HUB_DESCRIPTION =
-  'Esoko is exploring how AI could support farmers, programmes and governments on basic phones and in local languages, with people reviewing every important decision. These are concepts, not live products.';
+  'Explore proposed AI ideas for agriculture, farmer support and public programmes. Esoko concepts are not live products; people review every important decision.';
 
 export type AiStatus = 'Exploring';
 export type AudienceId = 'farmers' | 'programmes' | 'governments';

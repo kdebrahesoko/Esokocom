@@ -67,8 +67,8 @@ French text directly in `src/i18n/messages/fr.json` (the English text is the key
 | 53 | Layer | Couche | |
 | 54 | Ready to transform your programme? | Prêt à transformer votre programme ? | |
 | 55 | Whether you need a single platform or a fully managed deployment — our team is ready to design the right solution for you. | Que vous ayez besoin d'une seule plateforme ou d'un déploiement entièrement géré — notre équipe est prête à concevoir la solution adaptée à vos besoins. | |
-| 56 | Products & Services \| Esoko — Agricultural Technology Platform | Produits et services \| Esoko — Plateforme de technologie agricole | |
-| 57 | Explore Esoko's complete product ecosystem — Insyt & Survey, Push Messaging, E Content, and Esoko Marketplace — alongside Data Collection as a Service (DCaaS), software development, and agricultural advisory. | Découvrez l'écosystème complet de produits Esoko — Insyt & Survey, Push Messaging, E Content et Esoko Marketplace — ainsi que la collecte de données en tant que service (DCaaS), le développement logiciel et le conseil agricole. | |
+| 56 | Agricultural Technology and Services \| Esoko | Technologies et services agricoles \| Esoko | |
+| 57 | Explore Esoko agricultural technology: Insyt and Survey, Push Messaging, E Content, Esoko Marketplace, data collection, software development and advisory. | Découvrez les technologies agricoles d’Esoko : Insyt and Survey, Push Messaging, E Content, Esoko Marketplace, collecte de données, développement logiciel et conseil. | |
 | 58 | AI-powered field operations and data collection — from GPS-tagged farm boundaries to biometric beneficiary registration and offline-first mobile surveys. | Opérations terrain et collecte de données alimentées par l'IA — des limites d'exploitations géolocalisées par GPS à l'enregistrement biométrique des bénéficiaires et aux enquêtes mobiles utilisables hors ligne. | |
 | 59 | Offline data collection | Collecte de données hors ligne | |
 | 60 | GPS farm boundaries | Limites des exploitations par GPS | |

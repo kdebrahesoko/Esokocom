@@ -1,6 +1,7 @@
 import { API_TYPE_TO_PUBLIC } from "./resources";
 import type { ResourceListItem } from "./resources";
 import { NEXT_BASE_PATH } from "./site-links";
+export { canonicalResourceType } from "./resource-canonical";
 
 export function isPublicType(type: string): boolean {
   return ["blog", "events", "podcasts", "webinars", "research", "customer-stories", "reports", "guides"].includes(type);

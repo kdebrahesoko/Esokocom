@@ -9,8 +9,8 @@ import { CATEGORY_CARDS, type TypeCounts } from "@/components/resources/Resource
 
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
   const locale = await initRequestLocale(params);
-  return localizeMetadata(pageMetadata("Resources | Esoko",
-    "Explore Esoko insights, events, podcasts, webinars, research and customer stories.", "/resources"), locale);
+  return localizeMetadata(pageMetadata("Agriculture Resources and Insights | Esoko",
+    "Explore agricultural research, events, podcasts, webinars, reports and stories from Esoko's work in Africa.", "/resources"), locale);
 }
 
 export default async function ResourcesPage({ params, searchParams }: LocaleParams & { searchParams: Promise<ResourceSearch> }) {

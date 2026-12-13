@@ -71,12 +71,19 @@ for (const path of paths) {
   }
   const structured = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
   const organizations = structured.filter(value => value["@type"] === "Organization");
+  const websites = structured.filter(value => value["@type"] === "WebSite");
   assert.equal(organizations.length, path === "/esoko-next/" ? 1 : 0, `${path}: homepage-only Organization schema`);
+  assert.equal(websites.length, path === "/esoko-next/" ? 1 : 0, `${path}: homepage-only WebSite schema`);
   if (organizations[0]) {
     assert.equal(organizations[0].name, "Esoko");
     assert.equal(organizations[0].url, new URL("/esoko-next/", origin).href);
     assert.equal(organizations[0].logo, new URL("/esoko-next/site-assets/esoko-logo.png", origin).href);
     assert.deepEqual(organizations[0].sameAs, SITE_SOCIAL_LINKS.map(profile => profile.href));
+  }
+  if (websites[0]) {
+    assert.equal(websites[0].name, "Esoko");
+    assert.equal(websites[0].url, new URL("/esoko-next/", origin).href);
+    assert.equal(websites[0].publisher["@id"], `${new URL("/esoko-next/", origin).href}#organization`);
   }
   console.log(`PASS 200, initial HTML metadata, canonical and noindex: ${path}`);
 }

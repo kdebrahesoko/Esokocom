@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import sanitizeHtml from "sanitize-html";
 import type { ResourceDetail } from "./resources";
 import { resourceImage } from "./resource-urls";
+import { canonicalResourceType } from "./resource-canonical";
 import { isNoindexRuntime, NEXT_BASE_PATH, siteHref } from "./site-links";
 
 export function publicOrigin(): string {
@@ -24,7 +25,7 @@ export function resourceDescription(resource: ResourceDetail): string {
 }
 
 export function resourceCanonical(type: string, slug: string): string {
-  return new URL(`${NEXT_BASE_PATH}/resources/${type}/${encodeURIComponent(slug)}/`, publicOrigin()).href;
+  return new URL(`${NEXT_BASE_PATH}/resources/${canonicalResourceType(type)}/${encodeURIComponent(slug)}/`, publicOrigin()).href;
 }
 
 export function resourceMetadata(resource: ResourceDetail, type: string): Metadata {
@@ -43,7 +44,7 @@ export function resourceMetadata(resource: ResourceDetail, type: string): Metada
       ...(resource.publishedAt ? { publishedTime: resource.publishedAt } : {}),
       modifiedTime: resource.updatedAt,
     },
-    twitter: { card: "summary_large_image", title, description, images: [image] },
+    twitter: { card: "summary_large_image", title, description, images: [image], site: "@Esoko" },
   };
 }
 

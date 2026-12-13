@@ -20,8 +20,8 @@ French text directly in `src/i18n/messages/fr.json` (the English text is the key
 | 6 | Vacancy unavailable | Offre d’emploi indisponible | |
 | 7 | This vacancy is not currently listed publicly or is no longer accepting applications. | Cette offre d’emploi n’est actuellement pas publiée ou n’accepte plus de candidatures. | |
 | 8 | Browse published vacancies | Parcourir les offres d’emploi publiées | |
-| 9 | Careers \| Esoko | Carrières \| Esoko | |
-| 10 | Explore published opportunities with Esoko across technology, agriculture and operations. | Découvrez les opportunités publiées par Esoko dans les domaines de la technologie, de l’agriculture et des opérations. | |
+| 9 | Careers at Esoko \| Agriculture and Technology Jobs | Carrières chez Esoko \| Emplois en agriculture et technologie | |
+| 10 | Explore published Esoko vacancies across technology, agriculture and operations. Review role requirements and application details for each opening. | Découvrez les offres d’emploi publiées par Esoko dans les domaines de la technologie, de l’agriculture et des opérations. Consultez les exigences et les modalités de candidature de chaque poste. | |
 | 11 | Submission failed. Please try again. | L’envoi a échoué. Veuillez réessayer. | |
 | 12 | Please enable JavaScript to submit an application and its custom answers. | Veuillez activer JavaScript pour soumettre une candidature et ses réponses personnalisées. | |
 | 13 | Full name * | Nom complet * | |
