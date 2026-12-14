@@ -2,7 +2,7 @@ import { SITE_URL } from './companySeo';
 
 export const PRIVACY_TITLE = 'Privacy Policy | Esoko — Website Data Use';
 export const PRIVACY_DESCRIPTION =
-  'Learn how Esoko handles information submitted through its current website, including contact and demo requests, job applications, and uploaded CVs.';
+  'Read how Esoko uses and protects information submitted through its current website, including contact and demo requests, job applications, CVs, retention, and privacy requests.';
 export const PRIVACY_URL = `${SITE_URL}/legal/privacy-policy`;
 export const PRIVACY_IMAGE = `${SITE_URL}/hero-slide-1.jpg`;
 
