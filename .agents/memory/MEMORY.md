@@ -19,3 +19,4 @@
 - [Reduced-motion reveals](reduced-motion-reveals.md) — whileInView must not be removed under reduced motion or SSR-hidden content never appears.
 - [Website languages](website-languages.md) — French draft is preview-only; Twi/Ewe/Hausa staff-translated only; English parity pitfalls (/en prerender path, root matcher).
 - [Design system adoption](design-system-adoption.md) — Next.js adoption approved separately; extraction and pilot approval never imply permission to migrate other apps or redesign screens.
+- [Privacy policy identity](privacy-policy-identity.md) — User confirmed Esoko, Ghana, and info@esoko.com for privacy notices.
