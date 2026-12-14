@@ -66,6 +66,15 @@
 }
 .esoko-orange-footer .esoko-footer-link:hover { text-decoration-color: currentColor; }
 .esoko-orange-footer .esoko-footer-disclosure { margin-bottom: 1.2rem; font-size: .8rem; line-height: 1.6; }
+.esoko-orange-footer .esoko-footer-disclosure-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .2rem;
+}
 .esoko-orange-footer .esoko-footer-bottom {
   display: flex;
   align-items: center;
