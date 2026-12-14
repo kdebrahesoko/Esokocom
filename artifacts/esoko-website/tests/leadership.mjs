@@ -12,7 +12,7 @@ const members = [
   ['KD', 'Dr. Kwame Ofosu Debrah', 'kwame-ofosu-debrah', 'https://www.linkedin.com/in/kwamedebrah/'],
   ['SM', 'Mr. Solomon Tematey Mensah', 'solomon-tematey-mensah', 'https://www.linkedin.com/in/solomon-mensah'],
   ['PA', 'Mr. Philip Asihene', 'philip-asihene', 'https://www.linkedin.com/in/philipasihene/'],
-  ['CO', 'Charlotte Owusu-Ansah', 'charlotte-owusu-ansah', 'https://www.linkedin.com/in/charlotte-owusu-ansah-'],
+  ['CO', 'Charlotte Owusu Ansah, SPHRi™', 'charlotte-owusu-ansah', 'https://www.linkedin.com/in/charlotte-owusu-ansah-'],
   ['HY', 'Mr. Henry Osei Yankson', 'henry-osei-yankson', 'https://www.linkedin.com/in/henry-yankson'],
   ['TK', 'Mr. Thomas Kensah', 'thomas-kensah', 'https://www.linkedin.com/in/thomas-kensah/'],
 ];

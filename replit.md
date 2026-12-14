@@ -64,9 +64,9 @@ _Populate as you build — sharp edges, "always run X before Y" rules._
 ## Next.js migration status
 
 The existing website remains at `/`; the parallel preview is `/esoko-next/`.
-No public switchover or publication is authorized. The inventory below comes
-from the existing Wouter router and public content, audited on 2026-11-07.
-There are 22 registered patterns and one catch-all. “Migrated” refers to
+No public switchover or publication is authorized. The route inventory was
+updated on 2026-12-14; public content was audited on 2026-11-07.
+It has 23 registered patterns and one catch-all. “Migrated” refers to
 matching Next preview paths, not replacing the existing website.
 
 | Existing route | Classification | Current status |
@@ -78,6 +78,7 @@ matching Next preview paths, not replacing the existing website.
 | `/sectors/:slug` | Eight public sector details | Migrated in Phase 6 |
 | `/solutions/:slug` | Eight public solution details | Migrated in Phase 6 |
 | `/pricing` | Public enterprise-quote content; sales handoff | Migrated in Phase 6 |
+| `/legal/privacy-policy` | Public privacy notice | Existing website only |
 | `/careers` | Public vacancy listing | Migrated |
 | `/careers/:id` | Public vacancy detail; application entry | Client application/CV form migrated; approved development submission #13 passed; production unverified |
 | `/resources` | Public content landing | Migrated |

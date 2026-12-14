@@ -6,7 +6,7 @@ const FOOTER_LINKS = {
   Company: ['About', 'Leadership', 'Careers', 'Investors', 'News', 'Events', 'Staff Login'],
   Resources: ['Developer Hub', 'Documentation', 'Blog', 'Customer Stories', 'Reports', 'Webinars'],
   Support: ['Help Center', 'Status', 'Contact'],
-  Legal: ['Privacy Policy', 'Terms', 'Cookies', 'Accessibility', 'Security', 'Compliance']
+  Legal: ['Privacy Policy']
 };
 
 export function Footer() {
@@ -49,6 +49,7 @@ export function Footer() {
                         link === 'Careers'     ? '/careers'     :
                         link === 'About'       ? '/company'     :
                         link === 'Staff Login' ? '/admin/login' :
+                        link === 'Privacy Policy' ? '/legal/privacy-policy' :
                         `/${category.toLowerCase()}/${link.toLowerCase().replace(/\s+/g, '-')}`
                       }
                       className="text-sm text-white/60 hover:text-white transition-colors"

@@ -21,6 +21,7 @@ for (const [input, output] of [
   ["/sectors", "/esoko-next/sectors/"],
   ["/solutions/insyt", "/esoko-next/solutions/insyt/"],
   ["/pricing", "/esoko-next/pricing/"],
+  ["/legal/privacy-policy", "/legal/privacy-policy"],
   ["/admin/login?role=hr", "/admin/login?role=hr"],
   ["/admin/login?role=content", "/admin/login?role=content"],
   ["https://example.invalid/resources", "https://example.invalid/resources"],

@@ -46,10 +46,14 @@ test("Company data preserves all source facts, names, roles, biographies, links 
       }
     }
   }
-  // Approved leadership update: "Mr." removed from names, new COO portrait,
-  // Evelyn Wullar added as Product Manager, and the supplied accolades list.
+  // Approved leadership updates: "Mr." removed from names, new COO portrait,
+  // Charlotte's title, Evelyn Wullar added, and the supplied accolades list.
   for (const member of source.TEAM) {
     member.name = member.name.replace(/^Mr\. /, "");
+    if (member.initials === "CO") {
+      member.name = "Charlotte Owusu Ansah, SPHRi™";
+      member.role = "Strategic Human Resource(HR) Lead";
+    }
     if (member.initials === "HY") {
       member.role = "Business Development and Head of Market Place";
     }

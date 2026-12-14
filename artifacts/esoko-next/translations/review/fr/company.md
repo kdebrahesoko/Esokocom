@@ -70,9 +70,9 @@ French text directly in `src/i18n/messages/fr.json` (the English text is the key
 | 56 | Philip Asihene | (same as English) | |
 | 57 | Director of Operations | Directeur des opérations | |
 | 58 | CO | (same as English) | |
-| 59 | Charlotte Owusu-Ansah | (same as English) | |
+| 59 | Charlotte Owusu Ansah, SPHRi™ | (same as English) | |
 | 60 | center 20% | (same as English) | |
-| 61 | Chief Talent and Administrative Officer | Directeur du talent et de l’administration | |
+| 61 | Strategic Human Resource(HR) Lead | Responsable stratégique des ressources humaines (RH) | |
 | 62 | HY | (same as English) | |
 | 63 | Henry Osei Yankson | (same as English) | |
 | 64 | Business Development Associate | Chargé du développement commercial | |

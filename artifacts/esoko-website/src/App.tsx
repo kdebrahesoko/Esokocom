@@ -23,6 +23,7 @@ import ResourceListingPage from '@/pages/resources/ResourceListingPage';
 import ResourceDetailPage from '@/pages/resources/ResourceDetailPage';
 import SectorDetailPage from '@/pages/SectorDetailPage';
 import SectorsPage from '@/pages/SectorsPage';
+import PrivacyPolicyPage from '@/pages/PrivacyPolicyPage';
 import { Route, Switch, Router as WouterRouter } from 'wouter';
 import { BookDemoProvider } from '@/context/BookDemoContext';
 import { BookDemoModal } from '@/components/BookDemoModal';
@@ -44,6 +45,7 @@ function Router() {
       <Route path="/resources/:type/:slug" component={ResourceDetailPage} />
       <Route path="/resources/:type" component={ResourceListingPage} />
       <Route path="/resources" component={ResourcesPage} />
+      <Route path="/legal/privacy-policy" component={PrivacyPolicyPage} />
       <Route path="/admin/login" component={AdminLoginPage} />
       <Route path="/admin/audit-logs" component={AdminAuditLogsPage} />
       <Route path="/admin/careers" component={AdminCareersPage} />

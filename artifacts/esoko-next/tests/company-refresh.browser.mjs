@@ -81,10 +81,18 @@ try {
     }
     assert.equal(await page.locator('[data-testid="team-card-linkedin-SM"]').getAttribute("href"),
       "https://www.linkedin.com/in/solomon-mensah-95072896/");
+    const charlotte = page.getByTestId("team-card-CO");
+    assert.ok(await charlotte.getByText("Charlotte Owusu Ansah, SPHRi™").count());
+    assert.ok(await charlotte.getByText("Strategic Human Resource(HR) Lead").count());
     assert.equal(await page.getByText(/\bMr\./).count(), 0, "No Mr. titles");
     assert.equal(await page.locator('[data-testid="accolade-list"] li').count(), 13);
     const awardPhotos = page.locator('[data-testid="accolade-award-gallery"] img');
     assert.equal(await awardPhotos.count(), 2);
+    assert.match(await awardPhotos.nth(0).getAttribute("src"), /esoko-team-awards-2023\.webp/);
+    assert.equal(
+      await awardPhotos.nth(0).getAttribute("alt"),
+      "Esoko team members with award plaques at the Ghana Most Respected CEOs Awards 2023.",
+    );
     for (const photo of await awardPhotos.all()) {
       await photo.evaluate(image => image.decode());
       assert.ok(await photo.evaluate(image => image.naturalWidth > 0));

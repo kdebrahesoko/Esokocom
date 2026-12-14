@@ -63,7 +63,7 @@
 /* Icons: one Lucide stroke weight across menus. */
 .site-chrome .esoko-navbar svg.lucide { stroke-width: 1.75; }
 
-/* Esoko Platform Ecosystem: linked overview with its three launch links grouped beneath. */
+/* Esoko Platform Ecosystem: linked overview with four platform links grouped beneath. */
 .site-chrome .ecosystem-group { background: hsl(var(--primary) / .04); }
 .site-chrome .ecosystem-overview-link {
   display: flex;
@@ -80,11 +80,11 @@
 .site-chrome .ecosystem-overview-link:hover { border-color: hsl(var(--primary)); background: hsl(var(--primary) / .05); }
 .site-chrome .ecosystem-overview-link:focus-visible { outline: 3px solid hsl(var(--primary)); outline-offset: 2px; }
 .site-chrome .ecosystem-overview-icon {
-  display: flex; width: 2rem; height: 2rem; flex-shrink: 0;
+  display: flex; width: 3rem; height: 3rem; flex-shrink: 0;
   align-items: center; justify-content: center;
   border-radius: .5rem;
-  background: hsl(var(--primary));
-  color: hsl(var(--primary-foreground));
+  background: hsl(var(--primary) / .1);
+  color: hsl(var(--primary));
 }
 .site-chrome .ecosystem-overview-title { display: block; font-size: .9rem; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
 .site-chrome .ecosystem-overview-desc { display: block; margin-top: .1rem; color: hsl(var(--primary)); font-size: .78rem; font-weight: 600; }

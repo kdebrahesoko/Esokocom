@@ -119,6 +119,10 @@ export function Footer() {
           <p className="esoko-footer-disclosure">
             Migration preview · noindex. Public content is available here.
             Contact, demo requests and applications stay here. Staff login and admin open the existing website.
+            {' '}The linked privacy notice covers the existing website only, not this Next.js preview.{' '}
+            <Link href="/legal/privacy-policy" className="esoko-footer-disclosure-link">
+              Read the existing website’s Privacy Policy
+            </Link>
           </p>
         )}
         <div className="esoko-footer-bottom">
