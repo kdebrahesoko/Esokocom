@@ -346,7 +346,7 @@ export default function CareersJobPage() {
             <h3 className="font-heading font-bold text-gray-900 text-sm mb-1">Quick Facts</h3>
             {[
               { icon: MapPin,     label: 'Location',   val: job.location },
-              { icon: Briefcase,  label: 'Type',       val: job.type },
+              { icon: Briefcase,  label: 'Type',       val: job.type === 'Other' ? '' : job.type },
               { icon: TrendingUp, label: 'Level',      val: job.experience === 'Not specified' ? '' : job.experience },
               { icon: Calendar,   label: 'Deadline',   val: job.deadline || 'Open' },
             ].filter(item => item.val).map(({ icon: Icon, label, val }) => (
