@@ -13,9 +13,11 @@ import { Navbar } from '@/components/nav/Navbar';
 import { Footer } from '@/components/Footer';
 import { useBookDemo } from '@/context/BookDemoContext';
 import {
-  JOBS, PROGRAMMES, FAQ_ITEMS, CAREERS_TEAM,
+  PROGRAMMES, FAQ_ITEMS, CAREERS_TEAM,
   type Department, type JobType, type Experience, type TeamCategory,
 } from '@/data/careers';
+import type { Job } from '@/data/careers';
+import { websiteCareerToJob, type WebsiteCareerEntry } from '@/lib/careers-delivery';
 
 /* ── Easing ─────────────────────────────────────────────────────────── */
 const E: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -138,31 +140,29 @@ export default function CareersPage() {
   const statsRef = useRef<HTMLDivElement>(null);
   const statsInView = useInView(statsRef, { once: true, margin: '-80px' });
 
-  /* Live jobs from API.
-   * - Successful response (even empty): use API data — never bypass with static
-   * - Network / 5xx error: fall back to static JOBS for availability only
-   */
-  const [liveJobs, setLiveJobs] = useState<typeof JOBS | null>(null);
+  /* The published eCloud Careers feed is the source of truth for public roles. */
+  const [liveJobs, setLiveJobs] = useState<Job[]>([]);
   const [jobsLoading, setJobsLoading] = useState(true);
+  const [jobsLoadError, setJobsLoadError] = useState(false);
   const fetchJobs = useCallback(async () => {
     setJobsLoading(true);
+    setJobsLoadError(false);
     try {
-      const res = await fetch(`${import.meta.env.BASE_URL}api/jobs`);
-      if (!res.ok) throw new Error('API error');
-      const data = (await res.json()) as { jobs: typeof JOBS };
-      // Use the API result as-is. An empty array means no published roles — do not
-      // substitute static data, which would make closed jobs appear open.
-      setLiveJobs(data.jobs);
+      const res = await fetch(`${import.meta.env.BASE_URL}api/website-delivery/careers`);
+      if (!res.ok) throw new Error(`Careers feed returned HTTP ${res.status}`);
+      const data = (await res.json()) as { jobs?: WebsiteCareerEntry[] };
+      if (!Array.isArray(data.jobs)) throw new Error('Careers feed response is invalid');
+      setLiveJobs(data.jobs.map(websiteCareerToJob));
     } catch {
-      setLiveJobs(null); // network/server error — fall back to static for availability
+      setLiveJobs([]);
+      setJobsLoadError(true);
     } finally {
       setJobsLoading(false);
     }
   }, []);
   useEffectTop(() => { fetchJobs(); }, [fetchJobs]);
 
-  // null = network error (fall back to static); [] or [...] = authoritative API result
-  const displayJobs = liveJobs ?? JOBS;
+  const displayJobs = liveJobs;
 
   /* Open Positions filters */
   const [search, setSearch] = useState('');
@@ -453,7 +453,7 @@ export default function CareersPage() {
                 label="Department"
                 value={deptFilter}
                 onChange={v => setDeptFilter(v as Department | 'All')}
-                options={['All', 'Engineering', 'Product', 'Agriculture', 'Operations', 'Marketing', 'Finance', 'HR']}
+                options={['All', 'Engineering', 'Product', 'Agriculture', 'Operations', 'Marketing', 'Finance', 'HR', 'Other']}
               />
               {/* Location */}
               <FilterSelect
@@ -467,14 +467,14 @@ export default function CareersPage() {
                 label="Type"
                 value={typeFilter}
                 onChange={v => setTypeFilter(v as JobType | 'All')}
-                options={['All', 'Full Time', 'Contract', 'Internship', 'Graduate']}
+                options={['All', 'Full Time', 'Full-time', 'Part-time', 'Contract', 'Internship', 'Graduate', 'Other']}
               />
               {/* Experience */}
               <FilterSelect
                 label="Experience"
                 value={expFilter}
                 onChange={v => setExpFilter(v as Experience | 'All')}
-                options={['All', 'Entry Level', 'Mid Level', 'Senior', 'Leadership']}
+                options={['All', 'Entry Level', 'Mid Level', 'Senior', 'Leadership', 'Not specified']}
               />
               {(search || deptFilter !== 'All' || locFilter !== 'All' || typeFilter !== 'All' || expFilter !== 'All') && (
                 <button
@@ -493,10 +493,19 @@ export default function CareersPage() {
           </p>
 
           {/* Job cards */}
-          {filteredJobs.length === 0 ? (
+          {jobsLoading ? (
+            <div className="text-center py-16 text-gray-500" role="status">Loading current openings…</div>
+          ) : jobsLoadError ? (
+            <div className="text-center py-16 text-gray-600" role="alert">
+              <p className="font-medium">Current openings could not be loaded.</p>
+              <button onClick={fetchJobs} className="mt-3 text-sm text-emerald-700 hover:underline">
+                Try again
+              </button>
+            </div>
+          ) : filteredJobs.length === 0 ? (
             <div className="text-center py-16 text-gray-400">
               <Briefcase className="w-12 h-12 mx-auto mb-4 opacity-30" />
-              <p className="font-medium">No positions match your filters.</p>
+              <p className="font-medium">{liveJobs.length === 0 ? 'There are no published positions right now.' : 'No positions match your filters.'}</p>
               <button onClick={() => { setSearch(''); setDeptFilter('All'); setLocFilter('All'); setTypeFilter('All'); setExpFilter('All'); }} className="mt-2 text-sm text-emerald-600 hover:underline">
                 Clear filters
               </button>
@@ -510,9 +519,11 @@ export default function CareersPage() {
                   className="group bg-white border border-gray-200 rounded-2xl p-6 hover:border-emerald-200 hover:shadow-[0_8px_32px_rgba(0,0,0,0.08)] transition-all duration-300 hover:-translate-y-0.5"
                 >
                   <div className="flex items-start justify-between mb-3">
-                    <span className={`text-xs font-semibold px-3 py-1 rounded-full ${DEPT_COLORS[job.department] ?? 'bg-gray-100 text-gray-600'}`}>
-                      {job.department}
-                    </span>
+                    {job.department !== 'Other' ? (
+                      <span className={`text-xs font-semibold px-3 py-1 rounded-full ${DEPT_COLORS[job.department] ?? 'bg-gray-100 text-gray-600'}`}>
+                        {job.department}
+                      </span>
+                    ) : <span />}
                     <span className="text-xs text-gray-400">Posted {job.postedDaysAgo}d ago</span>
                   </div>
                   <h3 className="font-heading font-bold text-gray-900 text-lg mb-2 group-hover:text-emerald-700 transition-colors">
@@ -522,12 +533,16 @@ export default function CareersPage() {
                     <span className="flex items-center gap-1.5 text-xs text-gray-500">
                       <MapPin className="w-3.5 h-3.5" /> {job.location}
                     </span>
-                    <span className="flex items-center gap-1.5 text-xs text-gray-500">
-                      <Briefcase className="w-3.5 h-3.5" /> {job.type}
-                    </span>
-                    <span className="flex items-center gap-1.5 text-xs text-gray-500">
-                      <TrendingUp className="w-3.5 h-3.5" /> {job.experience}
-                    </span>
+                    {job.type !== 'Other' && (
+                      <span className="flex items-center gap-1.5 text-xs text-gray-500">
+                        <Briefcase className="w-3.5 h-3.5" /> {job.type}
+                      </span>
+                    )}
+                    {job.experience !== 'Not specified' && (
+                      <span className="flex items-center gap-1.5 text-xs text-gray-500">
+                        <TrendingUp className="w-3.5 h-3.5" /> {job.experience}
+                      </span>
+                    )}
                   </div>
                   <Link
                     href={`/careers/${job.id}`}

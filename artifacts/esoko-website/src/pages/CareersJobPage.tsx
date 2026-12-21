@@ -1,15 +1,16 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Link, useParams } from 'wouter';
+import DOMPurify from 'dompurify';
 import {
   ArrowLeft, MapPin, Briefcase, TrendingUp, Clock, Calendar,
   CheckCircle2, Lightbulb, Zap, Users, Star, ChevronRight,
-  Upload, AlertCircle, Loader2, SendHorizontal,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Navbar } from '@/components/nav/Navbar';
 import { Footer } from '@/components/Footer';
-import { JOBS, type Job } from '@/data/careers';
+import type { Job } from '@/data/careers';
+import { websiteCareerToJob, type WebsiteCareerEntry } from '@/lib/careers-delivery';
 
 /* ── Easing ──────────────────────────────────────────────────────── */
 const E: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -39,70 +40,12 @@ export default function CareersJobPage() {
   const { id } = useParams<{ id: string }>();
   const reduced = useReducedMotion() ?? false;
 
-  /* ── Application form state ──────────────────────────────────────── */
-  const [applyName, setApplyName] = useState('');
-  const [applyEmail, setApplyEmail] = useState('');
-  const [applyPhone, setApplyPhone] = useState('');
-  const [applyCoverLetter, setApplyCoverLetter] = useState('');
-  const [applyAnswers, setApplyAnswers] = useState<string[]>([]);
-  const [applyCv, setApplyCv] = useState<File | null>(null);
-  const [applyError, setApplyError] = useState<string | null>(null);
-  const [applying, setApplying] = useState(false);
-  const [applySuccess, setApplySuccess] = useState(false);
-  const cvInputRef = useRef<HTMLInputElement>(null);
-
-  const handleApply = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setApplyError(null);
-    // Client-side file validation
-    if (applyCv) {
-      const allowed = ['application/pdf', 'application/msword',
-        'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
-      if (!allowed.includes(applyCv.type)) {
-        setApplyError('Please upload a PDF or Word document (.pdf, .doc, .docx).');
-        return;
-      }
-      if (applyCv.size > 5 * 1024 * 1024) {
-        setApplyError('CV file must be under 5 MB.');
-        return;
-      }
-    }
-    setApplying(true);
-    try {
-      const fd = new FormData();
-      fd.append('name', applyName.trim());
-      fd.append('email', applyEmail.trim());
-      if (applyPhone.trim()) fd.append('phone', applyPhone.trim());
-      if (applyCoverLetter.trim()) fd.append('coverLetter', applyCoverLetter.trim());
-      if (applyCv) fd.append('cv', applyCv);
-      // Submit answers to custom application questions as JSON
-      const currentJob = job; // capture current state snapshot (job may be null on first render)
-      if (currentJob?.applicationQuestions && currentJob.applicationQuestions.length > 0) {
-        const answersPayload = currentJob.applicationQuestions.map((q, i) => ({
-          question: q,
-          answer: applyAnswers[i] ?? '',
-        }));
-        fd.append('answers', JSON.stringify(answersPayload));
-      }
-      const res = await fetch(`${import.meta.env.BASE_URL}api/jobs/${id}/apply`, {
-        method: 'POST',
-        body: fd,
-      });
-      const data = await res.json() as { error?: string };
-      if (!res.ok) throw new Error(data.error ?? `HTTP ${res.status}`);
-      setApplySuccess(true);
-    } catch (err) {
-      setApplyError((err as Error).message ?? 'Submission failed. Please try again.');
-    } finally {
-      setApplying(false);
-    }
-  };
-
-  /* ── Fetch job from API; fall back to static ONLY on network/5xx ── */
+  /* ── Fetch the published eCloud Careers entry ── */
   const [job, setJob] = useState<Job | null>(null);
   const [allJobs, setAllJobs] = useState<Job[]>([]);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
+  const [loadError, setLoadError] = useState(false);
 
   /* ── SEO: update document title + meta description when job loads ── */
   useEffect(() => {
@@ -129,48 +72,58 @@ export default function CareersJobPage() {
     if (!id) { setNotFound(true); setLoading(false); return; }
     let cancelled = false;
     setLoading(true);
+    setJob(null);
     setNotFound(false);
+    setLoadError(false);
 
-    fetch(`${import.meta.env.BASE_URL}api/jobs/${id}`)
+    fetch(`${import.meta.env.BASE_URL}api/website-delivery/careers/${encodeURIComponent(id)}`)
       .then(async res => {
         if (!res.ok) {
           if (res.status === 404) {
-            // Job is not published or doesn't exist — never bypass with static data
             if (!cancelled) setNotFound(true);
           } else {
             throw new Error(`HTTP ${res.status}`);
           }
           return;
         }
-        const data = (await res.json()) as { job: Job };
-        if (!cancelled) setJob(data.job);
+        const data = (await res.json()) as { job?: WebsiteCareerEntry };
+        if (!data.job) throw new Error('Careers feed response is invalid');
+        if (!cancelled) setJob(websiteCareerToJob(data.job));
       })
       .catch(() => {
-        // Genuine network / 5xx error — fall back to static for availability only
-        if (!cancelled) {
-          const staticJob = JOBS.find(j => j.id === id);
-          if (staticJob) setJob(staticJob);
-          else setNotFound(true);
-        }
+        if (!cancelled) setLoadError(true);
       })
       .finally(() => { if (!cancelled) setLoading(false); });
 
-    // Sidebar: use API result (even empty); only fall back to static on network failure
-    fetch(`${import.meta.env.BASE_URL}api/jobs`)
+    fetch(`${import.meta.env.BASE_URL}api/website-delivery/careers`)
       .then(async res => {
         if (!res.ok) return;
-        const data = (await res.json()) as { jobs: Job[] };
-        if (!cancelled) setAllJobs(data.jobs);
+        const data = (await res.json()) as { jobs?: WebsiteCareerEntry[] };
+        if (Array.isArray(data.jobs) && !cancelled) setAllJobs(data.jobs.map(websiteCareerToJob));
       })
-      .catch(() => {
-        // Network error — show static sidebar positions for availability
-        if (!cancelled) setAllJobs(JOBS);
-      });
+      .catch(() => { if (!cancelled) setAllJobs([]); });
 
     return () => { cancelled = true; };
   }, [id]);
 
   /* ── Not found ───────────────────────────────────────────────────── */
+  if (!loading && loadError) {
+    return (
+      <div className="min-h-screen flex flex-col bg-white">
+        <Navbar />
+        <main className="flex-1 flex flex-col items-center justify-center py-40 text-center px-4" role="alert">
+          <Briefcase className="w-16 h-16 text-gray-200 mx-auto mb-6" />
+          <h1 className="text-2xl font-heading font-bold text-gray-800 mb-3">Position unavailable</h1>
+          <p className="text-gray-500 mb-8 max-w-sm">We couldn’t load this position right now. Please try again later.</p>
+          <Button asChild className="bg-emerald-600 hover:bg-emerald-700 text-white rounded-full px-8">
+            <Link href="/careers">View current openings</Link>
+          </Button>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+
   if (!loading && (notFound || !job)) {
     return (
       <div className="min-h-screen flex flex-col bg-white">
@@ -232,9 +185,15 @@ export default function CareersJobPage() {
 
           {/* Chips */}
           <motion.div {...fp(reduced, { opacity: 0, y: 16 }, { opacity: 1, y: 0 }, 0.05)} className="flex flex-wrap gap-2 mb-5">
-            <span className={`text-xs font-semibold px-3 py-1 rounded-full border ${deptColor}`}>{job.department}</span>
-            <span className="text-xs font-medium px-3 py-1 rounded-full bg-white/10 text-white/70">{job.type}</span>
-            <span className="text-xs font-medium px-3 py-1 rounded-full bg-white/10 text-white/70">{job.experience}</span>
+            {job.department !== 'Other' && (
+              <span className={`text-xs font-semibold px-3 py-1 rounded-full border ${deptColor}`}>{job.department}</span>
+            )}
+            {job.type !== 'Other' && (
+              <span className="text-xs font-medium px-3 py-1 rounded-full bg-white/10 text-white/70">{job.type}</span>
+            )}
+            {job.experience !== 'Not specified' && (
+              <span className="text-xs font-medium px-3 py-1 rounded-full bg-white/10 text-white/70">{job.experience}</span>
+            )}
           </motion.div>
 
           {/* Title */}
@@ -249,18 +208,16 @@ export default function CareersJobPage() {
             {job.deadline && <span className="flex items-center gap-1.5"><Calendar className="w-4 h-4" />Deadline: {job.deadline}</span>}
           </motion.div>
 
-          {/* CTA */}
-          <motion.div {...fp(reduced, { opacity: 0, y: 16 }, { opacity: 1, y: 0 }, 0.25)}>
-            <Button
-              onClick={() => {
-                const el = document.getElementById('apply-section');
-                if (el) el.scrollIntoView({ behavior: 'smooth' });
-              }}
-              className="bg-[#f97316] hover:bg-[#ea6a0a] text-white rounded-full px-8 py-6 text-base font-semibold shadow-xl shadow-orange-900/30"
-            >
-              Apply Now <ChevronRight className="w-5 h-5 ml-1" />
-            </Button>
-          </motion.div>
+          {/* External application destination supplied by eCloud */}
+          {job.applicationUrl && (
+            <motion.div {...fp(reduced, { opacity: 0, y: 16 }, { opacity: 1, y: 0 }, 0.25)}>
+              <Button asChild className="bg-[#f97316] hover:bg-[#ea6a0a] text-white rounded-full px-8 py-6 text-base font-semibold shadow-xl shadow-orange-900/30">
+                <a href={job.applicationUrl} target="_blank" rel="noopener noreferrer">
+                  Apply now <ChevronRight className="w-5 h-5 ml-1" />
+                </a>
+              </Button>
+            </motion.div>
+          )}
         </div>
       </section>
 
@@ -274,7 +231,14 @@ export default function CareersJobPage() {
             <h2 className="text-xl font-heading font-bold text-gray-900 mb-4 flex items-center gap-2">
               <Users className="w-5 h-5 text-emerald-600" /> About the Role
             </h2>
-            <p className="text-gray-600 leading-relaxed">{job.about}</p>
+            {job.bodyHtml ? (
+              <div
+                className="prose prose-gray max-w-none"
+                dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(job.bodyHtml) }}
+              />
+            ) : (
+              <p className="text-gray-600 leading-relaxed">{job.about}</p>
+            )}
           </motion.section>
 
           {/* Responsibilities */}
@@ -341,88 +305,23 @@ export default function CareersJobPage() {
             </motion.section>
           )}
 
-          {/* Apply form */}
+          {/* eCloud application link */}
           <motion.section id="apply-section" {...fp(reduced, { opacity: 0, y: 20 }, { opacity: 1, y: 0 }, 0.35)}>
             <div className="bg-gradient-to-br from-[#051c0e] to-[#0a3320] rounded-2xl p-8">
               <h2 className="text-2xl font-heading font-bold text-white mb-1">Apply for this Role</h2>
-              <p className="text-white/50 text-sm mb-6">Fill in the form below. CV upload is optional but recommended.</p>
-
-              {applySuccess ? (
-                <div className="text-center py-8">
-                  <CheckCircle2 className="w-14 h-14 text-emerald-400 mx-auto mb-4" />
-                  <p className="text-white font-semibold text-lg mb-1">Application submitted!</p>
-                  <p className="text-white/60 text-sm">Thank you for applying. We'll be in touch if you're shortlisted.</p>
-                </div>
-              ) : (
-                <form onSubmit={handleApply} className="space-y-4">
-                  {applyError && (
-                    <div className="flex items-start gap-2 bg-red-900/40 border border-red-500/40 rounded-xl p-3 text-red-300 text-sm">
-                      <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" /> {applyError}
-                    </div>
-                  )}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-xs font-semibold text-white/70 mb-1.5">Full Name *</label>
-                      <input required value={applyName} onChange={e => setApplyName(e.target.value)}
-                        placeholder="Jane Mensah"
-                        className="w-full bg-white/10 border border-white/20 text-white placeholder-white/30 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400/30" />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-semibold text-white/70 mb-1.5">Email Address *</label>
-                      <input required type="email" value={applyEmail} onChange={e => setApplyEmail(e.target.value)}
-                        placeholder="jane@example.com"
-                        className="w-full bg-white/10 border border-white/20 text-white placeholder-white/30 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400/30" />
-                    </div>
-                  </div>
-                  <div>
-                    <label className="block text-xs font-semibold text-white/70 mb-1.5">Phone Number <span className="text-white/30 font-normal">(optional)</span></label>
-                    <input type="tel" value={applyPhone} onChange={e => setApplyPhone(e.target.value)}
-                      placeholder="+233 20 000 0000"
-                      className="w-full bg-white/10 border border-white/20 text-white placeholder-white/30 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400/30" />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-semibold text-white/70 mb-1.5">Cover Letter <span className="text-white/30 font-normal">(optional)</span></label>
-                    <textarea value={applyCoverLetter} onChange={e => setApplyCoverLetter(e.target.value)} rows={4}
-                      placeholder="Tell us why you're a great fit for this role…"
-                      className="w-full bg-white/10 border border-white/20 text-white placeholder-white/30 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400/30 resize-none" />
-                  </div>
-
-                  {/* Custom application questions */}
-                  {job.applicationQuestions && job.applicationQuestions.length > 0 && job.applicationQuestions.map((q, i) => (
-                    <div key={i}>
-                      <label className="block text-xs font-semibold text-white/70 mb-1.5">{q}</label>
-                      <textarea rows={3}
-                        value={applyAnswers[i] ?? ''}
-                        onChange={e => setApplyAnswers(prev => { const a = [...prev]; a[i] = e.target.value; return a; })}
-                        className="w-full bg-white/10 border border-white/20 text-white placeholder-white/30 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400/30 resize-none"
-                        placeholder="Your answer…" />
-                    </div>
-                  ))}
-
-                  {/* CV upload */}
-                  <div>
-                    <label className="block text-xs font-semibold text-white/70 mb-1.5">CV / Résumé <span className="text-white/30 font-normal">(PDF or Word, max 5 MB)</span></label>
-                    <input ref={cvInputRef} type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-                      className="hidden" onChange={e => setApplyCv(e.target.files?.[0] ?? null)} />
-                    <button type="button" onClick={() => cvInputRef.current?.click()}
-                      className="flex items-center gap-2.5 w-full border border-dashed border-white/30 hover:border-emerald-400 bg-white/5 hover:bg-emerald-900/20 text-white/60 hover:text-white rounded-xl px-4 py-3 text-sm transition-colors">
-                      <Upload className="w-4 h-4 flex-shrink-0" />
-                      {applyCv ? (
-                        <span className="text-emerald-300 font-medium truncate">{applyCv.name}</span>
-                      ) : (
-                        <span>Click to upload your CV…</span>
-                      )}
-                    </button>
-                  </div>
-
-                  <Button type="submit" disabled={applying}
-                    className="w-full bg-[#f97316] hover:bg-[#ea6a0a] text-white font-semibold rounded-xl py-6 text-sm mt-2 flex items-center justify-center gap-2">
-                    {applying
-                      ? <><Loader2 className="w-4 h-4 animate-spin" /> Submitting…</>
-                      : <><SendHorizontal className="w-4 h-4" /> Submit Application</>
-                    }
+              {job.applicationUrl ? (
+                <>
+                  <p className="text-white/70 text-sm mb-6">Continue to the application link provided for this position.</p>
+                  <Button asChild className="bg-[#f97316] hover:bg-[#ea6a0a] text-white rounded-xl px-6 py-5">
+                    <a href={job.applicationUrl} target="_blank" rel="noopener noreferrer">
+                      Continue to application <ChevronRight className="w-4 h-4 ml-1" />
+                    </a>
                   </Button>
-                </form>
+                </>
+              ) : (
+                <p className="text-white/70 text-sm mt-3">
+                  An application link has not been provided for this position. Please check back later.
+                </p>
               )}
             </div>
           </motion.section>
@@ -448,9 +347,9 @@ export default function CareersJobPage() {
             {[
               { icon: MapPin,     label: 'Location',   val: job.location },
               { icon: Briefcase,  label: 'Type',       val: job.type },
-              { icon: TrendingUp, label: 'Level',      val: job.experience },
+              { icon: TrendingUp, label: 'Level',      val: job.experience === 'Not specified' ? '' : job.experience },
               { icon: Calendar,   label: 'Deadline',   val: job.deadline || 'Open' },
-            ].map(({ icon: Icon, label, val }) => (
+            ].filter(item => item.val).map(({ icon: Icon, label, val }) => (
               <div key={label} className="flex items-start gap-3">
                 <Icon className="w-4 h-4 text-emerald-600 mt-0.5 flex-shrink-0" />
                 <div>

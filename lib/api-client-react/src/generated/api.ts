@@ -20,12 +20,15 @@ import type {
 } from '@tanstack/react-query';
 
 import type {
+  AdjacentWebsiteBlogs,
   AdvisoryInput,
   AdvisoryItem,
   AdvisoryUpdate,
   BadRequestResponse,
+  Error,
   ForbiddenResponse,
   HealthStatus,
+  ListWebsiteBlogEntriesParams,
   MarketPriceInput,
   MarketPriceItem,
   MarketPriceUpdate,
@@ -33,7 +36,12 @@ import type {
   SmsAlertInput,
   SmsAlertItem,
   SmsAlertUpdate,
-  UnauthorizedResponse
+  UnauthorizedResponse,
+  WebsiteBlogDetail,
+  WebsiteBlogList,
+  WebsiteCareerDetail,
+  WebsiteCareerList,
+  WebsiteTaxonomy
 } from './api.schemas';
 
 import { customFetch } from '../custom-fetch';
@@ -129,6 +137,475 @@ export function useHealthCheck<TData = Awaited<ReturnType<typeof healthCheck>>, 
  ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
 
   const queryOptions = getHealthCheckQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getListWebsiteBlogEntriesUrl = (params?: ListWebsiteBlogEntriesParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/website-delivery/blog?${stringifiedParams}` : `/api/website-delivery/blog`
+}
+
+/**
+ * @summary List published eCloud Blog entries
+ */
+export const listWebsiteBlogEntries = async (params?: ListWebsiteBlogEntriesParams, options?: RequestInit): Promise<WebsiteBlogList> => {
+
+  return customFetch<WebsiteBlogList>(getListWebsiteBlogEntriesUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListWebsiteBlogEntriesQueryKey = (params?: ListWebsiteBlogEntriesParams,) => {
+    return [
+    `/api/website-delivery/blog`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListWebsiteBlogEntriesQueryOptions = <TData = Awaited<ReturnType<typeof listWebsiteBlogEntries>>, TError = ErrorType<BadRequestResponse | Error>>(params?: ListWebsiteBlogEntriesParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listWebsiteBlogEntries>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListWebsiteBlogEntriesQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listWebsiteBlogEntries>>> = ({ signal }) => listWebsiteBlogEntries(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listWebsiteBlogEntries>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListWebsiteBlogEntriesQueryResult = NonNullable<Awaited<ReturnType<typeof listWebsiteBlogEntries>>>
+export type ListWebsiteBlogEntriesQueryError = ErrorType<BadRequestResponse | Error>
+
+
+/**
+ * @summary List published eCloud Blog entries
+ */
+
+export function useListWebsiteBlogEntries<TData = Awaited<ReturnType<typeof listWebsiteBlogEntries>>, TError = ErrorType<BadRequestResponse | Error>>(
+ params?: ListWebsiteBlogEntriesParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listWebsiteBlogEntries>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListWebsiteBlogEntriesQueryOptions(params,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getGetWebsiteBlogTaxonomyUrl = () => {
+
+
+
+
+  return `/api/website-delivery/blog-taxonomy`
+}
+
+/**
+ * @summary Get published eCloud Blog categories and tags
+ */
+export const getWebsiteBlogTaxonomy = async ( options?: RequestInit): Promise<WebsiteTaxonomy> => {
+
+  return customFetch<WebsiteTaxonomy>(getGetWebsiteBlogTaxonomyUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetWebsiteBlogTaxonomyQueryKey = () => {
+    return [
+    `/api/website-delivery/blog-taxonomy`
+    ] as const;
+    }
+
+
+export const getGetWebsiteBlogTaxonomyQueryOptions = <TData = Awaited<ReturnType<typeof getWebsiteBlogTaxonomy>>, TError = ErrorType<Error>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getWebsiteBlogTaxonomy>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetWebsiteBlogTaxonomyQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getWebsiteBlogTaxonomy>>> = ({ signal }) => getWebsiteBlogTaxonomy({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getWebsiteBlogTaxonomy>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetWebsiteBlogTaxonomyQueryResult = NonNullable<Awaited<ReturnType<typeof getWebsiteBlogTaxonomy>>>
+export type GetWebsiteBlogTaxonomyQueryError = ErrorType<Error>
+
+
+/**
+ * @summary Get published eCloud Blog categories and tags
+ */
+
+export function useGetWebsiteBlogTaxonomy<TData = Awaited<ReturnType<typeof getWebsiteBlogTaxonomy>>, TError = ErrorType<Error>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getWebsiteBlogTaxonomy>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetWebsiteBlogTaxonomyQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getGetWebsiteBlogEntryUrl = (slug: string,) => {
+
+
+
+
+  return `/api/website-delivery/blog/${slug}`
+}
+
+/**
+ * @summary Get a published eCloud Blog entry
+ */
+export const getWebsiteBlogEntry = async (slug: string, options?: RequestInit): Promise<WebsiteBlogDetail> => {
+
+  return customFetch<WebsiteBlogDetail>(getGetWebsiteBlogEntryUrl(slug),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetWebsiteBlogEntryQueryKey = (slug: string,) => {
+    return [
+    `/api/website-delivery/blog/${slug}`
+    ] as const;
+    }
+
+
+export const getGetWebsiteBlogEntryQueryOptions = <TData = Awaited<ReturnType<typeof getWebsiteBlogEntry>>, TError = ErrorType<BadRequestResponse | NotFoundResponse | Error>>(slug: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getWebsiteBlogEntry>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetWebsiteBlogEntryQueryKey(slug);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getWebsiteBlogEntry>>> = ({ signal }) => getWebsiteBlogEntry(slug, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: slug !== null && slug !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getWebsiteBlogEntry>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetWebsiteBlogEntryQueryResult = NonNullable<Awaited<ReturnType<typeof getWebsiteBlogEntry>>>
+export type GetWebsiteBlogEntryQueryError = ErrorType<BadRequestResponse | NotFoundResponse | Error>
+
+
+/**
+ * @summary Get a published eCloud Blog entry
+ */
+
+export function useGetWebsiteBlogEntry<TData = Awaited<ReturnType<typeof getWebsiteBlogEntry>>, TError = ErrorType<BadRequestResponse | NotFoundResponse | Error>>(
+ slug: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getWebsiteBlogEntry>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetWebsiteBlogEntryQueryOptions(slug,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getGetAdjacentWebsiteBlogEntriesUrl = (slug: string,) => {
+
+
+
+
+  return `/api/website-delivery/blog/${slug}/adjacent`
+}
+
+/**
+ * @summary Get neighboring published eCloud Blog entries
+ */
+export const getAdjacentWebsiteBlogEntries = async (slug: string, options?: RequestInit): Promise<AdjacentWebsiteBlogs> => {
+
+  return customFetch<AdjacentWebsiteBlogs>(getGetAdjacentWebsiteBlogEntriesUrl(slug),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetAdjacentWebsiteBlogEntriesQueryKey = (slug: string,) => {
+    return [
+    `/api/website-delivery/blog/${slug}/adjacent`
+    ] as const;
+    }
+
+
+export const getGetAdjacentWebsiteBlogEntriesQueryOptions = <TData = Awaited<ReturnType<typeof getAdjacentWebsiteBlogEntries>>, TError = ErrorType<BadRequestResponse | Error>>(slug: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getAdjacentWebsiteBlogEntries>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetAdjacentWebsiteBlogEntriesQueryKey(slug);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getAdjacentWebsiteBlogEntries>>> = ({ signal }) => getAdjacentWebsiteBlogEntries(slug, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: slug !== null && slug !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getAdjacentWebsiteBlogEntries>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetAdjacentWebsiteBlogEntriesQueryResult = NonNullable<Awaited<ReturnType<typeof getAdjacentWebsiteBlogEntries>>>
+export type GetAdjacentWebsiteBlogEntriesQueryError = ErrorType<BadRequestResponse | Error>
+
+
+/**
+ * @summary Get neighboring published eCloud Blog entries
+ */
+
+export function useGetAdjacentWebsiteBlogEntries<TData = Awaited<ReturnType<typeof getAdjacentWebsiteBlogEntries>>, TError = ErrorType<BadRequestResponse | Error>>(
+ slug: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getAdjacentWebsiteBlogEntries>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetAdjacentWebsiteBlogEntriesQueryOptions(slug,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getListWebsiteCareerEntriesUrl = () => {
+
+
+
+
+  return `/api/website-delivery/careers`
+}
+
+/**
+ * @summary List published eCloud Careers entries
+ */
+export const listWebsiteCareerEntries = async ( options?: RequestInit): Promise<WebsiteCareerList> => {
+
+  return customFetch<WebsiteCareerList>(getListWebsiteCareerEntriesUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListWebsiteCareerEntriesQueryKey = () => {
+    return [
+    `/api/website-delivery/careers`
+    ] as const;
+    }
+
+
+export const getListWebsiteCareerEntriesQueryOptions = <TData = Awaited<ReturnType<typeof listWebsiteCareerEntries>>, TError = ErrorType<Error>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listWebsiteCareerEntries>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListWebsiteCareerEntriesQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listWebsiteCareerEntries>>> = ({ signal }) => listWebsiteCareerEntries({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listWebsiteCareerEntries>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListWebsiteCareerEntriesQueryResult = NonNullable<Awaited<ReturnType<typeof listWebsiteCareerEntries>>>
+export type ListWebsiteCareerEntriesQueryError = ErrorType<Error>
+
+
+/**
+ * @summary List published eCloud Careers entries
+ */
+
+export function useListWebsiteCareerEntries<TData = Awaited<ReturnType<typeof listWebsiteCareerEntries>>, TError = ErrorType<Error>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listWebsiteCareerEntries>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListWebsiteCareerEntriesQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getGetWebsiteCareerEntryUrl = (slug: string,) => {
+
+
+
+
+  return `/api/website-delivery/careers/${slug}`
+}
+
+/**
+ * @summary Get a published eCloud Careers entry
+ */
+export const getWebsiteCareerEntry = async (slug: string, options?: RequestInit): Promise<WebsiteCareerDetail> => {
+
+  return customFetch<WebsiteCareerDetail>(getGetWebsiteCareerEntryUrl(slug),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetWebsiteCareerEntryQueryKey = (slug: string,) => {
+    return [
+    `/api/website-delivery/careers/${slug}`
+    ] as const;
+    }
+
+
+export const getGetWebsiteCareerEntryQueryOptions = <TData = Awaited<ReturnType<typeof getWebsiteCareerEntry>>, TError = ErrorType<BadRequestResponse | NotFoundResponse | Error>>(slug: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getWebsiteCareerEntry>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetWebsiteCareerEntryQueryKey(slug);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getWebsiteCareerEntry>>> = ({ signal }) => getWebsiteCareerEntry(slug, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: slug !== null && slug !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getWebsiteCareerEntry>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetWebsiteCareerEntryQueryResult = NonNullable<Awaited<ReturnType<typeof getWebsiteCareerEntry>>>
+export type GetWebsiteCareerEntryQueryError = ErrorType<BadRequestResponse | NotFoundResponse | Error>
+
+
+/**
+ * @summary Get a published eCloud Careers entry
+ */
+
+export function useGetWebsiteCareerEntry<TData = Awaited<ReturnType<typeof getWebsiteCareerEntry>>, TError = ErrorType<BadRequestResponse | NotFoundResponse | Error>>(
+ slug: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getWebsiteCareerEntry>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetWebsiteCareerEntryQueryOptions(slug,options)
 
   const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
 

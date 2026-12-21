@@ -701,14 +701,19 @@ export default function ResourceListingPage() {
   /* Fetch categories + tags once */
   useEffect(() => {
     if (!isValidType) return;
-    Promise.all([
-      fetch(`${base}api/resource-categories`).then(r => r.ok ? r.json() : { categories: [] }),
-      fetch(`${base}api/resource-tags`).then(r => r.ok ? r.json() : { tags: [] }),
-    ]).then(([catRes, tagRes]) => {
+    const requests = isBlog
+      ? fetch(`${base}api/website-delivery/blog-taxonomy`)
+        .then(r => r.ok ? r.json() : { categories: [], tags: [] })
+        .then(taxonomy => [taxonomy, taxonomy] as const)
+      : Promise.all([
+        fetch(`${base}api/resource-categories`).then(r => r.ok ? r.json() : { categories: [] }),
+        fetch(`${base}api/resource-tags`).then(r => r.ok ? r.json() : { tags: [] }),
+      ]);
+    requests.then(([catRes, tagRes]) => {
       setCategories(catRes.categories ?? []);
       setTags(tagRes.tags ?? []);
     }).catch(() => {}).finally(() => setFiltersLoaded(true));
-  }, [base, isValidType]);
+  }, [base, isValidType, isBlog]);
 
   /* Fetch resources */
   const fetchResources = useCallback(async () => {
@@ -730,7 +735,8 @@ export default function ResourceListingPage() {
       if (isWebinar && webinarStatusFilter !== 'all') {
         params.set('webinarStatus', webinarStatusFilter);
       }
-      const res = await fetch(`${base}api/resources/${apiType}?${params}`);
+      const endpoint = isBlog ? 'website-delivery/blog' : `resources/${apiType}`;
+      const res = await fetch(`${base}api/${endpoint}?${params}`);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data: ListResponse = await res.json();
       setResources(data.resources ?? []);
@@ -741,7 +747,7 @@ export default function ResourceListingPage() {
     } finally {
       setLoading(false);
     }
-  }, [apiType, search, categoryFilter, tagFilter, page, base, isEvents, isWebinar, webinarStatusFilter]);
+  }, [apiType, search, categoryFilter, tagFilter, page, base, isEvents, isWebinar, webinarStatusFilter, isBlog]);
 
   useEffect(() => { fetchResources(); }, [fetchResources]);
 
