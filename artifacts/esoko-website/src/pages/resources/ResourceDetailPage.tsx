@@ -22,7 +22,7 @@ import {
 } from '@/lib/resources';
 
 interface AdjacentResource {
-  id: number;
+  id: number | string;
   title: string;
   slug: string;
   featuredImageUrl: string | null;
@@ -379,6 +379,8 @@ export default function ResourceDetailPage() {
   const reduced = useReducedMotion() ?? false;
 
   const apiType = PUBLIC_TYPE_TO_API[typeParam] ?? null;
+  const usesWebsiteFeed = apiType === 'blog';
+  const feedPath = usesWebsiteFeed ? 'website-delivery/blog' : `resources/${apiType}`;
 
   const [resource,  setResource]  = useState<ResourceDetail | null>(null);
   const [related,   setRelated]   = useState<ResourceListItem[]>([]);
@@ -403,7 +405,7 @@ export default function ResourceDetailPage() {
     setResource(null);
     setAdjacent({ prev: null, next: null });
 
-    fetch(`${base}api/resources/${apiType}/${slug}`)
+    fetch(`${base}api/${feedPath}/${encodeURIComponent(slug)}`)
       .then(async res => {
         if (res.status === 404) { if (!cancelled) setNotFound(true); return; }
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -414,7 +416,7 @@ export default function ResourceDetailPage() {
       .finally(() => { if (!cancelled) setLoading(false); });
 
     // Fetch related (same type, different slug) — request 5 so we can filter this slug
-    fetch(`${base}api/resources/${apiType}?limit=5`)
+    fetch(`${base}api/${feedPath}?limit=5`)
       .then(r => r.ok ? r.json() : { resources: [] })
       .then(data => {
         if (!cancelled) {
@@ -424,13 +426,13 @@ export default function ResourceDetailPage() {
       .catch(() => {});
 
     // Fetch adjacent (prev/next by publication date)
-    fetch(`${base}api/resources/${apiType}/${slug}/adjacent`)
+    fetch(`${base}api/${feedPath}/${encodeURIComponent(slug)}/adjacent`)
       .then(r => r.ok ? r.json() : { prev: null, next: null })
       .then(data => { if (!cancelled) setAdjacent(data); })
       .catch(() => {});
 
     return () => { cancelled = true; };
-  }, [apiType, slug, base]);
+  }, [apiType, feedPath, slug, base]);
 
   /* ── SEO ────────────────────────────────────────────────────── */
   useEffect(() => {

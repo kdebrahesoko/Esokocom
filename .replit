@@ -49,3 +49,4 @@ defaultBucketID = "replit-objstore-e76000e2-a86a-49b3-8b47-b07ddba80753"
 
 [userenv.production]
 ESOKO_PUBLIC_SITE_URL = "https://esokocom.replit.app"
+ESOKO_WEBSITE_DELIVERY_API_URL = "https://content-api.esoko.com/api/v1/delivery/esoko-website/master/entries"

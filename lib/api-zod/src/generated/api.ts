@@ -18,6 +18,215 @@ export const HealthCheckResponse = zod.object({
 
 
 /**
+ * @summary List published eCloud Blog entries
+ */
+export const listWebsiteBlogEntriesQueryPageDefault = 1;
+
+export const listWebsiteBlogEntriesQueryLimitDefault = 12;
+export const listWebsiteBlogEntriesQueryLimitMax = 100;
+
+export const listWebsiteBlogEntriesQuerySearchMax = 200;
+
+export const listWebsiteBlogEntriesQueryCategoryMax = 200;
+
+export const listWebsiteBlogEntriesQueryTagMax = 200;
+
+
+
+export const ListWebsiteBlogEntriesQueryParams = zod.object({
+  "page": zod.coerce.number().min(1).default(listWebsiteBlogEntriesQueryPageDefault),
+  "limit": zod.coerce.number().min(1).max(listWebsiteBlogEntriesQueryLimitMax).default(listWebsiteBlogEntriesQueryLimitDefault),
+  "search": zod.coerce.string().max(listWebsiteBlogEntriesQuerySearchMax).optional(),
+  "category": zod.coerce.string().max(listWebsiteBlogEntriesQueryCategoryMax).optional(),
+  "tag": zod.coerce.string().max(listWebsiteBlogEntriesQueryTagMax).optional()
+})
+
+export const listWebsiteBlogEntriesResponseTwoTotalMin = 0;
+
+
+
+export const listWebsiteBlogEntriesResponseTwoTotalPagesMin = 0;
+
+
+
+export const ListWebsiteBlogEntriesResponse = zod.object({
+  "categories": zod.array(zod.object({
+  "id": zod.string(),
+  "name": zod.string(),
+  "slug": zod.string(),
+  "description": zod.null()
+})),
+  "tags": zod.array(zod.object({
+  "id": zod.string(),
+  "name": zod.string(),
+  "slug": zod.string()
+}))
+}).and(zod.object({
+  "resources": zod.array(zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "slug": zod.string(),
+  "contentType": zod.enum(['Blog']),
+  "typeSlug": zod.enum(['blog']),
+  "status": zod.enum(['Published']),
+  "featured": zod.boolean(),
+  "shortDescription": zod.string().nullable(),
+  "featuredImageUrl": zod.string().nullable(),
+  "body": zod.string().nullable(),
+  "categoryId": zod.string().nullable(),
+  "categoryName": zod.string().nullable(),
+  "categorySlug": zod.string().nullable(),
+  "publishedAt": zod.coerce.date(),
+  "createdAt": zod.coerce.date(),
+  "updatedAt": zod.coerce.date(),
+  "tags": zod.array(zod.object({
+  "id": zod.string(),
+  "name": zod.string(),
+  "slug": zod.string()
+})),
+  "seoTitle": zod.string().nullable(),
+  "seoDescription": zod.string().nullable(),
+  "details": zod.null()
+})),
+  "total": zod.number().min(listWebsiteBlogEntriesResponseTwoTotalMin),
+  "page": zod.number().min(1),
+  "limit": zod.number().min(1),
+  "totalPages": zod.number().min(listWebsiteBlogEntriesResponseTwoTotalPagesMin)
+}))
+
+
+/**
+ * @summary Get published eCloud Blog categories and tags
+ */
+export const GetWebsiteBlogTaxonomyResponse = zod.object({
+  "categories": zod.array(zod.object({
+  "id": zod.string(),
+  "name": zod.string(),
+  "slug": zod.string(),
+  "description": zod.null()
+})),
+  "tags": zod.array(zod.object({
+  "id": zod.string(),
+  "name": zod.string(),
+  "slug": zod.string()
+}))
+})
+
+
+/**
+ * @summary Get a published eCloud Blog entry
+ */
+export const getWebsiteBlogEntryPathSlugRegExp = new RegExp('^[a-zA-Z0-9_-]{1,200}$');
+
+
+export const GetWebsiteBlogEntryParams = zod.object({
+  "slug": zod.coerce.string().regex(getWebsiteBlogEntryPathSlugRegExp)
+})
+
+export const GetWebsiteBlogEntryResponse = zod.object({
+  "resource": zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "slug": zod.string(),
+  "contentType": zod.enum(['Blog']),
+  "typeSlug": zod.enum(['blog']),
+  "status": zod.enum(['Published']),
+  "featured": zod.boolean(),
+  "shortDescription": zod.string().nullable(),
+  "featuredImageUrl": zod.string().nullable(),
+  "body": zod.string().nullable(),
+  "categoryId": zod.string().nullable(),
+  "categoryName": zod.string().nullable(),
+  "categorySlug": zod.string().nullable(),
+  "publishedAt": zod.coerce.date(),
+  "createdAt": zod.coerce.date(),
+  "updatedAt": zod.coerce.date(),
+  "tags": zod.array(zod.object({
+  "id": zod.string(),
+  "name": zod.string(),
+  "slug": zod.string()
+})),
+  "seoTitle": zod.string().nullable(),
+  "seoDescription": zod.string().nullable(),
+  "details": zod.null()
+})
+})
+
+
+/**
+ * @summary Get neighboring published eCloud Blog entries
+ */
+export const getAdjacentWebsiteBlogEntriesPathSlugRegExp = new RegExp('^[a-zA-Z0-9_-]{1,200}$');
+
+
+export const GetAdjacentWebsiteBlogEntriesParams = zod.object({
+  "slug": zod.coerce.string().regex(getAdjacentWebsiteBlogEntriesPathSlugRegExp)
+})
+
+export const GetAdjacentWebsiteBlogEntriesResponse = zod.object({
+  "prev": zod.union([zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "slug": zod.string(),
+  "featuredImageUrl": zod.string().nullable(),
+  "publishedAt": zod.coerce.date()
+}),zod.null()]),
+  "next": zod.union([zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "slug": zod.string(),
+  "featuredImageUrl": zod.string().nullable(),
+  "publishedAt": zod.coerce.date()
+}),zod.null()])
+})
+
+
+/**
+ * @summary List published eCloud Careers entries
+ */
+export const ListWebsiteCareerEntriesResponse = zod.object({
+  "jobs": zod.array(zod.object({
+  "id": zod.string(),
+  "slug": zod.string(),
+  "title": zod.string(),
+  "summary": zod.string().nullable(),
+  "bodyHtml": zod.string(),
+  "location": zod.string().nullable(),
+  "employmentType": zod.union([zod.literal('Full-time'),zod.literal('Part-time'),zod.literal('Contract'),zod.literal('Internship'),zod.literal(null)]).nullable(),
+  "closingDate": zod.string().nullable(),
+  "applyUrl": zod.string().nullable(),
+  "publishedAt": zod.coerce.date()
+}))
+})
+
+
+/**
+ * @summary Get a published eCloud Careers entry
+ */
+export const getWebsiteCareerEntryPathSlugRegExp = new RegExp('^[a-zA-Z0-9_-]{1,200}$');
+
+
+export const GetWebsiteCareerEntryParams = zod.object({
+  "slug": zod.coerce.string().regex(getWebsiteCareerEntryPathSlugRegExp)
+})
+
+export const GetWebsiteCareerEntryResponse = zod.object({
+  "job": zod.object({
+  "id": zod.string(),
+  "slug": zod.string(),
+  "title": zod.string(),
+  "summary": zod.string().nullable(),
+  "bodyHtml": zod.string(),
+  "location": zod.string().nullable(),
+  "employmentType": zod.union([zod.literal('Full-time'),zod.literal('Part-time'),zod.literal('Contract'),zod.literal('Internship'),zod.literal(null)]).nullable(),
+  "closingDate": zod.string().nullable(),
+  "applyUrl": zod.string().nullable(),
+  "publishedAt": zod.coerce.date()
+})
+})
+
+
+/**
  * Returns all farm advisories ordered by date descending
  * @summary List advisories
  */

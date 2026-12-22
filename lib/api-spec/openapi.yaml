@@ -31,6 +31,163 @@ paths:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
 
+  /website-delivery/blog:
+    get:
+      operationId: listWebsiteBlogEntries
+      tags: [website-delivery]
+      summary: List published eCloud Blog entries
+      parameters:
+        - name: page
+          in: query
+          schema: { type: integer, minimum: 1, default: 1 }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 12 }
+        - name: search
+          in: query
+          schema: { type: string, maxLength: 200 }
+        - name: category
+          in: query
+          schema: { type: string, maxLength: 200 }
+        - name: tag
+          in: query
+          schema: { type: string, maxLength: 200 }
+      responses:
+        "200":
+          description: Published Blog entries and their eCloud taxonomy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WebsiteBlogList"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "502":
+          description: eCloud delivery is temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /website-delivery/blog-taxonomy:
+    get:
+      operationId: getWebsiteBlogTaxonomy
+      tags: [website-delivery]
+      summary: Get published eCloud Blog categories and tags
+      responses:
+        "200":
+          description: Published Blog taxonomy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WebsiteTaxonomy"
+        "502":
+          description: eCloud delivery is temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /website-delivery/blog/{slug}:
+    get:
+      operationId: getWebsiteBlogEntry
+      tags: [website-delivery]
+      summary: Get a published eCloud Blog entry
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema: { type: string, pattern: "^[a-zA-Z0-9_-]{1,200}$" }
+      responses:
+        "200":
+          description: Published Blog detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WebsiteBlogDetail"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "502":
+          description: eCloud delivery is temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /website-delivery/blog/{slug}/adjacent:
+    get:
+      operationId: getAdjacentWebsiteBlogEntries
+      tags: [website-delivery]
+      summary: Get neighboring published eCloud Blog entries
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema: { type: string, pattern: "^[a-zA-Z0-9_-]{1,200}$" }
+      responses:
+        "200":
+          description: Previous and next Blog entries
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdjacentWebsiteBlogs"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "502":
+          description: eCloud delivery is temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /website-delivery/careers:
+    get:
+      operationId: listWebsiteCareerEntries
+      tags: [website-delivery]
+      summary: List published eCloud Careers entries
+      responses:
+        "200":
+          description: Published Careers entries
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WebsiteCareerList"
+        "502":
+          description: eCloud delivery is temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /website-delivery/careers/{slug}:
+    get:
+      operationId: getWebsiteCareerEntry
+      tags: [website-delivery]
+      summary: Get a published eCloud Careers entry
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema: { type: string, pattern: "^[a-zA-Z0-9_-]{1,200}$" }
+      responses:
+        "200":
+          description: Published Careers detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WebsiteCareerDetail"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "502":
+          description: eCloud delivery is temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
   /advisories:
     get:
       operationId: listAdvisories
@@ -368,6 +525,172 @@ components:
         error:
           type: string
       required: [error]
+
+    WebsiteTaxonomyCategory:
+      type: object
+      properties:
+        id: { type: string }
+        name: { type: string }
+        slug: { type: string }
+        description: { type: "null" }
+      required: [id, name, slug, description]
+
+    WebsiteTaxonomyTag:
+      type: object
+      properties:
+        id: { type: string }
+        name: { type: string }
+        slug: { type: string }
+      required: [id, name, slug]
+
+    WebsiteTaxonomy:
+      type: object
+      properties:
+        categories:
+          type: array
+          items:
+            $ref: "#/components/schemas/WebsiteTaxonomyCategory"
+        tags:
+          type: array
+          items:
+            $ref: "#/components/schemas/WebsiteTaxonomyTag"
+      required: [categories, tags]
+
+    WebsiteBlogResource:
+      type: object
+      properties:
+        id: { type: string }
+        title: { type: string }
+        slug: { type: string }
+        contentType: { type: string, enum: [Blog] }
+        typeSlug: { type: string, enum: [blog] }
+        status: { type: string, enum: [Published] }
+        featured: { type: boolean }
+        shortDescription: { type: ["string", "null"] }
+        featuredImageUrl: { type: ["string", "null"] }
+        body: { type: ["string", "null"] }
+        categoryId: { type: ["string", "null"] }
+        categoryName: { type: ["string", "null"] }
+        categorySlug: { type: ["string", "null"] }
+        publishedAt: { type: string, format: date-time }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+        tags:
+          type: array
+          items:
+            $ref: "#/components/schemas/WebsiteTaxonomyTag"
+        seoTitle: { type: ["string", "null"] }
+        seoDescription: { type: ["string", "null"] }
+        details: { type: "null" }
+      required:
+        - id
+        - title
+        - slug
+        - contentType
+        - typeSlug
+        - status
+        - featured
+        - shortDescription
+        - featuredImageUrl
+        - body
+        - categoryId
+        - categoryName
+        - categorySlug
+        - publishedAt
+        - createdAt
+        - updatedAt
+        - tags
+        - seoTitle
+        - seoDescription
+        - details
+
+    WebsiteBlogList:
+      allOf:
+        - $ref: "#/components/schemas/WebsiteTaxonomy"
+        - type: object
+          properties:
+            resources:
+              type: array
+              items:
+                $ref: "#/components/schemas/WebsiteBlogResource"
+            total: { type: integer, minimum: 0 }
+            page: { type: integer, minimum: 1 }
+            limit: { type: integer, minimum: 1 }
+            totalPages: { type: integer, minimum: 0 }
+          required: [resources, total, page, limit, totalPages]
+
+    WebsiteBlogDetail:
+      type: object
+      properties:
+        resource:
+          $ref: "#/components/schemas/WebsiteBlogResource"
+      required: [resource]
+
+    AdjacentWebsiteBlog:
+      type: object
+      properties:
+        id: { type: string }
+        title: { type: string }
+        slug: { type: string }
+        featuredImageUrl: { type: ["string", "null"] }
+        publishedAt: { type: string, format: date-time }
+      required: [id, title, slug, featuredImageUrl, publishedAt]
+
+    AdjacentWebsiteBlogs:
+      type: object
+      properties:
+        prev:
+          oneOf:
+            - $ref: "#/components/schemas/AdjacentWebsiteBlog"
+            - type: "null"
+        next:
+          oneOf:
+            - $ref: "#/components/schemas/AdjacentWebsiteBlog"
+            - type: "null"
+      required: [prev, next]
+
+    WebsiteCareer:
+      type: object
+      properties:
+        id: { type: string }
+        slug: { type: string }
+        title: { type: string }
+        summary: { type: ["string", "null"] }
+        bodyHtml: { type: string }
+        location: { type: ["string", "null"] }
+        employmentType:
+          type: ["string", "null"]
+          enum: [Full-time, Part-time, Contract, Internship, null]
+        closingDate: { type: ["string", "null"] }
+        applyUrl: { type: ["string", "null"] }
+        publishedAt: { type: string, format: date-time }
+      required:
+        - id
+        - slug
+        - title
+        - summary
+        - bodyHtml
+        - location
+        - employmentType
+        - closingDate
+        - applyUrl
+        - publishedAt
+
+    WebsiteCareerList:
+      type: object
+      properties:
+        jobs:
+          type: array
+          items:
+            $ref: "#/components/schemas/WebsiteCareer"
+      required: [jobs]
+
+    WebsiteCareerDetail:
+      type: object
+      properties:
+        job:
+          $ref: "#/components/schemas/WebsiteCareer"
+      required: [job]
 
     AdvisoryInput:
       type: object

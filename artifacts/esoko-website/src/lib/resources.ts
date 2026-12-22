@@ -1,13 +1,13 @@
 /* ── Public resource types & URL helpers ─────────────────────────── */
 
 export interface ResourceTag {
-  id: number;
+  id: number | string;
   name: string;
   slug: string;
 }
 
 export interface ResourceListItem {
-  id: number;
+  id: number | string;
   title: string;
   slug: string;
   contentType: string;
@@ -17,7 +17,7 @@ export interface ResourceListItem {
   shortDescription: string | null;
   featuredImageUrl: string | null;
   body: string | null;
-  categoryId: number | null;
+  categoryId: number | string | null;
   categoryName: string | null;
   categorySlug: string | null;
   publishedAt: string | null;
@@ -84,7 +84,7 @@ export interface ResourceDetail extends ResourceListItem {
 }
 
 export interface ResourceCategory {
-  id: number;
+  id: number | string;
   name: string;
   slug: string;
   description: string | null;

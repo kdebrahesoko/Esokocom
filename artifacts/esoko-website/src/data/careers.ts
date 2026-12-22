@@ -2,9 +2,9 @@
    Esoko Careers — static data (powers both listing and detail pages)
    ───────────────────────────────────────────────────────────────────────── */
 
-export type Department = 'Engineering' | 'Product' | 'Agriculture' | 'Operations' | 'Marketing' | 'Finance' | 'HR';
-export type JobType = 'Full Time' | 'Contract' | 'Internship' | 'Graduate';
-export type Experience = 'Entry Level' | 'Mid Level' | 'Senior' | 'Leadership';
+export type Department = 'Engineering' | 'Product' | 'Agriculture' | 'Operations' | 'Marketing' | 'Finance' | 'HR' | 'Other';
+export type JobType = 'Full Time' | 'Full-time' | 'Part-time' | 'Contract' | 'Internship' | 'Graduate' | 'Other';
+export type Experience = 'Entry Level' | 'Mid Level' | 'Senior' | 'Leadership' | 'Not specified';
 
 export interface Job {
   id: string;
@@ -29,6 +29,8 @@ export interface Job {
   status?: string;
   seoTitle?: string;
   seoDescription?: string;
+  applicationUrl?: string;
+  bodyHtml?: string;
 }
 
 export const JOBS: Job[] = [

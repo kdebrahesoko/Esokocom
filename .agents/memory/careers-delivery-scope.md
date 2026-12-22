@@ -7,6 +7,19 @@ Public Next.js Careers should use the user-supplied Careers delivery CMS and eac
 
 The user subsequently selected the shared **esoko-website** CMS workspace for both public Careers and Resources Blog. This supersedes the earlier separate Careers workspace; it does not authorize migrating other resource types or staff/admin systems. Preserve the existing Guides-to-Blog alias when switching the Blog source.
 
+On 2026-12-21, the user chose to connect production eCloud Blog and Careers
+entries to the **current root website**, rather than move Next.js from its
+parallel `/esoko-next` path to `/`. The root Vite site remains in place.
+
+**Why:** The user wants eCloud publication to update the main public site
+without an unrelated full-site routing cutover.
+
+**How to apply:** Keep eCloud delivery server-side so its key never reaches the
+browser. Development uses QA; production uses the production delivery feed.
+Once the code is published, newly published eCloud entries should appear on a
+subsequent page request. Do not infer approval to replace the root site with
+Next.js or to move non-Blog/Careers content into eCloud.
+
 **Why:** CMS vacancy identifiers are not verified mappings to Express job records. Sending them to the existing CV/application endpoint could attach applications to the wrong role.
 
 **How to apply:** Keep the delivery credential server-only and preserve the Careers employer-brand content. Do not reconnect CMS vacancies to the internal application form without a separately verified identifier mapping and approval. A missing application URL is not permission to invent a destination or reuse an unrelated form. The supplied source is QA and its example/live test role contains Bitwarden-related copy; neither that copy nor a production source has been certified for launch.

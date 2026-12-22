@@ -9,6 +9,147 @@ export interface Error {
   error: string;
 }
 
+export interface WebsiteTaxonomyCategory {
+  id: string;
+  name: string;
+  slug: string;
+  /** @nullable */
+  description: null;
+}
+
+export interface WebsiteTaxonomyTag {
+  id: string;
+  name: string;
+  slug: string;
+}
+
+export interface WebsiteTaxonomy {
+  categories: WebsiteTaxonomyCategory[];
+  tags: WebsiteTaxonomyTag[];
+}
+
+export type WebsiteBlogResourceContentType = typeof WebsiteBlogResourceContentType[keyof typeof WebsiteBlogResourceContentType];
+
+
+export const WebsiteBlogResourceContentType = {
+  Blog: 'Blog',
+} as const;
+
+export type WebsiteBlogResourceTypeSlug = typeof WebsiteBlogResourceTypeSlug[keyof typeof WebsiteBlogResourceTypeSlug];
+
+
+export const WebsiteBlogResourceTypeSlug = {
+  blog: 'blog',
+} as const;
+
+export type WebsiteBlogResourceStatus = typeof WebsiteBlogResourceStatus[keyof typeof WebsiteBlogResourceStatus];
+
+
+export const WebsiteBlogResourceStatus = {
+  Published: 'Published',
+} as const;
+
+export interface WebsiteBlogResource {
+  id: string;
+  title: string;
+  slug: string;
+  contentType: WebsiteBlogResourceContentType;
+  typeSlug: WebsiteBlogResourceTypeSlug;
+  status: WebsiteBlogResourceStatus;
+  featured: boolean;
+  /** @nullable */
+  shortDescription: string | null;
+  /** @nullable */
+  featuredImageUrl: string | null;
+  /** @nullable */
+  body: string | null;
+  /** @nullable */
+  categoryId: string | null;
+  /** @nullable */
+  categoryName: string | null;
+  /** @nullable */
+  categorySlug: string | null;
+  publishedAt: string;
+  createdAt: string;
+  updatedAt: string;
+  tags: WebsiteTaxonomyTag[];
+  /** @nullable */
+  seoTitle: string | null;
+  /** @nullable */
+  seoDescription: string | null;
+  /** @nullable */
+  details: null;
+}
+
+export type WebsiteBlogList = WebsiteTaxonomy & {
+  resources: WebsiteBlogResource[];
+  /** @minimum 0 */
+  total: number;
+  /** @minimum 1 */
+  page: number;
+  /** @minimum 1 */
+  limit: number;
+  /** @minimum 0 */
+  totalPages: number;
+};
+
+export interface WebsiteBlogDetail {
+  resource: WebsiteBlogResource;
+}
+
+export interface AdjacentWebsiteBlog {
+  id: string;
+  title: string;
+  slug: string;
+  /** @nullable */
+  featuredImageUrl: string | null;
+  publishedAt: string;
+}
+
+export interface AdjacentWebsiteBlogs {
+  prev: AdjacentWebsiteBlog | null;
+  next: AdjacentWebsiteBlog | null;
+}
+
+/**
+ * @nullable
+ */
+export type WebsiteCareerEmploymentType = typeof WebsiteCareerEmploymentType[keyof typeof WebsiteCareerEmploymentType] | null;
+
+
+export const WebsiteCareerEmploymentType = {
+  'Full-time': 'Full-time',
+  'Part-time': 'Part-time',
+  Contract: 'Contract',
+  Internship: 'Internship',
+} as const;
+
+export interface WebsiteCareer {
+  id: string;
+  slug: string;
+  title: string;
+  /** @nullable */
+  summary: string | null;
+  bodyHtml: string;
+  /** @nullable */
+  location: string | null;
+  /** @nullable */
+  employmentType: WebsiteCareerEmploymentType;
+  /** @nullable */
+  closingDate: string | null;
+  /** @nullable */
+  applyUrl: string | null;
+  publishedAt: string;
+}
+
+export interface WebsiteCareerList {
+  jobs: WebsiteCareer[];
+}
+
+export interface WebsiteCareerDetail {
+  job: WebsiteCareer;
+}
+
 export type AdvisoryInputCategory = typeof AdvisoryInputCategory[keyof typeof AdvisoryInputCategory];
 
 
@@ -261,4 +402,28 @@ export type ForbiddenResponse = Error;
  * Record not found
  */
 export type NotFoundResponse = Error;
+
+export type ListWebsiteBlogEntriesParams = {
+/**
+ * @minimum 1
+ */
+page?: number;
+/**
+ * @minimum 1
+ * @maximum 100
+ */
+limit?: number;
+/**
+ * @maxLength 200
+ */
+search?: string;
+/**
+ * @maxLength 200
+ */
+category?: string;
+/**
+ * @maxLength 200
+ */
+tag?: string;
+};
 
